@@ -4,7 +4,13 @@
 
 A Lean 4 companion to Elad Hazan’s [*Introduction to Online Convex Optimization*](https://arxiv.org/abs/1909.05207v3).
 
-[Book index](docs/Index.md) · [Proof notes](docs/Chapter07.md) · [Main theorem](LeanOCO/Chapter07/Oracle.lean) · [Axiom audit](Audit.lean)
+[Book index](docs/Index.md) · [Regularization](docs/Chapter05.md) · [Projection-free algorithms](docs/Chapter07.md) · [Axiom audit](Audit.lean)
+
+## Chapter 5 · Regularization
+
+[Sections 5.1–5.4](docs/Chapter05.md) cover Bregman projections, local Hessian norms, regularized follow the leader, mirror descent and exponentiated gradient.
+
+**A one-round test of Theorem 5.6.** On $[-1,1]$, take $R(x)=x^2/2$, $f_1(x)=x$ and $\eta=1$. The learner plays zero and the best comparator is $-1$. The regret is $1$, while the displayed bound gives $1/2$. Lean verifies [both counterexamples and corrected estimates](docs/Chapter05.md#theorem-56-and-its-constants). The direction of the Bregman divergence matters for the general statement.
 
 ## Chapter 7 · Projection-free algorithms
 
@@ -63,4 +69,4 @@ open LeanOCO.Chapter07
 
 LeanOCO uses Lean 4.35.0, [Mathlib](https://github.com/leanprover-community/mathlib4) and Sebastian Pokutta’s [*Frank–Wolfe: the core*](https://lemmata.iol.berlin/frank-wolfe-core/) in the [Lemmata repository](https://github.com/ZIB-IOL/lemmata). The [pinned sources](lake-manifest.json) supply the linear minimization oracle, Hilbert-space Frank–Wolfe step and derivative of squared distance. The Lemmata entry is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-The initial formalization and proof notes were developed with OpenAI Codex. Lean checks the formal statements. The [proof notes](docs/Chapter07.md) explain their correspondence to the text.
+The initial formalization and proof notes were developed with OpenAI Codex. Lean checks the formal statements. The [book index](docs/Index.md) links each result to its assumptions and proof notes.

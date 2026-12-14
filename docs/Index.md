@@ -2,6 +2,18 @@
 
 Numbering follows Elad Hazan, [*Introduction to Online Convex Optimization*, second edition, arXiv:1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=5). The index covers selected statements. A link to an external module identifies a candidate for reuse. Its hypotheses, constants and quantifiers still need comparison with the book before it can count toward LeanOCO coverage.
 
+## Regularization · §§5.1–5.4
+
+[Proof notes](Chapter05.md) include the one-round check of both displays in Theorem 5.6.
+
+| Book item | LeanOCO proof components in `LeanOCO.Chapter05` |
+| --- | --- |
+| Definition 5.1, §5.1 | [Bregman divergence and projection](../LeanOCO/Chapter05/Bregman.lean), [intermediate Hessian and dual pairing](../LeanOCO/Chapter05/LocalNorm.lean) |
+| Algorithm 13, Theorem 5.2, Lemmas 5.3–5.4 | [Regularized leaders, stability, regret and tuning](../LeanOCO/Chapter05/RFTL.lean) |
+| Lazy Algorithm 14, Lemma 5.5 | [Run equivalence, transfer of regret and quadratic case](../LeanOCO/Chapter05/Equivalence.lean) |
+| Agile Algorithm 14, Theorem 5.6 | [Counterexamples and corrected bounds](../LeanOCO/Chapter05/MirrorDescent.lean) for both orders of the Bregman divergence |
+| Algorithm 15, Corollary 5.7 | [Entropy projection](../LeanOCO/Chapter05/Entropy.lean) and [exponentiated gradient](../LeanOCO/Chapter05/Exponentiated.lean) |
+
 ## Verified results · §7.3
 
 The [proof notes](Chapter07.md) specify the initial index and the feasible set for the matrix example.
@@ -34,7 +46,7 @@ The objective uses the full squared norm. Its quadratic remainder is $\sigma_t^2
 | 2 | Basic Concepts in Convex Optimization | Candidate · [CSLib Frontier, metric projection][ogd] for Theorem 2.1 |
 | 3 | First-Order Algorithms for Online Convex Optimization | Candidate · [Online gradient descent][ogd] and [lower bounds][lower] |
 | 4 | Second-Order Methods | Candidate · [ATLAS, Online Newton Step][ons] |
-| 5 | Regularization | Candidate · [Regularized leaders][ftrl] and [AdaGrad][ada] |
+| 5 | Regularization | [§§5.1–5.4](Chapter05.md), including a correction to Theorem 5.6. Randomized regularization and [AdaGrad][ada] remain open here. |
 | 6 | Bandit Convex Optimization | Candidate · [Reward-based EXP3][exp3] for §6.2.1 |
 | 7 | Projection-Free Algorithms | Verified · [Theorems 7.1 and 7.3, Lemmas 7.2 and 7.4](Chapter07.md). Algorithm 26 uses the fixed-trace hull. |
 | 8 | Games, Duality, and Regret | Candidate · [Zero-sum games and LP duality][game] |
@@ -52,7 +64,7 @@ The objective uses the full squared norm. Its quadratic remainder is $\sigma_t^2
 | Theorem 3.2 | [CSLib Frontier][lower] and [ATLAS][lowerat] | Both consider deterministic causal learners. ATLAS works on an interval. Check the learner class and domain. |
 | Theorem 3.3 | [`ogd_regret_le_log`][ogd] | Match the strong convexity convention and the first step size. |
 | Algorithm 12, Theorem 4.5 | [`IsONSRun` and `ons_regret_le_hazan`][ons] | Check the projection, initialization and horizon condition $T\ge 4$. |
-| Algorithm 13, Lemmas 5.3–5.4 | [`IsFTRL.regret_le_add_sum_sub` and `IsFTRL.add_sum_le`][ftrl] | Match the book's RFTL regularizer scaling and the leader's time index. |
+| Algorithm 13, Lemmas 5.3–5.4 | [CSLib Frontier][ftrl] | Related formulation. The local proof tracks the regularizer scaling and prefix indexing of the book. |
 
 [hedge]: https://github.com/facebookresearch/atlas-lean/blob/3a66aaa9acf257341f3bf192c5b9d0417cac2553/CSLibExt/MachineLearning/Hedge.lean
 [ogd]: https://github.com/cslib-community/cslib-frontier/blob/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf/CslibFrontier/MachineLearning/OnlineLearning/OnlineGradientDescent.lean

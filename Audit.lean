@@ -23,3 +23,10 @@ run_cmd do
 #print axioms LeanOCO.Chapter07.ocg_regret
 #print axioms LeanOCO.Chapter07.conditionalGradient_rate
 #print axioms LeanOCO.Chapter07.matrixCompletion_rate
+#print axioms LeanOCO.Chapter05.IsRFTLRun.regret_le_hessian
+#print axioms LeanOCO.Chapter05.lazyOMDRun_iff_rftlRun
+#print axioms LeanOCO.Chapter05.printed_bound_counterexample
+#print axioms LeanOCO.Chapter05.printed_tuned_bound_counterexample
+#print axioms LeanOCO.Chapter05.IsAgileOMDRun.regret_le_hessian
+#print axioms LeanOCO.Chapter05.IsAgileOMDRun.regret_le
+#print axioms LeanOCO.Chapter05.eg_regret_le_tuned
