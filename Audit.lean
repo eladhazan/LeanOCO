@@ -21,3 +21,5 @@ run_cmd do
 #print axioms LeanOCO.Chapter07.IsOCGRun.tracking
 #print axioms LeanOCO.Chapter07.IsOCGRun.regret_le
 #print axioms LeanOCO.Chapter07.ocg_regret
+#print axioms LeanOCO.Chapter07.conditionalGradient_rate
+#print axioms LeanOCO.Chapter07.matrixCompletion_rate

@@ -2,6 +2,16 @@
 
 Numbering follows Elad Hazan, [*Introduction to Online Convex Optimization*, second edition, arXiv:1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=5). The index covers selected statements. A link to an external module identifies a candidate for reuse. Its hypotheses, constants and quantifiers still need comparison with the book before it can count toward LeanOCO coverage.
 
+## Verified results · §7.3
+
+The [proof notes](Chapter07.md) specify the initial index and the feasible set for the matrix example.
+
+| Book item | LeanOCO proof components in `LeanOCO.Chapter07` |
+| --- | --- |
+| Algorithm 25, Theorem 7.1 | [`conditionalGradient_rate`](../LeanOCO/Chapter07/Offline.lean) gives $2\beta D^2/(T+1)$ after $T\ge 1$ updates using [Lemmata][fw]. |
+| Lemma 7.2 | [`offline_rate`](../LeanOCO/Chapter07/OfflineRate.lean) solves the recurrence. `offline_initial_counterexample` checks its starting index. |
+| Equation (7.3), Algorithm 26 | [Masked gradient](../LeanOCO/Chapter07/MatrixLoss.lean), [rank-one oracle](../LeanOCO/Chapter07/MatrixOracle.lean) and [`matrixCompletion_rate`](../LeanOCO/Chapter07/MatrixCompletion.lean) on the hull of PSD atoms of trace $k$. |
+
 ## Verified results · §7.5
 
 [Printed pages 133–136](https://arxiv.org/pdf/1909.05207v3#page=155) give the algorithm, regret guarantee and tracking argument. Lean round `t` corresponds to book round `t + 1`. The current gradient enters the **next** regularized objective.
@@ -26,7 +36,7 @@ The objective uses the full squared norm. Its quadratic remainder is $\sigma_t^2
 | 4 | Second-Order Methods | Candidate · [ATLAS, Online Newton Step][ons] |
 | 5 | Regularization | Candidate · [Regularized leaders][ftrl] and [AdaGrad][ada] |
 | 6 | Bandit Convex Optimization | Candidate · [Reward-based EXP3][exp3] for §6.2.1 |
-| 7 | Projection-Free Algorithms | Verified · Algorithm 27, Lemma 7.4 and Theorem 7.3 in §7.5. Candidate · [Lemmata, Frank–Wolfe core][fw] for §7.3 |
+| 7 | Projection-Free Algorithms | Verified · [Theorems 7.1 and 7.3, Lemmas 7.2 and 7.4](Chapter07.md). Algorithm 26 uses the fixed-trace hull. |
 | 8 | Games, Duality, and Regret | Candidate · [Zero-sum games and LP duality][game] |
 | 9 | Learning Theory, Generalization, and Online Convex Optimization | Candidate · [Online-to-batch conversion][batch] |
 | 10 | Learning in Changing Environments | Candidate · [Dynamic regret][dynamic] for §10.1 |
@@ -43,7 +53,6 @@ The objective uses the full squared norm. Its quadratic remainder is $\sigma_t^2
 | Theorem 3.3 | [`ogd_regret_le_log`][ogd] | Match the strong convexity convention and the first step size. |
 | Algorithm 12, Theorem 4.5 | [`IsONSRun` and `ons_regret_le_hazan`][ons] | Check the projection, initialization and horizon condition $T\ge 4$. |
 | Algorithm 13, Lemmas 5.3–5.4 | [`IsFTRL.regret_le_add_sum_sub` and `IsFTRL.add_sum_le`][ftrl] | Match the book's RFTL regularizer scaling and the leader's time index. |
-| Algorithm 25, Theorem 7.1 | [`Lemmata.FrankWolfe.progress_lemma`][fw] | Compare one-step descent for a fixed objective, then check the step schedule and initial round separately. |
 
 [hedge]: https://github.com/facebookresearch/atlas-lean/blob/3a66aaa9acf257341f3bf192c5b9d0417cac2553/CSLibExt/MachineLearning/Hedge.lean
 [ogd]: https://github.com/cslib-community/cslib-frontier/blob/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf/CslibFrontier/MachineLearning/OnlineLearning/OnlineGradientDescent.lean

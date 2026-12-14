@@ -3,13 +3,23 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-# Fetch just the transitive Mathlib dependencies of the book and its two
-# imported Lemmata modules. Lake builds Lemmata itself from source.
-mapfile -t roots < <(awk '/^public import Mathlib/ {print $3}' LeanOCO/Basic.lean)
+# Fetch the transitive Mathlib cache for the book and for the imported
+# Lemmata modules. Lake builds Lemmata itself from source.
+roots=()
+while IFS= read -r mod; do
+  roots+=("$mod")
+done < <(awk '/^(public )?import Mathlib[.]/ {print $NF}' LeanOCO/*.lean LeanOCO/Chapter*/*.lean | sort -u)
 lake exe cache get "${roots[@]}" \
+  Mathlib.Analysis.Calculus.Deriv.Comp \
+  Mathlib.Analysis.Calculus.Deriv.MeanValue \
+  Mathlib.Analysis.Calculus.Deriv.Pow \
+  Mathlib.Analysis.Calculus.FDeriv.Add \
   Mathlib.Analysis.Calculus.FDeriv.Basic \
   Mathlib.Analysis.Calculus.Gradient.Basic \
+  Mathlib.Analysis.Convex.Deriv \
   Mathlib.Analysis.Convex.Function \
+  Mathlib.Analysis.Convex.Slope \
+  Mathlib.Analysis.InnerProductSpace.Basic \
   Mathlib.Analysis.InnerProductSpace.Calculus \
   Mathlib.Analysis.SpecialFunctions.Pow.Real \
   Mathlib.Order.ConditionallyCompleteLattice.Basic \

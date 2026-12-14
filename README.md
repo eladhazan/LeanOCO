@@ -6,9 +6,16 @@ A Lean 4 companion to Elad Hazan’s [*Introduction to Online Convex Optimizatio
 
 [Book index](docs/Index.md) · [Proof notes](docs/Chapter07.md) · [Main theorem](LeanOCO/Chapter07/Oracle.lean) · [Axiom audit](Audit.lean)
 
-## Online conditional gradient
+## Chapter 7 · Projection-free algorithms
 
-The first results come from Chapter 7, §7.5. Its central algorithm takes one Frank–Wolfe step per round on a regularized sum of earlier linear losses. How closely can that single step track the exact minimizer as the objective changes?
+All four numbered theorem and lemma statements have checked versions. [Proof notes](docs/Chapter07.md) describe the indexing and domain assumptions.
+
+* **Offline Frank–Wolfe.** [Theorem 7.1](LeanOCO/Chapter07/Offline.lean) uses the book's step sizes and Lemmata's iterates. After $T\ge 1$ updates, the gap is at most $2\beta D^2/(T+1)$. [Lemma 7.2](LeanOCO/Chapter07/OfflineRate.lean) explains why the bound starts after the first update.
+* **Matrix completion.** [Algorithm 26](LeanOCO/Chapter07/MatrixCompletion.lean) uses a rank-one oracle on the convex hull of PSD atoms of trace $k$. Lean proves the masked gradient formula, feasibility and an error bound of $4k^2/(T+1)$.
+
+### Online conditional gradient
+
+Algorithm 27 in §7.5 takes one Frank–Wolfe step per round on a regularized sum of earlier linear losses. How closely can that single step track the exact minimizer as the objective changes?
 
 For a nonempty compact convex domain of diameter at most $D$, subgradients bounded by $G$, and $D,G>0$, the formalization gives the following bound for Algorithm 27 at every horizon $T\geq 1$.
 
