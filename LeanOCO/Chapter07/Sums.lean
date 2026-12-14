@@ -1,4 +1,6 @@
-import LeanOCO.Chapter07.Schedule
+module
+
+public import LeanOCO.Chapter07.Schedule
 
 /-!
 # Cumulative tracking error in Theorem 7.3
@@ -7,6 +9,8 @@ The sum of fourth-root reciprocals can be bounded by a telescoping
 difference of cubes. This keeps the constant 8/3 and uses only real
 square roots and polynomial identities.
 -/
+
+@[expose] public section
 
 namespace LeanOCO.Chapter07
 

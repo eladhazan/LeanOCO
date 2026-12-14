@@ -1,4 +1,6 @@
-import LeanOCO.Basic
+module
+
+public import LeanOCO.Basic
 
 /-!
 # Approximate regularized leaders
@@ -9,6 +11,8 @@ Rounds start at zero. The gradient `g t` comes from the actual play `x t`.
 The auxiliary sequence `y` optimizes the regularized sum of linearized losses.
 No smoothness of the losses or extension of them outside the domain is needed.
 -/
+
+@[expose] public section
 
 namespace LeanOCO.Chapter07
 

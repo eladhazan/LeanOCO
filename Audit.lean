@@ -17,3 +17,7 @@ run_cmd do
       count := count + 1
   if count == 0 then throwError "No LeanOCO theorems found"
   logInfo m!"Audited {count} public LeanOCO theorems."
+
+#print axioms LeanOCO.Chapter07.IsOCGRun.tracking
+#print axioms LeanOCO.Chapter07.IsOCGRun.regret_le
+#print axioms LeanOCO.Chapter07.ocg_regret

@@ -17,9 +17,5 @@ jobs:
           auto-config: "false"
           build: "false"
           use-mathlib-cache: "false"
-      - name: Fetch compiled dependencies
-        run: lake exe cache get $(awk '/^public import Mathlib/ {print $3}' LeanOCO/Basic.lean)
-      - name: Build all proofs
-        run: lake build
-      - name: Audit axiom dependencies
-        run: lake env lean Audit.lean
+      - name: Build proofs and audit axioms
+        run: bash scripts/check.sh

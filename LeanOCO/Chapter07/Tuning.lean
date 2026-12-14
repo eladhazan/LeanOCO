@@ -1,4 +1,6 @@
-import LeanOCO.Chapter07.Schedule
+module
+
+public import LeanOCO.Chapter07.Schedule
 
 /-!
 # Chapter 7. Learning rate for online conditional gradient
@@ -6,6 +8,8 @@ import LeanOCO.Chapter07.Schedule
 The cube of the fourth root represents the factor `T^(3/4)` in Theorem 7.3.
 This formulation keeps the calculation in the ordered field of real numbers.
 -/
+
+@[expose] public section
 
 namespace LeanOCO.Chapter07
 

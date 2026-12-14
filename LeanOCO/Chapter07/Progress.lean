@@ -1,4 +1,6 @@
-import LeanOCO.Basic
+module
+
+public import LeanOCO.Basic
 
 /-!
 # One step of online conditional gradient
@@ -8,6 +10,8 @@ Lemma 7.4. The vector `b` stores the scaled sum of gradients strictly before
 the current round. The coefficient of the squared norm in the book is one,
 so its contribution to the Taylor remainder is the full squared step length.
 -/
+
+@[expose] public section
 
 namespace LeanOCO.Chapter07
 

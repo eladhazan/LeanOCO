@@ -12,3 +12,9 @@ rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 [[lean_lib]]
 name = "LeanOCO"
+
+[[require]]
+name = "lemmata"
+git = "https://github.com/ZIB-IOL/lemmata.git"
+rev = "f6a79862b77d3a62cd086e99bfae23c05e3fbed8"
+subDir = "lean"

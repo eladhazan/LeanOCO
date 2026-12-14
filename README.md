@@ -1,25 +1,59 @@
 # LeanOCO
 
+[![Lean](https://github.com/eladhazan/LeanOCO/actions/workflows/lean.yml/badge.svg)](https://github.com/eladhazan/LeanOCO/actions/workflows/lean.yml)
+
 A Lean 4 companion to Elad Hazan’s [*Introduction to Online Convex Optimization*](https://arxiv.org/abs/1909.05207v3).
 
-We start with Chapter 7, §7.5. Online conditional gradient takes one Frank–Wolfe step per round on a regularized sum of past linear losses. The key question is how well that single step tracks a minimizer as the objective changes.
+[Book index](docs/Index.md) · [Proof notes](docs/Chapter07.md) · [Main theorem](LeanOCO/Chapter07/Oracle.lean) · [Axiom audit](Audit.lean)
 
-## Proof components
+## Online conditional gradient
 
-- [Quadratic progress and drift](LeanOCO/Chapter07/Progress.lean) for the objective of Algorithm 27
-- [Step sizes](LeanOCO/Chapter07/Schedule.lean) and [tracking induction](LeanOCO/Chapter07/Tracking.lean) for Lemma 7.4
-- [Approximate regularized leaders](LeanOCO/Chapter07/Leaders.lean) and [cumulative error](LeanOCO/Chapter07/Sums.lean) for Theorem 7.3
+The first results come from Chapter 7, §7.5. Its central algorithm takes one Frank–Wolfe step per round on a regularized sum of earlier linear losses. How closely can that single step track the exact minimizer as the objective changes?
 
-The current modules prove the component bounds. The end-to-end algorithm theorem is in progress. Rounds are indexed from zero.
+For a nonempty compact convex domain of diameter at most $D$, subgradients bounded by $G$, and $D,G>0$, the formalization gives the following bound for Algorithm 27 at every horizon $T\geq 1$.
 
-## Reproduce
+$$
+\sum_{t=1}^T f_t(x_t) - \inf_{u\in K}\sum_{t=1}^T f_t(u)
+\leq \frac{115}{24} D G T^{3/4}.
+$$
 
-Install [Lean via elan](https://lean-lang.org/install/) and run these commands from the repository root.
+Theorem 7.3 in the book gives the constant $8$. The proof here keeps the algorithm and step sizes unchanged. It uses the exact quadratic expansion and compares the plays directly with regularized leaders on the linearized losses.
+
+| Book item | Checked Lean declaration |
+| --- | --- |
+| Algorithm 27 | [`ocg` and `ocg_isRun`](LeanOCO/Chapter07/Oracle.lean) construct the plays from a linear oracle and verify the update rule. |
+| Lemma 7.4 | [`IsOCGRun.tracking`](LeanOCO/Chapter07/OnlineConditionalGradient.lean) controls the gap to the exact leader after each round. |
+| Theorem 7.3 | [`IsOCGRun.regret_le` and `IsOCGRun.regret_le_sharp`](LeanOCO/Chapter07/OnlineConditionalGradient.lean) prove the printed and strengthened bounds for every comparator and every minimizing tie choice. |
+| Best in hindsight | [`ocg_regret`](LeanOCO/Chapter07/Oracle.lean) proves the stronger bound for the recursive algorithm, with the exponent written as a real power. |
+
+The [chapter index](docs/Index.md) separates local proofs from references for future chapters. All theorem numbers follow arXiv v3.
+
+## Check the proofs
+
+Install [Lean via elan](https://lean-lang.org/install/), Git and Bash, then run
 
 ```sh
-lake exe cache get $(awk '/^public import Mathlib/ {print $3}' LeanOCO/Basic.lean)
-lake build
-lake env lean Audit.lean
+git clone https://github.com/eladhazan/LeanOCO.git
+cd LeanOCO
+bash scripts/check.sh
 ```
 
-Lean and Mathlib are pinned. The audit checks the transitive axiom dependencies of each public theorem in the project namespace.
+This downloads the required Mathlib cache, runs `lake build` and checks the public theorems under `LeanOCO` for unexpected axioms. The allowlist is `propext`, `Classical.choice` and `Quot.sound`. In particular, a proof using `sorry` fails the audit.
+
+To inspect the statements in a Lean file in this project, use
+
+```lean
+import LeanOCO
+
+open LeanOCO.Chapter07
+
+#check IsOCGRun.tracking
+#check ocg_regret
+#print axioms ocg_regret
+```
+
+## Dependencies and credit
+
+LeanOCO uses Lean 4.35.0, [Mathlib](https://github.com/leanprover-community/mathlib4) and Sebastian Pokutta’s [*Frank–Wolfe: the core*](https://lemmata.iol.berlin/frank-wolfe-core/) in the [Lemmata repository](https://github.com/ZIB-IOL/lemmata). The [pinned sources](lake-manifest.json) supply the linear minimization oracle, Hilbert-space Frank–Wolfe step and derivative of squared distance. The Lemmata entry is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The initial formalization and proof notes were developed with OpenAI Codex. Lean checks the formal statements. The [proof notes](docs/Chapter07.md) explain their correspondence to the text.

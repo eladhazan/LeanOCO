@@ -1,4 +1,6 @@
-import LeanOCO.Basic
+module
+
+public import LeanOCO.Basic
 
 /-!
 # Tracking a moving regularized leader
@@ -9,6 +11,8 @@ objective gap. Changing the objective then costs at most `a * Real.sqrt h'`,
 where `a = η * G` and `h'` is the new gap. The squared-norm regularizer in
 Algorithm 27 gives the quadratic term `D ^ 2 * σ ^ 2` in the recurrence.
 -/
+
+@[expose] public section
 
 namespace LeanOCO.Chapter07
 

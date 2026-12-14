@@ -1,4 +1,6 @@
-import LeanOCO.Basic
+module
+
+public import LeanOCO.Basic
 
 /-!
 # Chapter 7. The online conditional gradient step sizes
@@ -6,6 +8,8 @@ import LeanOCO.Basic
 Algorithm 27 and Theorem 7.3 in Hazan, *Introduction to Online Convex
 Optimization*, §7.5 (arXiv:1909.05207v3). Time starts at zero here.
 -/
+
+@[expose] public section
 
 namespace LeanOCO.Chapter07
 
