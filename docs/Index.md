@@ -1,0 +1,61 @@
+# Book and theorem index
+
+Numbering follows Elad Hazan, [*Introduction to Online Convex Optimization*, second edition, arXiv:1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=5). The index covers selected statements. A link to an external module identifies a candidate for reuse. Its hypotheses, constants and quantifiers still need comparison with the book before it can count toward LeanOCO coverage.
+
+## First pilot · §7.5
+
+[Printed pages 133–136](https://arxiv.org/pdf/1909.05207v3#page=155) give the algorithm, regret guarantee and tracking argument. Lean round `t` corresponds to book round `t + 1`. The current gradient enters the **next** regularized objective.
+
+| Book item | LeanOCO proof components in `LeanOCO.Chapter07` |
+| --- | --- |
+| Algorithm 27 · Online conditional gradient | [Schedule](../LeanOCO/Chapter07/Schedule.lean) defines `ocgStep`. [Progress](../LeanOCO/Chapter07/Progress.lean) defines `quadratic` and `quadGrad`. |
+| Lemma 7.4 · Tracking the exact leader | [`quadratic_progress_drift`](../LeanOCO/Chapter07/Progress.lean) gives the one-step recurrence. [`tracking_bound`](../LeanOCO/Chapter07/Tracking.lean) iterates it. |
+| Theorem 7.3 · Regret | [`regret_le_of_leader_gap`](../LeanOCO/Chapter07/Leaders.lean) separates the exact leader's regret from the approximation cost. [`sum_sqrt_gap_le_sharp`](../LeanOCO/Chapter07/Sums.lean) controls that cost. |
+
+The objective uses the full squared norm. Its quadratic remainder is $\sigma_t^2\lVert v_t-x_t\rVert^2$, which is at most $D^2\sigma_t^2$. The changing objective contributes a separate drift term.
+
+## Chapter map
+
+**Candidate** identifies a related external source. **Unmapped** means this index has yet to identify a corresponding module. **Pilot** links to the local work above.
+
+| Ch. | Topic | Status and starting point |
+| --- | --- | --- |
+| 1 | Introduction | Candidate · [ATLAS, Hedge][hedge] for Theorem 1.5 |
+| 2 | Basic Concepts in Convex Optimization | Candidate · [CSLib Frontier, metric projection][ogd] for Theorem 2.1 |
+| 3 | First-Order Algorithms for Online Convex Optimization | Candidate · [Online gradient descent][ogd] and [lower bounds][lower] |
+| 4 | Second-Order Methods | Candidate · [ATLAS, Online Newton Step][ons] |
+| 5 | Regularization | Candidate · [Regularized leaders][ftrl] and [AdaGrad][ada] |
+| 6 | Bandit Convex Optimization | Candidate · [Reward-based EXP3][exp3] for §6.2.1 |
+| 7 | Projection-Free Algorithms | Pilot · §7.5 above. Candidate · [Lemmata, Frank–Wolfe core][fw] for §7.3 |
+| 8 | Games, Duality, and Regret | Candidate · [Zero-sum games and LP duality][game] |
+| 9 | Learning Theory, Generalization, and Online Convex Optimization | Candidate · [Online-to-batch conversion][batch] |
+| 10 | Learning in Changing Environments | Candidate · [Dynamic regret][dynamic] for §10.1 |
+| 11 | Boosting and Regret | Candidate · [AdaBoost][boost] for §11.2.3 |
+| 12 | Online Boosting | Unmapped |
+| 13 | Blackwell Approachability and Online Convex Optimization | Candidate · [Blackwell's theorem][blackwell] for §13.1. The two reductions remain unmapped. |
+
+## Selected external declarations
+
+| Book item | Candidate | Comparison to make |
+| --- | --- | --- |
+| Theorem 3.1 | [`ogd_regret_le_three_halves`][ogd] | Specialize the projection and compare the bound against each comparator with the best-in-hindsight formulation. |
+| Theorem 3.2 | [CSLib Frontier][lower] and [ATLAS][lowerat] | Both consider deterministic causal learners. ATLAS works on an interval. Check the learner class and domain. |
+| Theorem 3.3 | [`ogd_regret_le_log`][ogd] | Match the strong convexity convention and the first step size. |
+| Algorithm 12, Theorem 4.5 | [`IsONSRun` and `ons_regret_le_hazan`][ons] | Check the projection, initialization and horizon condition $T\ge 4$. |
+| Algorithm 13, Lemmas 5.3–5.4 | [`IsFTRL.regret_le_add_sum_sub` and `IsFTRL.add_sum_le`][ftrl] | Match the book's RFTL regularizer scaling and the leader's time index. |
+| Algorithm 25, Theorem 7.1 | [`Lemmata.FrankWolfe.progress_lemma`][fw] | Compare one-step descent for a fixed objective, then check the step schedule and initial round separately. |
+
+[hedge]: https://github.com/facebookresearch/atlas-lean/blob/3a66aaa9acf257341f3bf192c5b9d0417cac2553/CSLibExt/MachineLearning/Hedge.lean
+[ogd]: https://github.com/cslib-community/cslib-frontier/blob/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf/CslibFrontier/MachineLearning/OnlineLearning/OnlineGradientDescent.lean
+[lower]: https://github.com/cslib-community/cslib-frontier/blob/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf/CslibFrontier/MachineLearning/OnlineLearning/OCOLowerBound.lean
+[lowerat]: https://github.com/facebookresearch/atlas-lean/blob/3a66aaa9acf257341f3bf192c5b9d0417cac2553/CSLibExt/MachineLearning/OnlineConvexLowerBound.lean
+[ons]: https://github.com/facebookresearch/atlas-lean/blob/3a66aaa9acf257341f3bf192c5b9d0417cac2553/CSLibExt/MachineLearning/OnlineNewtonStep.lean
+[ftrl]: https://github.com/cslib-community/cslib-frontier/blob/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf/CslibFrontier/MachineLearning/OnlineLearning/FTRL/Core.lean
+[ada]: https://github.com/cslib-community/cslib-frontier/blob/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf/CslibFrontier/MachineLearning/OnlineLearning/AdaGrad.lean
+[exp3]: https://github.com/cslib-community/cslib-frontier/blob/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf/CslibFrontier/MachineLearning/OnlineLearning/Bandits/EXP3Gamma.lean
+[fw]: https://lemmata.iol.berlin/frank-wolfe-core/
+[game]: https://github.com/cslib-community/cslib-frontier/blob/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf/CslibFrontier/GameTheory/Bimatrix/ZeroSum.lean
+[batch]: https://github.com/facebookresearch/atlas-lean/blob/3a66aaa9acf257341f3bf192c5b9d0417cac2553/CSLibExt/MachineLearning/OnlineToBatch.lean
+[dynamic]: https://github.com/cslib-community/cslib-frontier/blob/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf/CslibFrontier/MachineLearning/OnlineLearning/DynamicRegret.lean
+[boost]: https://github.com/cslib-community/cslib-frontier/blob/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf/CslibFrontier/MachineLearning/Boosting/AdaBoost.lean
+[blackwell]: https://github.com/cslib-community/cslib-frontier/blob/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf/CslibFrontier/MachineLearning/OnlineLearning/Blackwell.lean

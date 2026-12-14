@@ -1,0 +1,25 @@
+name: Lean
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: "false"
+          build: "false"
+          use-mathlib-cache: "false"
+      - name: Fetch compiled dependencies
+        run: lake exe cache get $(awk '/^public import Mathlib/ {print $3}' LeanOCO/Basic.lean)
+      - name: Build all proofs
+        run: lake build
+      - name: Audit axiom dependencies
+        run: lake env lean Audit.lean
