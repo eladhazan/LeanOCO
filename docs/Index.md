@@ -13,6 +13,17 @@ Numbering follows Elad Hazan, [*Introduction to Online Convex Optimization*, sec
 | Theorem 3.2 | [Independent signs](../LeanOCO/Chapter03/RandomWalk.lean) and [the lower bound for deterministic and finitely randomized players](../LeanOCO/Chapter03/LowerBound.lean) |
 | Algorithm 9, Theorem 3.4 | [`sgd_bound_best`](../LeanOCO/Chapter03/SGD.lean) for a finite distribution of trajectories |
 
+## Second-order methods · §§4.2–4.4
+
+[Proof notes](Chapter04.md) cover the two logarithmic regret bounds and the role of the horizon.
+
+| Book item | LeanOCO proof components in `LeanOCO.Chapter04` |
+| --- | --- |
+| Definition 4.1, Lemmas 4.2–4.3 | [Exp-concavity, directional Hessian test and lower model](../LeanOCO/Chapter04/ExpConcave.lean) |
+| Algorithm 11, Theorem 4.4 | [EWOO](../LeanOCO/Chapter04/EWOO.lean), [weighted barycenters](../LeanOCO/Chapter04/Barycenter.lean), [volume comparison](../LeanOCO/Chapter04/Volume.lean) and [the first-round exception](../LeanOCO/Chapter04/FirstRound.lean) |
+| Algorithm 12, Theorem 4.5 | [Online Newton step recursion](../LeanOCO/Chapter04/Newton.lean) and [regret](../LeanOCO/Chapter04/NewtonBound.lean) |
+| Lemmas 4.6–4.7 | [Weighted projection](../LeanOCO/Chapter04/WeightedProjection.lean), [log determinant](../LeanOCO/Chapter04/LogDet.lean) and [leverage sum](../LeanOCO/Chapter04/Determinant.lean) |
+
 ## Regularization · §§5.1–5.4
 
 [Proof notes](Chapter05.md) include the one-round check of both displays in Theorem 5.6.
@@ -57,7 +68,7 @@ The objective uses the full squared norm. Its quadratic remainder is $\sigma_t^2
 | 1 | Introduction | Candidate · [ATLAS, Hedge][hedge] for Theorem 1.5 |
 | 2 | Basic Concepts in Convex Optimization | Verified · [Theorems 2.1–2.2](Chapter03.md). The remaining optimization results are open here. |
 | 3 | First-Order Algorithms for Online Convex Optimization | Verified · [Theorems 3.1–3.4](Chapter03.md), using finite probability spaces in the stochastic results. |
-| 4 | Second-Order Methods | Candidate · [ATLAS, Online Newton Step][ons] |
+| 4 | Second-Order Methods | Verified · [Exp-concavity, EWOO and Online Newton Step](Chapter04.md), with explicit horizon conditions. |
 | 5 | Regularization | [§§5.1–5.4](Chapter05.md), including a correction to Theorem 5.6. Randomized regularization and [AdaGrad][ada] remain open here. |
 | 6 | Bandit Convex Optimization | Candidate · [Reward-based EXP3][exp3] for §6.2.1 |
 | 7 | Projection-Free Algorithms | Verified · [Theorems 7.1 and 7.3, Lemmas 7.2 and 7.4](Chapter07.md). Algorithm 26 uses the fixed-trace hull. |
@@ -75,7 +86,7 @@ The objective uses the full squared norm. Its quadratic remainder is $\sigma_t^2
 | Theorem 3.1 | [`ogd_regret_le_three_halves`][ogd] | LeanOCO derives the projection inequalities and both regret formulations. |
 | Theorem 3.2 | [CSLib Frontier][lower] and [ATLAS][lowerat] | LeanOCO uses an interval and also treats finite random seeds. |
 | Theorem 3.3 | [`ogd_regret_le_log`][ogd] | LeanOCO uses the quadratic lower model with coefficient $\alpha/2$ and begins with $1/\alpha$. |
-| Algorithm 12, Theorem 4.5 | [`IsONSRun` and `ons_regret_le_hazan`][ons] | Check the projection, initialization and horizon condition $T\ge 4$. |
+| Algorithm 12, Theorem 4.5 | [`IsONSRun` and `ons_regret_le_hazan`][ons] | LeanOCO uses actual weighted minimizers and also gives a bound using the observed gradients. |
 | Algorithm 13, Lemmas 5.3–5.4 | [CSLib Frontier][ftrl] | Related formulation. The local proof tracks the regularizer scaling and prefix indexing of the book. |
 
 [hedge]: https://github.com/facebookresearch/atlas-lean/blob/3a66aaa9acf257341f3bf192c5b9d0417cac2553/CSLibExt/MachineLearning/Hedge.lean

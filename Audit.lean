@@ -37,3 +37,10 @@ run_cmd do
 #print axioms LeanOCO.Chapter03.IsOGDRun.regret_le_log_best
 #print axioms LeanOCO.Chapter03.sgd_bound_best
 #print axioms LeanOCO.Chapter05.agile_quadratic_iff_ogd
+#print axioms LeanOCO.Chapter04.expConcave_iff_hessian
+#print axioms LeanOCO.Chapter04.expConcave_lower
+#print axioms LeanOCO.Chapter04.trace_sub_le_logdet
+#print axioms LeanOCO.Chapter04.IsONSRun.regret_le_data
+#print axioms LeanOCO.Chapter04.IsONSRun.regret_le_best
+#print axioms LeanOCO.Chapter04.ewoo_regret_best
+#print axioms LeanOCO.Chapter04.ewoo_firstRound_counterexample

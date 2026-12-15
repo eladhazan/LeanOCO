@@ -4,7 +4,7 @@
 
 A Lean 4 companion to Elad Hazan’s [*Introduction to Online Convex Optimization*](https://arxiv.org/abs/1909.05207v3).
 
-[Book index](docs/Index.md) · [First-order methods](docs/Chapter03.md) · [Regularization](docs/Chapter05.md) · [Projection-free algorithms](docs/Chapter07.md) · [Axiom audit](Audit.lean)
+[Book index](docs/Index.md) · [First-order methods](docs/Chapter03.md) · [Second-order methods](docs/Chapter04.md) · [Regularization](docs/Chapter05.md) · [Projection-free algorithms](docs/Chapter07.md) · [Axiom audit](Audit.lean)
 
 ## Chapters 2–3 · First-order methods
 
@@ -16,6 +16,10 @@ A Lean 4 companion to Elad Hazan’s [*Introduction to Online Convex Optimizatio
 | [Lower bound](LeanOCO/Chapter03/LowerBound.lean) | $DG\sqrt T/(2\sqrt 3)$ | Independent fair signs, including learners with finite independent random seeds |
 | [Logarithmic regret](LeanOCO/Chapter03/OGD.lean) | $G^2(1+\log T)/(2\alpha)$ | Strongly convex losses |
 | [Stochastic gradient descent](LeanOCO/Chapter03/SGD.lean) | $3GD/(2\sqrt T)$ | Expected excess loss on finite probability spaces |
+
+## Chapter 4 · Second-order methods
+
+[Online Newton step](LeanOCO/Chapter04/NewtonBound.lean) attains $2(1/\alpha+GD)n\log T$ for $T\ge4$. The proof also bounds regret in terms of the realized sum of squared gradients. [Exponentially weighted online optimization](LeanOCO/Chapter04/EWOO.lean) gives $(n\log T+2)/\alpha$ for $T\ge2$ via integration over a convex body. The [chapter notes](docs/Chapter04.md) give the precise domain and differentiability assumptions.
 
 ## Chapter 5 · Regularization
 
