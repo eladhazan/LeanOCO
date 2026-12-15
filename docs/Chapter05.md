@@ -38,6 +38,8 @@ If $R(a)-R(b)\le D_R^2$ on the domain and $\lVert g_t\rVert_{t,*}\le G_R$, the t
 
 [Lemma 5.5](../LeanOCO/Chapter05/Equivalence.lean) identifies the minimizing sets at every prefix. For lazy Algorithm 14, the dual update gives $\nabla R(y_t)=-\eta\sum_{s<t}g_s$. Hence $B_R(x,y_t)$ differs from the leader objective only by a term independent of $x$. This gives the equivalence for matching gradients and any attainable dual updates. Surjectivity of the gradient map suffices to construct the auxiliary points. The quadratic case gives the lazy $2GD\sqrt T$ bound of §5.4.1.
 
+[Euclidean.lean](../LeanOCO/Chapter05/Euclidean.lean) connects the agile quadratic update to Algorithm 8. The proof constructs the unprojected auxiliary points in one direction and uses uniqueness of the metric projection in the other. See the [first-order proof notes](Chapter03.md) for the constant-step regret bound.
+
 ## Theorem 5.6 and its constants
 
 [Printed statement on pp. 79–80](https://arxiv.org/pdf/1909.05207v3#page=101) · [Lean counterexamples and corrected proofs](../LeanOCO/Chapter05/MirrorDescent.lean)

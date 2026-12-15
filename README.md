@@ -4,7 +4,18 @@
 
 A Lean 4 companion to Elad Hazan’s [*Introduction to Online Convex Optimization*](https://arxiv.org/abs/1909.05207v3).
 
-[Book index](docs/Index.md) · [Regularization](docs/Chapter05.md) · [Projection-free algorithms](docs/Chapter07.md) · [Axiom audit](Audit.lean)
+[Book index](docs/Index.md) · [First-order methods](docs/Chapter03.md) · [Regularization](docs/Chapter05.md) · [Projection-free algorithms](docs/Chapter07.md) · [Axiom audit](Audit.lean)
+
+## Chapters 2–3 · First-order methods
+
+[Theorems 2.1 and 2.2](LeanOCO/Chapter02/Projection.lean) establish projection geometry and constrained optimality. [Chapter 3](docs/Chapter03.md) has checked versions of all four theorems.
+
+| Topic | Bound | Scope |
+| --- | --- | --- |
+| [Online gradient descent](LeanOCO/Chapter03/OGD.lean) | $3GD\sqrt T/2$ | Convex losses |
+| [Lower bound](LeanOCO/Chapter03/LowerBound.lean) | $DG\sqrt T/(2\sqrt 3)$ | Independent fair signs, including learners with finite independent random seeds |
+| [Logarithmic regret](LeanOCO/Chapter03/OGD.lean) | $G^2(1+\log T)/(2\alpha)$ | Strongly convex losses |
+| [Stochastic gradient descent](LeanOCO/Chapter03/SGD.lean) | $3GD/(2\sqrt T)$ | Expected excess loss on finite probability spaces |
 
 ## Chapter 5 · Regularization
 
@@ -60,6 +71,8 @@ import LeanOCO
 
 open LeanOCO.Chapter07
 
+#check LeanOCO.Chapter03.sgd_bound_best
+#check LeanOCO.Chapter05.printed_bound_counterexample
 #check IsOCGRun.tracking
 #check ocg_regret
 #print axioms ocg_regret

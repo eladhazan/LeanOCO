@@ -30,3 +30,10 @@ run_cmd do
 #print axioms LeanOCO.Chapter05.IsAgileOMDRun.regret_le_hessian
 #print axioms LeanOCO.Chapter05.IsAgileOMDRun.regret_le
 #print axioms LeanOCO.Chapter05.eg_regret_le_tuned
+#print axioms LeanOCO.Chapter02.IsProjection.norm_sub_le
+#print axioms LeanOCO.Chapter02.first_order_optimality
+#print axioms LeanOCO.Chapter03.IsOGDRun.regret_le_best
+#print axioms LeanOCO.Chapter03.randomized_regret_lower_bound
+#print axioms LeanOCO.Chapter03.IsOGDRun.regret_le_log_best
+#print axioms LeanOCO.Chapter03.sgd_bound_best
+#print axioms LeanOCO.Chapter05.agile_quadratic_iff_ogd

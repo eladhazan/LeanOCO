@@ -1,6 +1,10 @@
 module
 
-public import LeanOCO.Chapter07.Oracle
-public import LeanOCO.Chapter07.MatrixCompletion
-public import LeanOCO.Chapter05.LocalNorm
+public import LeanOCO.Chapter02.Projection
+public import LeanOCO.Chapter03.LowerBound
+public import LeanOCO.Chapter03.SGD
+public import LeanOCO.Chapter05.Euclidean
 public import LeanOCO.Chapter05.Exponentiated
+public import LeanOCO.Chapter05.LocalNorm
+public import LeanOCO.Chapter07.MatrixCompletion
+public import LeanOCO.Chapter07.Oracle

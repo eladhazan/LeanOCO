@@ -2,6 +2,17 @@
 
 Numbering follows Elad Hazan, [*Introduction to Online Convex Optimization*, second edition, arXiv:1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=5). The index covers selected statements. A link to an external module identifies a candidate for reuse. Its hypotheses, constants and quantifiers still need comparison with the book before it can count toward LeanOCO coverage.
 
+## Projections and first-order methods · §§2.1, 3.1–3.4
+
+[Proof notes](Chapter03.md) give the constants and the finite probability assumptions.
+
+| Book item | LeanOCO proof components |
+| --- | --- |
+| Theorems 2.1 and 2.2 | [Metric projection and first-order optimality](../LeanOCO/Chapter02/Projection.lean) |
+| Algorithm 8, Theorems 3.1 and 3.3 | [`IsOGDRun.regret_le_best` and `IsOGDRun.regret_le_log_best`](../LeanOCO/Chapter03/OGD.lean) |
+| Theorem 3.2 | [Independent signs](../LeanOCO/Chapter03/RandomWalk.lean) and [the lower bound for deterministic and finitely randomized players](../LeanOCO/Chapter03/LowerBound.lean) |
+| Algorithm 9, Theorem 3.4 | [`sgd_bound_best`](../LeanOCO/Chapter03/SGD.lean) for a finite distribution of trajectories |
+
 ## Regularization · §§5.1–5.4
 
 [Proof notes](Chapter05.md) include the one-round check of both displays in Theorem 5.6.
@@ -12,6 +23,7 @@ Numbering follows Elad Hazan, [*Introduction to Online Convex Optimization*, sec
 | Algorithm 13, Theorem 5.2, Lemmas 5.3–5.4 | [Regularized leaders, stability, regret and tuning](../LeanOCO/Chapter05/RFTL.lean) |
 | Lazy Algorithm 14, Lemma 5.5 | [Run equivalence, transfer of regret and quadratic case](../LeanOCO/Chapter05/Equivalence.lean) |
 | Agile Algorithm 14, Theorem 5.6 | [Counterexamples and corrected bounds](../LeanOCO/Chapter05/MirrorDescent.lean) for both orders of the Bregman divergence |
+| §5.4.1 | [Quadratic mirror descent and projected OGD](../LeanOCO/Chapter05/Euclidean.lean) |
 | Algorithm 15, Corollary 5.7 | [Entropy projection](../LeanOCO/Chapter05/Entropy.lean) and [exponentiated gradient](../LeanOCO/Chapter05/Exponentiated.lean) |
 
 ## Verified results · §7.3
@@ -43,8 +55,8 @@ The objective uses the full squared norm. Its quadratic remainder is $\sigma_t^2
 | Ch. | Topic | Status and starting point |
 | --- | --- | --- |
 | 1 | Introduction | Candidate · [ATLAS, Hedge][hedge] for Theorem 1.5 |
-| 2 | Basic Concepts in Convex Optimization | Candidate · [CSLib Frontier, metric projection][ogd] for Theorem 2.1 |
-| 3 | First-Order Algorithms for Online Convex Optimization | Candidate · [Online gradient descent][ogd] and [lower bounds][lower] |
+| 2 | Basic Concepts in Convex Optimization | Verified · [Theorems 2.1–2.2](Chapter03.md). The remaining optimization results are open here. |
+| 3 | First-Order Algorithms for Online Convex Optimization | Verified · [Theorems 3.1–3.4](Chapter03.md), using finite probability spaces in the stochastic results. |
 | 4 | Second-Order Methods | Candidate · [ATLAS, Online Newton Step][ons] |
 | 5 | Regularization | [§§5.1–5.4](Chapter05.md), including a correction to Theorem 5.6. Randomized regularization and [AdaGrad][ada] remain open here. |
 | 6 | Bandit Convex Optimization | Candidate · [Reward-based EXP3][exp3] for §6.2.1 |
@@ -58,11 +70,11 @@ The objective uses the full squared norm. Its quadratic remainder is $\sigma_t^2
 
 ## Selected external declarations
 
-| Book item | Candidate | Comparison to make |
+| Book item | Candidate | Relationship to the local proof |
 | --- | --- | --- |
-| Theorem 3.1 | [`ogd_regret_le_three_halves`][ogd] | Specialize the projection and compare the bound against each comparator with the best-in-hindsight formulation. |
-| Theorem 3.2 | [CSLib Frontier][lower] and [ATLAS][lowerat] | Both consider deterministic causal learners. ATLAS works on an interval. Check the learner class and domain. |
-| Theorem 3.3 | [`ogd_regret_le_log`][ogd] | Match the strong convexity convention and the first step size. |
+| Theorem 3.1 | [`ogd_regret_le_three_halves`][ogd] | LeanOCO derives the projection inequalities and both regret formulations. |
+| Theorem 3.2 | [CSLib Frontier][lower] and [ATLAS][lowerat] | LeanOCO uses an interval and also treats finite random seeds. |
+| Theorem 3.3 | [`ogd_regret_le_log`][ogd] | LeanOCO uses the quadratic lower model with coefficient $\alpha/2$ and begins with $1/\alpha$. |
 | Algorithm 12, Theorem 4.5 | [`IsONSRun` and `ons_regret_le_hazan`][ons] | Check the projection, initialization and horizon condition $T\ge 4$. |
 | Algorithm 13, Lemmas 5.3–5.4 | [CSLib Frontier][ftrl] | Related formulation. The local proof tracks the regularizer scaling and prefix indexing of the book. |
 
