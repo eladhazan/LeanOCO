@@ -4,11 +4,11 @@
 
 A Lean 4 companion to Elad Hazan’s [*Introduction to Online Convex Optimization*](https://arxiv.org/abs/1909.05207v3).
 
-[Book index](docs/Index.md) · [First-order methods](docs/Chapter03.md) · [Second-order methods](docs/Chapter04.md) · [Regularization](docs/Chapter05.md) · [Projection-free algorithms](docs/Chapter07.md) · [Axiom audit](Audit.lean)
+[Book index](docs/Index.md) · [Statement checks and proposed corrections](docs/Corrections.md) · [Axiom audit](Audit.lean)
 
 ## Chapters 2–3 · First-order methods
 
-[Theorems 2.1 and 2.2](LeanOCO/Chapter02/Projection.lean) establish projection geometry and constrained optimality. [Chapter 3](docs/Chapter03.md) has checked versions of all four theorems.
+[Chapter 2](docs/Chapter02.md) covers Theorems and Lemmas 2.1–2.10, including counterexamples and corrected statements for Lemmas 2.5 and 2.9. [Chapter 3](docs/Chapter03.md) has checked versions of all four theorems.
 
 | Topic | Bound | Scope |
 | --- | --- | --- |

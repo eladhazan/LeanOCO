@@ -2,13 +2,21 @@
 
 Numbering follows Elad Hazan, [*Introduction to Online Convex Optimization*, second edition, arXiv:1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=5). The index covers selected statements. A link to an external module identifies a candidate for reuse. Its hypotheses, constants and quantifiers still need comparison with the book before it can count toward LeanOCO coverage.
 
-## Projections and first-order methods · §§2.1, 3.1–3.4
+See [statement checks and proposed corrections](Corrections.md) for counterexamples, revised bounds and assumptions.
 
-[Proof notes](Chapter03.md) give the constants and the finite probability assumptions.
+## Convex optimization and first-order methods · Chapters 2 and 3
+
+The [Chapter 2 notes](Chapter02.md) describe the deterministic optimization results. The [Chapter 3 notes](Chapter03.md) give the online regret bounds and finite probability assumptions.
 
 | Book item | LeanOCO proof components |
 | --- | --- |
 | Theorems 2.1 and 2.2 | [Metric projection and first-order optimality](../LeanOCO/Chapter02/Projection.lean) |
+| Algorithm 3, Theorem 2.3 and Lemmas 2.4–2.5 | [Polyak steps](../LeanOCO/Chapter02/Polyak.lean), [four rates and the full-average counterexample](../LeanOCO/Chapter02/PolyakRates.lean) |
+| Algorithms 4–5, Theorem 2.6 and Lemma 2.7 | [Projected descent with and without regularization](../LeanOCO/Chapter02/Descent.lean) |
+| Lemma 2.8 | [Uniform ball smoothing](../LeanOCO/Chapter02/Smoothing.lean) and [the derivative construction](../LeanOCO/Chapter02/MixedDifference.lean) |
+| Algorithm 6 and Lemma 2.9 | [Corrected step and bound](../LeanOCO/Chapter02/Reduction.lean), [one-dimensional example](../LeanOCO/Chapter02/SmoothingExample.lean) and [asymptotic obstruction](../LeanOCO/Chapter02/SlowRate.lean) |
+| Theorem 2.10 | [Weighted average of projected iterates](../LeanOCO/Chapter02/Averaging.lean) |
+| Algorithm 7, §2.5 | [SVM training and its data-dependent convergence bound](../LeanOCO/Chapter02/SVM.lean) |
 | Algorithm 8, Theorems 3.1 and 3.3 | [`IsOGDRun.regret_le_best` and `IsOGDRun.regret_le_log_best`](../LeanOCO/Chapter03/OGD.lean) |
 | Theorem 3.2 | [Independent signs](../LeanOCO/Chapter03/RandomWalk.lean) and [the lower bound for deterministic and finitely randomized players](../LeanOCO/Chapter03/LowerBound.lean) |
 | Algorithm 9, Theorem 3.4 | [`sgd_bound_best`](../LeanOCO/Chapter03/SGD.lean) for a finite distribution of trajectories |
@@ -77,7 +85,7 @@ The objective uses the full squared norm. Its quadratic remainder is $\sigma_t^2
 | Ch. | Topic | Status and starting point |
 | --- | --- | --- |
 | 1 | Introduction | Candidate · [ATLAS, Hedge][hedge] for Theorem 1.5 |
-| 2 | Basic Concepts in Convex Optimization | Verified · [Theorems 2.1–2.2](Chapter03.md). The remaining optimization results are open here. |
+| 2 | Basic Concepts in Convex Optimization | Verified · [Theorems and Lemmas 2.1–2.10](Chapter02.md), with corrections to Lemmas 2.5 and 2.9. |
 | 3 | First-Order Algorithms for Online Convex Optimization | Verified · [Theorems 3.1–3.4](Chapter03.md), using finite probability spaces in the stochastic results. |
 | 4 | Second-Order Methods | Verified · [Exp-concavity, EWOO and Online Newton Step](Chapter04.md), with explicit horizon conditions. |
 | 5 | Regularization | [§§5.1–5.4](Chapter05.md) and [§5.6](AdaGrad.md). Randomized regularization in §5.5 remains open here. |

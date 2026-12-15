@@ -53,3 +53,13 @@ run_cmd do
 #print axioms LeanOCO.Chapter05.full_best_coefficient
 #print axioms LeanOCO.Chapter05.diag_optimal_coefficient
 #print axioms LeanOCO.Chapter05.full_optimal_coefficient
+#print axioms LeanOCO.Chapter02.polyak_rate
+#print axioms LeanOCO.Chapter02.polyak_average_counterexample
+#print axioms LeanOCO.Chapter02.IsGDRun.geometric
+#print axioms LeanOCO.Chapter02.ridgeGD_rate
+#print axioms LeanOCO.Chapter02.ballSmooth_unitBall
+#print axioms LeanOCO.Chapter02.ballSmooth_smooth
+#print axioms LeanOCO.Chapter02.smoothGD_rate
+#print axioms LeanOCO.Chapter02.smoothing_example_not_isBigO
+#print axioms LeanOCO.Chapter02.weightedGD_spec
+#print axioms LeanOCO.Chapter02.SVM.train_bound
