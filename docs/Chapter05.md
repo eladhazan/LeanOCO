@@ -81,3 +81,7 @@ R_T(u)\le \frac{\log n}{\eta}+2\eta TG_\infty^2.
 $$
 
 Taking $\eta=\sqrt{\log n/(2TG_\infty^2)}$ gives $2G_\infty\sqrt{2T\log n}$. The proof handles a single expert, zero gradient bound and empty horizon separately. The argument avoids differentiating entropy at zero.
+
+## Adaptive gradient descent
+
+[Section 5.6](AdaGrad.md) derives the exact dependence of the regret coefficient on the learning rate, verifies a counterexample to the printed pairing of rate and constant, and states the range condition for singular comparators. Section 5.5 on randomized regularization remains open here.

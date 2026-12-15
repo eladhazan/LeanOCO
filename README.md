@@ -27,6 +27,10 @@ A Lean 4 companion to Elad Hazan’s [*Introduction to Online Convex Optimizatio
 
 **A one-round test of Theorem 5.6.** On $[-1,1]$, take $R(x)=x^2/2$, $f_1(x)=x$ and $\eta=1$. The learner plays zero and the best comparator is $-1$. The regret is $1$, while the displayed bound gives $1/2$. Lean verifies [both counterexamples and corrected estimates](docs/Chapter05.md#theorem-56-and-its-constants). The direction of the Bregman divergence matters for the general statement.
 
+### The sharp constant in AdaGrad
+
+[Section 5.6](docs/AdaGrad.md) proves a matching upper and lower bound for both diagonal and full-matrix AdaGrad. Write $D_*$ for the relevant diameter. At $\eta=\rho D_*$ the exact uniform coefficient multiplying $D_*\operatorname{tr}(H_T)$ is $\rho+1/(2\rho)$. It is $3/2$ at the learning rate in the statement of Theorem 5.12 and $\sqrt 2$ at the rate in its proof. A [649-round example](docs/AdaGrad.md#a-finite-counterexample) separates the two constants even in one dimension.
+
 ## Chapter 7 · Projection-free algorithms
 
 All four numbered theorem and lemma statements have checked versions. [Proof notes](docs/Chapter07.md) describe the indexing and domain assumptions.

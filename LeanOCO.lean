@@ -7,6 +7,7 @@ public import LeanOCO.Chapter04.FirstRound
 public import LeanOCO.Chapter04.NewtonBound
 public import LeanOCO.Chapter05.Euclidean
 public import LeanOCO.Chapter05.Exponentiated
+public import LeanOCO.Chapter05.FullSharp
 public import LeanOCO.Chapter05.LocalNorm
 public import LeanOCO.Chapter07.MatrixCompletion
 public import LeanOCO.Chapter07.Oracle

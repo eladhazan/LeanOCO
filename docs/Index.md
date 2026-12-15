@@ -24,7 +24,7 @@ Numbering follows Elad Hazan, [*Introduction to Online Convex Optimization*, sec
 | Algorithm 12, Theorem 4.5 | [Online Newton step recursion](../LeanOCO/Chapter04/Newton.lean) and [regret](../LeanOCO/Chapter04/NewtonBound.lean) |
 | Lemmas 4.6–4.7 | [Weighted projection](../LeanOCO/Chapter04/WeightedProjection.lean), [log determinant](../LeanOCO/Chapter04/LogDet.lean) and [leverage sum](../LeanOCO/Chapter04/Determinant.lean) |
 
-## Regularization · §§5.1–5.4
+## Regularization · §§5.1–5.4 and 5.6
 
 [Proof notes](Chapter05.md) include the one-round check of both displays in Theorem 5.6.
 
@@ -36,6 +36,17 @@ Numbering follows Elad Hazan, [*Introduction to Online Convex Optimization*, sec
 | Agile Algorithm 14, Theorem 5.6 | [Counterexamples and corrected bounds](../LeanOCO/Chapter05/MirrorDescent.lean) for both orders of the Bregman divergence |
 | §5.4.1 | [Quadratic mirror descent and projected OGD](../LeanOCO/Chapter05/Euclidean.lean) |
 | Algorithm 15, Corollary 5.7 | [Entropy projection](../LeanOCO/Chapter05/Entropy.lean) and [exponentiated gradient](../LeanOCO/Chapter05/Exponentiated.lean) |
+
+### AdaGrad
+
+[The sharp coefficient and corrections](AdaGrad.md) apply to both variants.
+
+| Book item | LeanOCO proof components in `LeanOCO.Chapter05` |
+| --- | --- |
+| Algorithm 19, Theorem 5.12, Lemmas 5.13–5.15 | [Diagonal update](../LeanOCO/Chapter05/Diagonal.lean), [full update](../LeanOCO/Chapter05/Full.lean) and [matrix drift](../LeanOCO/Chapter05/FullDrift.lean) |
+| Lemma 5.11, Proposition 5.16, Corollary 5.17 | Fixed comparator optimization with the gradient range condition, [diagonal](../LeanOCO/Chapter05/DiagonalOpt.lean) and [full](../LeanOCO/Chapter05/FullOpt.lean) |
+| Theorem 5.12, printed learning rate | [649-round counterexample](../LeanOCO/Chapter05/DiagonalExample.lean) and [transfer to full matrices](../LeanOCO/Chapter05/FullExample.lean) |
+| Sharpness for every fixed normalized learning rate | [Diagonal coefficients](../LeanOCO/Chapter05/DiagonalSharp.lean) and [full-matrix coefficients](../LeanOCO/Chapter05/FullSharp.lean) |
 
 ## Verified results · §7.3
 
@@ -69,7 +80,7 @@ The objective uses the full squared norm. Its quadratic remainder is $\sigma_t^2
 | 2 | Basic Concepts in Convex Optimization | Verified · [Theorems 2.1–2.2](Chapter03.md). The remaining optimization results are open here. |
 | 3 | First-Order Algorithms for Online Convex Optimization | Verified · [Theorems 3.1–3.4](Chapter03.md), using finite probability spaces in the stochastic results. |
 | 4 | Second-Order Methods | Verified · [Exp-concavity, EWOO and Online Newton Step](Chapter04.md), with explicit horizon conditions. |
-| 5 | Regularization | [§§5.1–5.4](Chapter05.md), including a correction to Theorem 5.6. Randomized regularization and [AdaGrad][ada] remain open here. |
+| 5 | Regularization | [§§5.1–5.4](Chapter05.md) and [§5.6](AdaGrad.md). Randomized regularization in §5.5 remains open here. |
 | 6 | Bandit Convex Optimization | Candidate · [Reward-based EXP3][exp3] for §6.2.1 |
 | 7 | Projection-Free Algorithms | Verified · [Theorems 7.1 and 7.3, Lemmas 7.2 and 7.4](Chapter07.md). Algorithm 26 uses the fixed-trace hull. |
 | 8 | Games, Duality, and Regret | Candidate · [Zero-sum games and LP duality][game] |
@@ -88,6 +99,7 @@ The objective uses the full squared norm. Its quadratic remainder is $\sigma_t^2
 | Theorem 3.3 | [`ogd_regret_le_log`][ogd] | LeanOCO uses the quadratic lower model with coefficient $\alpha/2$ and begins with $1/\alpha$. |
 | Algorithm 12, Theorem 4.5 | [`IsONSRun` and `ons_regret_le_hazan`][ons] | LeanOCO uses actual weighted minimizers and also gives a bound using the observed gradients. |
 | Algorithm 13, Lemmas 5.3–5.4 | [CSLib Frontier][ftrl] | Related formulation. The local proof tracks the regularizer scaling and prefix indexing of the book. |
+| Algorithm 19 | [CSLib Frontier][ada] | Related work. LeanOCO derives the exact constants for both variants with possibly singular matrices. |
 
 [hedge]: https://github.com/facebookresearch/atlas-lean/blob/3a66aaa9acf257341f3bf192c5b9d0417cac2553/CSLibExt/MachineLearning/Hedge.lean
 [ogd]: https://github.com/cslib-community/cslib-frontier/blob/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf/CslibFrontier/MachineLearning/OnlineLearning/OnlineGradientDescent.lean

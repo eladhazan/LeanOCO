@@ -44,3 +44,12 @@ run_cmd do
 #print axioms LeanOCO.Chapter04.IsONSRun.regret_le_best
 #print axioms LeanOCO.Chapter04.ewoo_regret_best
 #print axioms LeanOCO.Chapter04.ewoo_firstRound_counterexample
+#print axioms LeanOCO.Chapter05.IsDiagRun.regret_le_optimal
+#print axioms LeanOCO.Chapter05.IsFullRun.regret_le_optimum
+#print axioms LeanOCO.Chapter05.unrestricted_diagRegret_counterexample
+#print axioms LeanOCO.Chapter05.diag_printed_bound_counterexample
+#print axioms LeanOCO.Chapter05.full_printed_bound_counterexample
+#print axioms LeanOCO.Chapter05.diag_best_coefficient
+#print axioms LeanOCO.Chapter05.full_best_coefficient
+#print axioms LeanOCO.Chapter05.diag_optimal_coefficient
+#print axioms LeanOCO.Chapter05.full_optimal_coefficient
