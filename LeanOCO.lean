@@ -27,6 +27,15 @@ public import LeanOCO.Chapter07.MatrixCompletion
 public import LeanOCO.Chapter07.Oracle
 public import LeanOCO.Chapter08.Duality
 public import LeanOCO.Chapter08.Minimax
+public import LeanOCO.Chapter09.Compression
+public import LeanOCO.Chapter09.Exercises
+public import LeanOCO.Chapter09.MeasureAzuma
 public import LeanOCO.Chapter10.Dynamic
 public import LeanOCO.Chapter10.FixedShare
 public import LeanOCO.Chapter10.HistoryCheck
+public import LeanOCO.Chapter11.AdaBoost
+public import LeanOCO.Chapter11.Strong
+public import LeanOCO.Chapter12.Boost
+public import LeanOCO.Chapter12.Moreau
+public import LeanOCO.Chapter13.Polar
+public import LeanOCO.Chapter13.VectorGame

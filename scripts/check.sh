@@ -27,3 +27,7 @@ lake exe cache get "${roots[@]}" \
   Mathlib.Topology.MetricSpace.HausdorffDistance
 lake build
 lake env lean Audit.lean
+
+# Replay the compiled declarations in each LeanOCO module against its imports.
+# Limit concurrent imports so the check also works on smaller machines.
+LEAN_NUM_THREADS=2 lake env leanchecker -v LeanOCO

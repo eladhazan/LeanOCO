@@ -4,7 +4,13 @@
 
 A Lean 4 companion to Elad Hazan’s [*Introduction to Online Convex Optimization*](https://arxiv.org/abs/1909.05207v3).
 
-[Book index](docs/Index.md) · [Statement checks and proposed corrections](docs/Corrections.md) · [Axiom audit](Audit.lean)
+[Book index](docs/Book.md) · [Proof guide and related work](docs/Index.md) · [Statement checks and proposed corrections](docs/Corrections.md) · [Axiom audit](Audit.lean)
+
+The [numbered index](docs/Book.md) covers all 13 chapters. It links the book's 82 numbered mathematical results, 16 definitions, one example and 38 algorithms to the Lean sources. Some entries give a corrected statement, a counterexample, or a proof for a more specific model. Read the chapter notes for the assumptions. The numbered guide excludes exercises. The chapter notes identify selected exercises and extensions.
+
+## Chapter 1 · Learning from expert advice
+
+[Weighted majority](docs/Chapter01.md) and its randomized variant share a single probability update. The deterministic bound follows because at least half the probability mass is wrong when the weighted vote errs. [Hedge](LeanOCO/Chapter01/Experts.lean) reuses the Chapter 5 update and the Chapter 6 potential inequality, giving $\eta/2$ on the second moment for nonnegative losses.
 
 ## Chapters 2–3 · First-order methods
 
@@ -70,7 +76,18 @@ Theorem 7.3 in the book gives the constant $8$. The proof here keeps the algorit
 | Theorem 7.3 | [`IsOCGRun.regret_le` and `IsOCGRun.regret_le_sharp`](LeanOCO/Chapter07/OnlineConditionalGradient.lean) prove the printed and strengthened bounds for every comparator and every minimizing tie choice. |
 | Best in hindsight | [`ocg_regret`](LeanOCO/Chapter07/Oracle.lean) proves the stronger bound for the recursive algorithm, with the exponent written as a real power. |
 
-The [chapter index](docs/Index.md) separates local proofs from references for future chapters. All theorem numbers follow arXiv v3.
+## Chapters 8–13 · Games, learning and approachability
+
+| Chapter | Main results and scope |
+| --- | --- |
+| [8 · Games, duality and regret](docs/Chapter08.md) | Linear programming duality via Farkas's lemma. Exponential weights against best responses gives exact minimax by compactness, with finite-time gap $\sqrt{2\log n/T}$. |
+| [9 · Generalization](docs/Chapter09.md) | No free lunch, finite-class PAC learning, online-to-batch conversion, Azuma's inequality and sample compression. The supervised learning proofs use finite example laws. Azuma’s inequality holds on general probability spaces. |
+| [10 · Changing environments](docs/Chapter10.md) | Dynamic regret, Fixed Share and three history algorithms. Dyadic pruning retains logarithmically many active learners. |
+| [11 · Boosting](docs/Chapter11.md) | A margin proof for the unweighted vote, exponential weights, AdaBoost and a finite-domain weak-to-strong learning guarantee. |
+| [12 · Online boosting](docs/Chapter12.md) | Regret for a cascade of weak learners, ball smoothing with a revised radius, and a dimension-independent bound from Moreau smoothing. |
+| [13 · Blackwell approachability](docs/Chapter13.md) | Approachability and both reductions for continuous separately affine games. A centered lift gives a diameter bound. |
+
+The [statement checks](docs/Corrections.md) include small examples to test the hypotheses. For instance, for $U(x,y)=(x-y)^2$ on the unit interval, every column has a response with payoff zero. Yet an opponent can keep every payoff at least $1/4$ against a causal strategy. The [Lean construction](LeanOCO/Chapter13/VectorGame.lean) explains why continuity alone cannot suffice for Theorem 13.4.
 
 ## Check the proofs
 
@@ -82,7 +99,7 @@ cd LeanOCO
 bash scripts/check.sh
 ```
 
-This downloads the required Mathlib cache, runs `lake build` and checks the public theorems under `LeanOCO` for unexpected axioms. The allowlist is `propext`, `Classical.choice` and `Quot.sound`. In particular, a proof using `sorry` fails the audit.
+This downloads the required Mathlib cache, runs `lake build` and checks the public theorems under `LeanOCO` for unexpected axioms. The allowlist is `propext`, `Classical.choice` and `Quot.sound`. In particular, a proof using `sorry` fails the audit. Finally, `leanchecker` replays each compiled LeanOCO module in the Lean kernel against its imports.
 
 To inspect the statements in a Lean file in this project, use
 
@@ -91,10 +108,13 @@ import LeanOCO
 
 open LeanOCO.Chapter07
 
+#check LeanOCO.Chapter01.hedge_second_order
 #check LeanOCO.Chapter03.sgd_bound_best
 #check LeanOCO.Chapter05.printed_bound_counterexample
 #check IsOCGRun.tracking
 #check ocg_regret
+#check LeanOCO.Chapter08.minimax_eq
+#check LeanOCO.Chapter13.blackwell
 #print axioms ocg_regret
 ```
 
@@ -102,4 +122,4 @@ open LeanOCO.Chapter07
 
 LeanOCO uses Lean 4.35.0, [Mathlib](https://github.com/leanprover-community/mathlib4) and Sebastian Pokutta’s [*Frank–Wolfe: the core*](https://lemmata.iol.berlin/frank-wolfe-core/) in the [Lemmata repository](https://github.com/ZIB-IOL/lemmata). The [pinned sources](lake-manifest.json) supply the linear minimization oracle, Hilbert-space Frank–Wolfe step and derivative of squared distance. The Lemmata entry is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-The initial formalization and proof notes were developed with OpenAI Codex. Lean checks the formal statements. The [book index](docs/Index.md) links each result to its assumptions and proof notes.
+The initial formalization and proof notes were developed with OpenAI Codex. Lean checks the formal statements. The [book index](docs/Book.md) links each result to its assumptions and proof notes.

@@ -18,41 +18,15 @@ run_cmd do
   if count == 0 then throwError "No LeanOCO theorems found"
   logInfo m!"Audited {count} public LeanOCO theorems."
 
-#print axioms LeanOCO.Chapter07.IsOCGRun.tracking
-#print axioms LeanOCO.Chapter07.IsOCGRun.regret_le
-#print axioms LeanOCO.Chapter07.ocg_regret
-#print axioms LeanOCO.Chapter07.conditionalGradient_rate
-#print axioms LeanOCO.Chapter07.matrixCompletion_rate
-#print axioms LeanOCO.Chapter05.IsRFTLRun.regret_le_hessian
-#print axioms LeanOCO.Chapter05.lazyOMDRun_iff_rftlRun
-#print axioms LeanOCO.Chapter05.printed_bound_counterexample
-#print axioms LeanOCO.Chapter05.printed_tuned_bound_counterexample
-#print axioms LeanOCO.Chapter05.IsAgileOMDRun.regret_le_hessian
-#print axioms LeanOCO.Chapter05.IsAgileOMDRun.regret_le
-#print axioms LeanOCO.Chapter05.eg_regret_le_tuned
+#print axioms LeanOCO.Chapter01.deterministic_lower_bound
+#print axioms LeanOCO.Chapter01.expert_guarantees
+#print axioms LeanOCO.Chapter01.weighted_majority
+#print axioms LeanOCO.Chapter01.rwm
+#print axioms LeanOCO.Chapter01.hedge_second_order
+#print axioms LeanOCO.Chapter01.hedge
+
 #print axioms LeanOCO.Chapter02.IsProjection.norm_sub_le
 #print axioms LeanOCO.Chapter02.first_order_optimality
-#print axioms LeanOCO.Chapter03.IsOGDRun.regret_le_best
-#print axioms LeanOCO.Chapter03.randomized_regret_lower_bound
-#print axioms LeanOCO.Chapter03.IsOGDRun.regret_le_log_best
-#print axioms LeanOCO.Chapter03.sgd_bound_best
-#print axioms LeanOCO.Chapter05.agile_quadratic_iff_ogd
-#print axioms LeanOCO.Chapter04.expConcave_iff_hessian
-#print axioms LeanOCO.Chapter04.expConcave_lower
-#print axioms LeanOCO.Chapter04.trace_sub_le_logdet
-#print axioms LeanOCO.Chapter04.IsONSRun.regret_le_data
-#print axioms LeanOCO.Chapter04.IsONSRun.regret_le_best
-#print axioms LeanOCO.Chapter04.ewoo_regret_best
-#print axioms LeanOCO.Chapter04.ewoo_firstRound_counterexample
-#print axioms LeanOCO.Chapter05.IsDiagRun.regret_le_optimal
-#print axioms LeanOCO.Chapter05.IsFullRun.regret_le_optimum
-#print axioms LeanOCO.Chapter05.unrestricted_diagRegret_counterexample
-#print axioms LeanOCO.Chapter05.diag_printed_bound_counterexample
-#print axioms LeanOCO.Chapter05.full_printed_bound_counterexample
-#print axioms LeanOCO.Chapter05.diag_best_coefficient
-#print axioms LeanOCO.Chapter05.full_best_coefficient
-#print axioms LeanOCO.Chapter05.diag_optimal_coefficient
-#print axioms LeanOCO.Chapter05.full_optimal_coefficient
 #print axioms LeanOCO.Chapter02.polyak_rate
 #print axioms LeanOCO.Chapter02.polyak_average_counterexample
 #print axioms LeanOCO.Chapter02.IsGDRun.geometric
@@ -63,6 +37,41 @@ run_cmd do
 #print axioms LeanOCO.Chapter02.smoothing_example_not_isBigO
 #print axioms LeanOCO.Chapter02.weightedGD_spec
 #print axioms LeanOCO.Chapter02.SVM.train_bound
+#print axioms LeanOCO.Chapter02.gradientDescent_bound
+#print axioms LeanOCO.Chapter02.gradientPath_polyak
+
+#print axioms LeanOCO.Chapter03.IsOGDRun.regret_le_best
+#print axioms LeanOCO.Chapter03.randomized_regret_lower_bound
+#print axioms LeanOCO.Chapter03.IsOGDRun.regret_le_log_best
+#print axioms LeanOCO.Chapter03.sgd_bound_best
+#print axioms LeanOCO.Chapter03.SVM.unbiased
+#print axioms LeanOCO.Chapter03.SVM.expected_bound
+
+#print axioms LeanOCO.Chapter04.expConcave_iff_hessian
+#print axioms LeanOCO.Chapter04.expConcave_lower
+#print axioms LeanOCO.Chapter04.trace_sub_le_logdet
+#print axioms LeanOCO.Chapter04.IsONSRun.regret_le_data
+#print axioms LeanOCO.Chapter04.IsONSRun.regret_le_best
+#print axioms LeanOCO.Chapter04.ewoo_regret_best
+#print axioms LeanOCO.Chapter04.ewoo_firstRound_counterexample
+
+#print axioms LeanOCO.Chapter05.IsRFTLRun.regret_le_hessian
+#print axioms LeanOCO.Chapter05.lazyOMDRun_iff_rftlRun
+#print axioms LeanOCO.Chapter05.printed_bound_counterexample
+#print axioms LeanOCO.Chapter05.printed_tuned_bound_counterexample
+#print axioms LeanOCO.Chapter05.IsAgileOMDRun.regret_le_hessian
+#print axioms LeanOCO.Chapter05.IsAgileOMDRun.regret_le
+#print axioms LeanOCO.Chapter05.eg_regret_le_tuned
+#print axioms LeanOCO.Chapter05.agile_quadratic_iff_ogd
+#print axioms LeanOCO.Chapter05.IsDiagRun.regret_le_optimal
+#print axioms LeanOCO.Chapter05.IsFullRun.regret_le_optimum
+#print axioms LeanOCO.Chapter05.unrestricted_diagRegret_counterexample
+#print axioms LeanOCO.Chapter05.diag_printed_bound_counterexample
+#print axioms LeanOCO.Chapter05.full_printed_bound_counterexample
+#print axioms LeanOCO.Chapter05.diag_best_coefficient
+#print axioms LeanOCO.Chapter05.full_best_coefficient
+#print axioms LeanOCO.Chapter05.diag_optimal_coefficient
+#print axioms LeanOCO.Chapter05.full_optimal_coefficient
 #print axioms LeanOCO.Chapter05.FPL.Oracle.sampled_regret_sharp
 #print axioms LeanOCO.Chapter05.FPL.Oracle.mean_regret_sharp
 #print axioms LeanOCO.Chapter05.FPL.Oracle.optimal_regret
@@ -74,6 +83,7 @@ run_cmd do
 #print axioms LeanOCO.Chapter05.ExpertFPL.expected_loss
 #print axioms LeanOCO.Chapter05.ExpertFPL.algorithm18
 #print axioms LeanOCO.Chapter05.ExpertFPL.regret_tuned
+
 #print axioms LeanOCO.Chapter06.Explore.played_le_estimated
 #print axioms LeanOCO.Chapter06.Explore.regret_le_best
 #print axioms LeanOCO.Chapter06.Exp3.regret_second_moment
@@ -100,16 +110,11 @@ run_cmd do
 #print axioms LeanOCO.Chapter06.SCRiBLe.IsRun.regret_tuned
 #print axioms LeanOCO.Chapter06.SCRiBLe.IsRun.regret_balanced
 
-#print axioms LeanOCO.Chapter01.deterministic_lower_bound
-#print axioms LeanOCO.Chapter01.expert_guarantees
-#print axioms LeanOCO.Chapter01.weighted_majority
-#print axioms LeanOCO.Chapter01.rwm
-#print axioms LeanOCO.Chapter01.hedge_second_order
-#print axioms LeanOCO.Chapter01.hedge
-#print axioms LeanOCO.Chapter02.gradientDescent_bound
-#print axioms LeanOCO.Chapter02.gradientPath_polyak
-#print axioms LeanOCO.Chapter03.SVM.unbiased
-#print axioms LeanOCO.Chapter03.SVM.expected_bound
+#print axioms LeanOCO.Chapter07.IsOCGRun.tracking
+#print axioms LeanOCO.Chapter07.IsOCGRun.regret_le
+#print axioms LeanOCO.Chapter07.ocg_regret
+#print axioms LeanOCO.Chapter07.conditionalGradient_rate
+#print axioms LeanOCO.Chapter07.matrixCompletion_rate
 
 #print axioms LeanOCO.Chapter08.LP.farkas
 #print axioms LeanOCO.Chapter08.LP.attained
@@ -121,6 +126,20 @@ run_cmd do
 #print axioms LeanOCO.Chapter08.minimax
 #print axioms LeanOCO.Chapter08.minimax_eq
 #print axioms LeanOCO.Chapter08.simpleLP_approx
+
+#print axioms LeanOCO.Chapter09.no_free_lunch
+#print axioms LeanOCO.Chapter09.finite_agnostic_pac
+#print axioms LeanOCO.Chapter09.online_to_batch
+#print axioms LeanOCO.Chapter09.Martingale.azuma
+#print axioms LeanOCO.Chapter09.measure_azuma
+#print axioms LeanOCO.Chapter09.tails_differ
+#print axioms LeanOCO.Chapter09.compression_tail
+#print axioms LeanOCO.Chapter09.compression_book
+#print axioms LeanOCO.Chapter09.online_confidence
+#print axioms LeanOCO.Chapter09.hard_domain
+#print axioms LeanOCO.Chapter09.label_noise
+#print axioms LeanOCO.Chapter09.gap_increment
+
 #print axioms LeanOCO.Chapter10.dynamic_tuned
 #print axioms LeanOCO.Chapter10.AdaptiveLE.bound
 #print axioms LeanOCO.Chapter10.fixed_step
@@ -135,3 +154,43 @@ run_cmd do
 #print axioms LeanOCO.Chapter10.alive_card
 #print axioms LeanOCO.Chapter10.alive_cover
 #print axioms LeanOCO.Chapter10.flh2_work
+
+#print axioms LeanOCO.Chapter11.Policy.algorithm34
+#print axioms LeanOCO.Chapter11.Policy.margin
+#print axioms LeanOCO.Chapter11.eg_training
+#print axioms LeanOCO.Chapter11.AdaBoost.potential
+#print axioms LeanOCO.Chapter11.AdaBoost.algorithm35
+#print axioms LeanOCO.Chapter11.eg_generalization
+#print axioms LeanOCO.Chapter11.weak_to_strong
+#print axioms LeanOCO.Chapter11.weak_pac_to_strong
+
+#print axioms LeanOCO.Chapter12.IsWeak.compete_hull
+#print axioms LeanOCO.Chapter12.cascade_causal
+#print axioms LeanOCO.Chapter12.projection_extension
+#print axioms LeanOCO.Chapter12.extension_error
+#print axioms LeanOCO.Chapter12.extension_counterexample
+#print axioms LeanOCO.Chapter12.extension_ball_counterexample
+#print axioms LeanOCO.Chapter12.smooth_regret
+#print axioms LeanOCO.Chapter12.boost_tuned
+#print axioms LeanOCO.Chapter12.moreau_smooth
+#print axioms LeanOCO.Chapter12.moreau_boost
+
+#print axioms LeanOCO.Chapter13.mixed_game
+#print axioms LeanOCO.Chapter13.blackwell
+#print axioms LeanOCO.Chapter13.response_iff_separable
+#print axioms LeanOCO.Chapter13.distance_duality
+#print axioms LeanOCO.Chapter13.approach_of_regret
+#print axioms LeanOCO.Chapter13.ogd_strategy
+#print axioms LeanOCO.Chapter13.Counterexample.squared_error
+#print axioms LeanOCO.Chapter13.polar_distance
+#print axioms LeanOCO.Chapter13.regret_of_approach
+#print axioms LeanOCO.Chapter13.polar_approachable
+#print axioms LeanOCO.Chapter13.approach_to_olo
+#print axioms LeanOCO.Chapter13.uncentered_example
+#print axioms LeanOCO.Chapter13.oco_to_approach
+#print axioms LeanOCO.Chapter13.feedback_causal
+#print axioms LeanOCO.Chapter13.feedback_approachable
+#print axioms LeanOCO.Chapter13.approach_to_oco
+#print axioms LeanOCO.Chapter13.approachable_no_common_row
+#print axioms LeanOCO.Chapter13.polarSet_convex
+#print axioms LeanOCO.Chapter13.bipolar

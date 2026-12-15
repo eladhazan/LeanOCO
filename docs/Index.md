@@ -1,6 +1,6 @@
-# Book and theorem index
+# Proof guide and related work
 
-Numbering follows Elad Hazan, [*Introduction to Online Convex Optimization*, second edition, arXiv:1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=5). The index covers selected statements. A link to an external module identifies a candidate for reuse. Its hypotheses, constants and quantifiers still need comparison with the book before it can count toward LeanOCO coverage.
+Numbering follows Elad Hazan, [*Introduction to Online Convex Optimization*, second edition, arXiv:1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=5). See the [complete numbered index](Book.md) for all 13 chapters. This guide gives additional proof components for Chapters 2–7 and pointers to related work. A link to an external module identifies a candidate for reuse. Its hypotheses, constants and quantifiers still need comparison with the book before it can count toward LeanOCO coverage.
 
 See [statement checks and proposed corrections](Corrections.md) for counterexamples, revised bounds and assumptions.
 
@@ -11,6 +11,7 @@ The [Chapter 2 notes](Chapter02.md) describe the deterministic optimization resu
 | Book item | LeanOCO proof components |
 | --- | --- |
 | Theorems 2.1 and 2.2 | [Metric projection and first-order optimality](../LeanOCO/Chapter02/Projection.lean) |
+| Algorithm 2 | [Gradient descent for an arbitrary nonnegative schedule](../LeanOCO/Chapter02/Gradient.lean) |
 | Algorithm 3, Theorem 2.3 and Lemmas 2.4–2.5 | [Polyak steps](../LeanOCO/Chapter02/Polyak.lean), [four rates and the full-average counterexample](../LeanOCO/Chapter02/PolyakRates.lean) |
 | Algorithms 4–5, Theorem 2.6 and Lemma 2.7 | [Projected descent with and without regularization](../LeanOCO/Chapter02/Descent.lean) |
 | Lemma 2.8 | [Uniform ball smoothing](../LeanOCO/Chapter02/Smoothing.lean) and [the derivative construction](../LeanOCO/Chapter02/MixedDifference.lean) |
@@ -20,6 +21,7 @@ The [Chapter 2 notes](Chapter02.md) describe the deterministic optimization resu
 | Algorithm 8, Theorems 3.1 and 3.3 | [`IsOGDRun.regret_le_best` and `IsOGDRun.regret_le_log_best`](../LeanOCO/Chapter03/OGD.lean) |
 | Theorem 3.2 | [Independent signs](../LeanOCO/Chapter03/RandomWalk.lean) and [the lower bound for deterministic and finitely randomized players](../LeanOCO/Chapter03/LowerBound.lean) |
 | Algorithm 9, Theorem 3.4 | [`sgd_bound_best`](../LeanOCO/Chapter03/SGD.lean) for a finite distribution of trajectories |
+| Algorithm 10 | [Stochastic SVM training](../LeanOCO/Chapter03/SVM.lean) |
 
 ## Second-order methods · §§4.2–4.4
 
@@ -104,28 +106,29 @@ The objective uses the full squared norm. Its quadratic remainder is $\sigma_t^2
 
 ## Chapter map
 
-**Candidate** identifies a related external source. **Unmapped** means this index has yet to identify a corresponding module. **Verified** refers to local theorems checked by Lean.
+The links below point to local proof notes. The [numbered index](Book.md) links individual book items to Lean declarations.
 
 | Ch. | Topic | Status and starting point |
 | --- | --- | --- |
-| 1 | Introduction | Candidate · [ATLAS, Hedge][hedge] for Theorem 1.5 |
-| 2 | Basic Concepts in Convex Optimization | Verified · [Theorems and Lemmas 2.1–2.10](Chapter02.md), with corrections to Lemmas 2.5 and 2.9. |
-| 3 | First-Order Algorithms for Online Convex Optimization | Verified · [Theorems 3.1–3.4](Chapter03.md), using finite probability spaces in the stochastic results. |
-| 4 | Second-Order Methods | Verified · [Exp-concavity, EWOO and Online Newton Step](Chapter04.md), with explicit horizon conditions. |
-| 5 | Regularization | Verified · [§§5.1–5.4](Chapter05.md), [§5.5](FPL.md) and [§5.6](AdaGrad.md), with corrections to Theorems 5.6, 5.8 and 5.12. |
-| 6 | Bandit Convex Optimization | Verified · [Algorithms 20–24](Chapter06.md), with corrections to Corollary 6.8 and Theorem 6.9. SCRiBLe assumes a trajectory law with fresh uniform samples. |
-| 7 | Projection-Free Algorithms | Verified · [Theorems 7.1 and 7.3, Lemmas 7.2 and 7.4](Chapter07.md). Algorithm 26 uses the fixed-trace hull. |
-| 8 | Games, Duality, and Regret | Candidate · [Zero-sum games and LP duality][game] |
-| 9 | Learning Theory, Generalization, and Online Convex Optimization | Candidate · [Online-to-batch conversion][batch] |
-| 10 | Learning in Changing Environments | Candidate · [Dynamic regret][dynamic] for §10.1 |
-| 11 | Boosting and Regret | Candidate · [AdaBoost][boost] for §11.2.3 |
-| 12 | Online Boosting | Unmapped |
-| 13 | Blackwell Approachability and Online Convex Optimization | Candidate · [Blackwell's theorem][blackwell] for §13.1. The two reductions remain unmapped. |
+| 1 | Introduction | [Weighted majority and Hedge](Chapter01.md) |
+| 2 | Basic Concepts in Convex Optimization | [Theorems and Lemmas 2.1–2.10](Chapter02.md), with corrections to Lemmas 2.5 and 2.9. |
+| 3 | First-Order Algorithms for Online Convex Optimization | [Theorems 3.1–3.4](Chapter03.md), using finite probability spaces in the stochastic results. |
+| 4 | Second-Order Methods | [Exp-concavity, EWOO and Online Newton Step](Chapter04.md), with explicit horizon conditions. |
+| 5 | Regularization | [§§5.1–5.4](Chapter05.md), [§5.5](FPL.md) and [§5.6](AdaGrad.md), with corrections to Theorems 5.6, 5.8 and 5.12. |
+| 6 | Bandit Convex Optimization | [Algorithms 20–24](Chapter06.md), with corrections to Corollary 6.8 and Theorem 6.9. SCRiBLe assumes a trajectory law with fresh uniform samples. |
+| 7 | Projection-Free Algorithms | [Theorems 7.1 and 7.3, Lemmas 7.2 and 7.4](Chapter07.md). Algorithm 26 uses the fixed-trace hull. |
+| 8 | Games, Duality, and Regret | [Farkas, LP duality and minimax](Chapter08.md) |
+| 9 | Learning Theory, Generalization, and Online Convex Optimization | [Finite sampling, PAC learning, online to batch and compression](Chapter09.md) |
+| 10 | Learning in Changing Environments | [Dynamic regret, Fixed Share and history algorithms](Chapter10.md) |
+| 11 | Boosting and Regret | [Weak learning, boosting and AdaBoost](Chapter11.md) |
+| 12 | Online Boosting | [Weak online learners, smoothing and regret](Chapter12.md) |
+| 13 | Blackwell Approachability and Online Convex Optimization | [Blackwell’s theorem and both reductions](Chapter13.md) |
 
-## Selected external declarations
+## Related external declarations
 
 | Book item | Candidate | Relationship to the local proof |
 | --- | --- | --- |
+| Theorem 1.5 | [ATLAS Hedge][hedge] | The local proof reuses the Chapter 5 update and the Chapter 6 one-step estimate. |
 | Theorem 3.1 | [`ogd_regret_le_three_halves`][ogd] | LeanOCO derives the projection inequalities and both regret formulations. |
 | Theorem 3.2 | [CSLib Frontier][lower] and [ATLAS][lowerat] | LeanOCO uses an interval and also treats finite random seeds. |
 | Theorem 3.3 | [`ogd_regret_le_log`][ogd] | LeanOCO uses the quadratic lower model with coefficient $\alpha/2$ and begins with $1/\alpha$. |
@@ -133,6 +136,11 @@ The objective uses the full squared norm. Its quadratic remainder is $\sigma_t^2
 | Algorithm 13, Lemmas 5.3–5.4 | [CSLib Frontier][ftrl] | Related formulation. The local proof tracks the regularizer scaling and prefix indexing of the book. |
 | Algorithm 19 | [CSLib Frontier][ada] | Related work. LeanOCO derives the exact constants for both variants with possibly singular matrices. |
 | Algorithm 21 | [Reward-based EXP3][exp3] | LeanOCO uses the loss-based update of §6.2.1 and computes the expectation recursively. |
+| Theorem 8.3 | [Zero-sum games][game] | The local minimax proof takes the limit of finite-time regret guarantees. |
+| Theorem 9.5 | [Online-to-batch conversion][batch] | The local proof uses one excess-loss martingale for finite sampling laws. |
+| Theorem 10.1 | [Dynamic regret][dynamic] | The local proof retains the comparator movement term and the squared diameter separately. |
+| Algorithm 35 | [AdaBoost][boost] | The local proof models weak calls with a finite sampling tree and handles a perfect round. |
+| Theorem 13.4 | [Blackwell approachability][blackwell] | The local proofs include causal strategies for both directions of the reduction. |
 
 [hedge]: https://github.com/facebookresearch/atlas-lean/blob/3a66aaa9acf257341f3bf192c5b9d0417cac2553/CSLibExt/MachineLearning/Hedge.lean
 [ogd]: https://github.com/cslib-community/cslib-frontier/blob/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf/CslibFrontier/MachineLearning/OnlineLearning/OnlineGradientDescent.lean
