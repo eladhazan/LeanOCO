@@ -1,12 +1,15 @@
 module
 
+public import LeanOCO.Chapter01.Majority
 public import LeanOCO.Chapter02.Averaging
+public import LeanOCO.Chapter02.Gradient
 public import LeanOCO.Chapter02.PolyakRates
 public import LeanOCO.Chapter02.Projection
 public import LeanOCO.Chapter02.SVM
 public import LeanOCO.Chapter02.SlowRate
 public import LeanOCO.Chapter03.LowerBound
 public import LeanOCO.Chapter03.SGD
+public import LeanOCO.Chapter03.SVM
 public import LeanOCO.Chapter04.FirstRound
 public import LeanOCO.Chapter04.NewtonBound
 public import LeanOCO.Chapter05.Euclidean
@@ -22,3 +25,8 @@ public import LeanOCO.Chapter06.SCRiBLe
 public import LeanOCO.Chapter06.SphereScalar
 public import LeanOCO.Chapter07.MatrixCompletion
 public import LeanOCO.Chapter07.Oracle
+public import LeanOCO.Chapter08.Duality
+public import LeanOCO.Chapter08.Minimax
+public import LeanOCO.Chapter10.Dynamic
+public import LeanOCO.Chapter10.FixedShare
+public import LeanOCO.Chapter10.HistoryCheck

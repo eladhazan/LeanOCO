@@ -62,3 +62,9 @@ $$
 $$
 
 The finite formulation allows dependence between rounds, subject to the stated conditional unbiasedness. General probability spaces remain outside this proof.
+
+## Algorithm 10
+
+[Stochastic SVM training](../LeanOCO/Chapter03/SVM.lean) uses the [Chapter 2 objective](../LeanOCO/Chapter02/SVM.lean) with the label folded into each example $z_i$. At each round the algorithm draws a fresh uniform index. The sampled direction is unbiased for the chosen full subgradient, including the convention at the hinge.
+
+For the schedule $1/t$ in one-based rounds, initialization at zero and $c\lVert z_i\rVert\le B$, every iterate stays in the ball of radius $B$. The direction has norm at most $2B$. The theorem `expected_bound` bounds expected excess over any comparator by $2B^2(1+\log T)/T$ for $T\ge1$. The proof averages the pre-update points and evaluates the expectation over the whole tree of sample choices.

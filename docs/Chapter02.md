@@ -89,3 +89,14 @@ F(\bar x_T)-F(u)\le\frac{8B^2}{T+1}.
 $$
 
 The proof of `SVM.train_bound` includes the subgradient choice at margin one. It requires no projection or a priori bound on the comparator.
+
+## Algorithm 2
+
+[Unconstrained gradient descent](../LeanOCO/Chapter02/Gradient.lean) takes a prescribed schedule. The function `gradientDescent` returns the best of all $T+1$ points including initialization. For any comparator $u$, `gradientDescent_bound` gives
+
+$$
+2\Big(\sum_t \eta_t\Big)(f(x_{\rm best})-f(u)) + \lVert x_T-u\rVert^2
+\le \lVert x_0-u\rVert^2 + \sum_t \eta_t^2\lVert g(x_t)\rVert^2.
+$$
+
+Only nonnegative steps and a supporting linear lower bound are needed. The statement covers zero steps and the empty horizon. The identity `gradientPath_polyak` recovers the path of Algorithm 3 with its data-dependent schedule.
