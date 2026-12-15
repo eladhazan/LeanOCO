@@ -32,7 +32,7 @@ The [Chapter 2 notes](Chapter02.md) describe the deterministic optimization resu
 | Algorithm 12, Theorem 4.5 | [Online Newton step recursion](../LeanOCO/Chapter04/Newton.lean) and [regret](../LeanOCO/Chapter04/NewtonBound.lean) |
 | Lemmas 4.6–4.7 | [Weighted projection](../LeanOCO/Chapter04/WeightedProjection.lean), [log determinant](../LeanOCO/Chapter04/LogDet.lean) and [leverage sum](../LeanOCO/Chapter04/Determinant.lean) |
 
-## Regularization · §§5.1–5.4 and 5.6
+## Regularization · §§5.1–5.6
 
 [Proof notes](Chapter05.md) include the one-round check of both displays in Theorem 5.6.
 
@@ -44,6 +44,15 @@ The [Chapter 2 notes](Chapter02.md) describe the deterministic optimization resu
 | Agile Algorithm 14, Theorem 5.6 | [Counterexamples and corrected bounds](../LeanOCO/Chapter05/MirrorDescent.lean) for both orders of the Bregman divergence |
 | §5.4.1 | [Quadratic mirror descent and projected OGD](../LeanOCO/Chapter05/Euclidean.lean) |
 | Algorithm 15, Corollary 5.7 | [Entropy projection](../LeanOCO/Chapter05/Entropy.lean) and [exponentiated gradient](../LeanOCO/Chapter05/Exponentiated.lean) |
+
+### Randomized regularization
+
+[Proof notes](FPL.md) give the sharp uniform coefficient, examples and the two roles of exponential memorylessness.
+
+| Book item | LeanOCO proof components in `LeanOCO.Chapter05` |
+| --- | --- |
+| Algorithms 16–17, Theorem 5.8 and Corollary 5.9 | [Density translations and oracle](../LeanOCO/Chapter05/FPL.lean), [interpolation](../LeanOCO/Chapter05/FPLSharp.lean), [sharpness and counterexamples](../LeanOCO/Chapter05/FPLExample.lean) |
+| Algorithm 18, Theorem 5.10 | [Expert advice with a single exponential product draw](../LeanOCO/Chapter05/ExpertFPL.lean) |
 
 ### AdaGrad
 
@@ -88,7 +97,7 @@ The objective uses the full squared norm. Its quadratic remainder is $\sigma_t^2
 | 2 | Basic Concepts in Convex Optimization | Verified · [Theorems and Lemmas 2.1–2.10](Chapter02.md), with corrections to Lemmas 2.5 and 2.9. |
 | 3 | First-Order Algorithms for Online Convex Optimization | Verified · [Theorems 3.1–3.4](Chapter03.md), using finite probability spaces in the stochastic results. |
 | 4 | Second-Order Methods | Verified · [Exp-concavity, EWOO and Online Newton Step](Chapter04.md), with explicit horizon conditions. |
-| 5 | Regularization | [§§5.1–5.4](Chapter05.md) and [§5.6](AdaGrad.md). Randomized regularization in §5.5 remains open here. |
+| 5 | Regularization | Verified · [§§5.1–5.4](Chapter05.md), [§5.5](FPL.md) and [§5.6](AdaGrad.md), with corrections to Theorems 5.6, 5.8 and 5.12. |
 | 6 | Bandit Convex Optimization | Candidate · [Reward-based EXP3][exp3] for §6.2.1 |
 | 7 | Projection-Free Algorithms | Verified · [Theorems 7.1 and 7.3, Lemmas 7.2 and 7.4](Chapter07.md). Algorithm 26 uses the fixed-trace hull. |
 | 8 | Games, Duality, and Regret | Candidate · [Zero-sum games and LP duality][game] |

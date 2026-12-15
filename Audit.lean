@@ -63,3 +63,14 @@ run_cmd do
 #print axioms LeanOCO.Chapter02.smoothing_example_not_isBigO
 #print axioms LeanOCO.Chapter02.weightedGD_spec
 #print axioms LeanOCO.Chapter02.SVM.train_bound
+#print axioms LeanOCO.Chapter05.FPL.Oracle.sampled_regret_sharp
+#print axioms LeanOCO.Chapter05.FPL.Oracle.mean_regret_sharp
+#print axioms LeanOCO.Chapter05.FPL.Oracle.optimal_regret
+#print axioms LeanOCO.Chapter05.FPL.unit_interval_sensitivity
+#print axioms LeanOCO.Chapter05.FPL.tuned_counterexample
+#print axioms LeanOCO.Chapter05.FPL.square_example
+#print axioms LeanOCO.Chapter05.FPL.square_lower_bound
+#print axioms LeanOCO.Chapter05.FPL.square_sampled_eq
+#print axioms LeanOCO.Chapter05.ExpertFPL.expected_loss
+#print axioms LeanOCO.Chapter05.ExpertFPL.algorithm18
+#print axioms LeanOCO.Chapter05.ExpertFPL.regret_tuned
