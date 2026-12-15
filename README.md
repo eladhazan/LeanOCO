@@ -35,6 +35,14 @@ A Lean 4 companion to Elad Hazan’s [*Introduction to Online Convex Optimizatio
 
 [Section 5.6](docs/AdaGrad.md) proves a matching upper and lower bound for both diagonal and full-matrix AdaGrad. Write $D_*$ for the relevant diameter. At $\eta=\rho D_*$ the exact uniform coefficient multiplying $D_*\operatorname{tr}(H_T)$ is $\rho+1/(2\rho)$. It is $3/2$ at the learning rate in the statement of Theorem 5.12 and $\sqrt 2$ at the rate in its proof. A [649-round example](docs/AdaGrad.md#a-finite-counterexample) separates the two constants even in one dimension.
 
+## Chapter 6 · Bandit convex optimization
+
+[Algorithms 20–24](docs/Chapter06.md) cover multiarmed bandits, the first-order reduction, FKM and SCRiBLe. The proofs include the uniform-sphere gradient identity for every continuous loss in positive finite dimension. SCRiBLe's regret bound applies to runs with fresh uniform directions and integrable losses and pairings.
+
+* [EXP3](LeanOCO/Chapter06/Exp3.lean) gives $\tfrac32\sqrt{Tn\log n}$ at the book's step and $\sqrt{2Tn\log n}$ after tuning.
+* [Ellipsoid sampling](docs/Chapter06.md#correction-to-corollary-68) needs the inverse transpose for general maps. A quarter turn in the plane reverses the printed estimate.
+* [FKM](docs/Chapter06.md#fkm-and-theorem-69) gives $[nD+(3+D)G]T^{3/4}$. With a small affine loss, the printed expression gives 36 and the actual regret is at least 46.
+
 ## Chapter 7 · Projection-free algorithms
 
 All four numbered theorem and lemma statements have checked versions. [Proof notes](docs/Chapter07.md) describe the indexing and domain assumptions.

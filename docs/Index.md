@@ -65,6 +65,21 @@ The [Chapter 2 notes](Chapter02.md) describe the deterministic optimization resu
 | Theorem 5.12, printed learning rate | [649-round counterexample](../LeanOCO/Chapter05/DiagonalExample.lean) and [transfer to full matrices](../LeanOCO/Chapter05/FullExample.lean) |
 | Sharpness for every fixed normalized learning rate | [Diagonal coefficients](../LeanOCO/Chapter05/DiagonalSharp.lean) and [full-matrix coefficients](../LeanOCO/Chapter05/FullSharp.lean) |
 
+## Bandit convex optimization · Chapter 6
+
+[Proof notes](Chapter06.md) give the probability models, explicit constants and corrections.
+
+| Book item | LeanOCO proof components in the Chapter06 namespace |
+| --- | --- |
+| Algorithm 20, Lemmas 6.1–6.2 | [Exploration, unbiased estimates and simplex projection](../LeanOCO/Chapter06/Explore.lean) |
+| Algorithm 21, Lemma 6.3 | [EXP3 with loss estimates and a second-moment bound](../LeanOCO/Chapter06/Exp3.lean) |
+| Definition 6.4, Algorithm 22, Lemma 6.5 | [First-order policies and the reduction using linear perturbations](../LeanOCO/Chapter06/Bandit.lean) |
+| Example 6.6 and Lemma 6.7 | [Random sign](../LeanOCO/Chapter06/SphereScalar.lean), [polar integral](../LeanOCO/Chapter06/SpherePolar.lean), [gradient identity](../LeanOCO/Chapter06/Sphere.lean) and [sphere moments](../LeanOCO/Chapter06/Isotropy.lean) |
+| Corollary 6.8 | [Inverse transpose, symmetric case and quarter-turn counterexample](../LeanOCO/Chapter06/Ellipsoid.lean) |
+| Algorithm 23, Theorem 6.9 | [Query and projection](../LeanOCO/Chapter06/FKM.lean), [expected regret](../LeanOCO/Chapter06/FKMBound.lean) and [small-slope counterexample](../LeanOCO/Chapter06/FKMExample.lean) |
+| Definition 6.10 and Lemmas 6.11–6.12 | [Self-concordance and local distance](../LeanOCO/Chapter06/Barrier.lean), [gauge estimate](../LeanOCO/Chapter06/BarrierRadial.lean) and [Dikin feasibility](../LeanOCO/Chapter06/BarrierDikin.lean) |
+| Algorithm 24, Theorem 6.13 | [Spectral construction](../LeanOCO/Chapter06/DikinMap.lean), [constrained leaders](../LeanOCO/Chapter06/BarrierRegret.lean) and [SCRiBLe regret for fresh uniform draws](../LeanOCO/Chapter06/SCRiBLe.lean) |
+
 ## Verified results · §7.3
 
 The [proof notes](Chapter07.md) specify the initial index and the feasible set for the matrix example.
@@ -98,7 +113,7 @@ The objective uses the full squared norm. Its quadratic remainder is $\sigma_t^2
 | 3 | First-Order Algorithms for Online Convex Optimization | Verified · [Theorems 3.1–3.4](Chapter03.md), using finite probability spaces in the stochastic results. |
 | 4 | Second-Order Methods | Verified · [Exp-concavity, EWOO and Online Newton Step](Chapter04.md), with explicit horizon conditions. |
 | 5 | Regularization | Verified · [§§5.1–5.4](Chapter05.md), [§5.5](FPL.md) and [§5.6](AdaGrad.md), with corrections to Theorems 5.6, 5.8 and 5.12. |
-| 6 | Bandit Convex Optimization | Candidate · [Reward-based EXP3][exp3] for §6.2.1 |
+| 6 | Bandit Convex Optimization | Verified · [Algorithms 20–24](Chapter06.md), with corrections to Corollary 6.8 and Theorem 6.9. SCRiBLe assumes a trajectory law with fresh uniform samples. |
 | 7 | Projection-Free Algorithms | Verified · [Theorems 7.1 and 7.3, Lemmas 7.2 and 7.4](Chapter07.md). Algorithm 26 uses the fixed-trace hull. |
 | 8 | Games, Duality, and Regret | Candidate · [Zero-sum games and LP duality][game] |
 | 9 | Learning Theory, Generalization, and Online Convex Optimization | Candidate · [Online-to-batch conversion][batch] |
@@ -117,6 +132,7 @@ The objective uses the full squared norm. Its quadratic remainder is $\sigma_t^2
 | Algorithm 12, Theorem 4.5 | [`IsONSRun` and `ons_regret_le_hazan`][ons] | LeanOCO uses actual weighted minimizers and also gives a bound using the observed gradients. |
 | Algorithm 13, Lemmas 5.3–5.4 | [CSLib Frontier][ftrl] | Related formulation. The local proof tracks the regularizer scaling and prefix indexing of the book. |
 | Algorithm 19 | [CSLib Frontier][ada] | Related work. LeanOCO derives the exact constants for both variants with possibly singular matrices. |
+| Algorithm 21 | [Reward-based EXP3][exp3] | LeanOCO uses the loss-based update of §6.2.1 and computes the expectation recursively. |
 
 [hedge]: https://github.com/facebookresearch/atlas-lean/blob/3a66aaa9acf257341f3bf192c5b9d0417cac2553/CSLibExt/MachineLearning/Hedge.lean
 [ogd]: https://github.com/cslib-community/cslib-frontier/blob/7c25159ebb6c524deab1ccb0128ec99b9b4c1baf/CslibFrontier/MachineLearning/OnlineLearning/OnlineGradientDescent.lean

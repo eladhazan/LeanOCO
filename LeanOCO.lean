@@ -15,5 +15,10 @@ public import LeanOCO.Chapter05.Exponentiated
 public import LeanOCO.Chapter05.FPLExample
 public import LeanOCO.Chapter05.FullSharp
 public import LeanOCO.Chapter05.LocalNorm
+public import LeanOCO.Chapter06.Exp3
+public import LeanOCO.Chapter06.Explore
+public import LeanOCO.Chapter06.FKMExample
+public import LeanOCO.Chapter06.SCRiBLe
+public import LeanOCO.Chapter06.SphereScalar
 public import LeanOCO.Chapter07.MatrixCompletion
 public import LeanOCO.Chapter07.Oracle
