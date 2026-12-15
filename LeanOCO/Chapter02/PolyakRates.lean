@@ -275,4 +275,60 @@ theorem polyak_average_counterexample :
     apply lt_of_lt_of_le _ hh
     norm_num [hx, f]
 
+/-- Multiplication by the positive denominators expresses the increase
+of C / q without dividing by the gradient bound. -/
+private theorem reciprocal_progress {a b C : ℝ} (ha : 0 < a) (hb : 0 < b)
+    (hba : b ≤ a) (hα : 0 < α) (h : α * (a * a) ≤ C * (a - b)) :
+    α ≤ C / b - C / a := by
+  have hh := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hba ha.le) hα.le
+  field_simp
+  linarith only [h, hh]
+
+/-- An alternative proof of the strong-convexity case of Lemma 2.5.
+Add the best gap to the scaled squared distance, then telescope reciprocals. -/
+theorem polyak_rate_strong_reciprocal (hc : LowerModel f g α) (ha : 0 < α)
+    (hm : ∀ z, f u ≤ f z)
+    (hg : ∀ t < T, ‖g (polyak f g (f u) x₀ t)‖ ≤ G) (ht : 0 < T) :
+    f (bestIterate f (polyak f g (f u) x₀) T) - f u ≤ 3 * G ^ 2 / (α * T) := by
+  let y := polyak f g (f u) x₀
+  let best := f (bestIterate f y T) - f u
+  change best ≤ _
+  rcases (show 0 ≤ best from sub_nonneg.mpr (hm _)).eq_or_lt with hz | hbest
+  · rw [← hz]
+    positivity
+  let q := fun t => best + α * ‖y t - u‖ ^ 2
+  have hq (t : ℕ) : 0 < q t := by unfold q; positivity
+  have hp := polyak_recurrence (hc.support ha.le) hm x₀ T
+  have step (t : ℕ) (h : t < T) :
+      α ≤ 3 * G ^ 2 / q (t+1) - 3 * G ^ 2 / q t := by
+    have hmono : ‖y (t+1) - u‖ ^ 2 ≤ ‖y t - u‖ ^ 2 := hp.monotone t h
+    have hstep : y (t+1) = polyakStep f g (f u) (y t) := by unfold y; rw [polyak]
+    have hs := hc.polyak_descent ha.le hm (y t)
+    rw [← hstep] at hs
+    have hd := hs.trans (mul_le_mul_of_nonneg_right
+      (pow_le_pow_left₀ (norm_nonneg _) (hg t h) 2) (sub_nonneg.mpr hmono))
+    have hgap : best ≤ f (y t) - f u :=
+      sub_le_sub (bestIterate_le f y h.le) le_rfl
+    have h₁ : q t ≤ 3 * (f (y t) - f u) := by
+      unfold q
+      linarith only [hgap, hc.distance_le hm (y t)]
+    have h₂ : q t ≤ f (y t) - f u + α * ‖y t - u‖ ^ 2 :=
+      by unfold q; linarith only [hgap]
+    have hprod := mul_le_mul h₁ h₂ (hq t).le ((hq t).le.trans h₁)
+    refine reciprocal_progress (hq t) (hq (t+1)) ?_ ha ?_
+    · unfold q
+      linarith only [mul_le_mul_of_nonneg_left hmono ha.le]
+    · unfold q at hprod ⊢
+      linarith only [mul_le_mul_of_nonneg_left hprod ha.le,
+        mul_le_mul_of_nonneg_left hd ha.le]
+  have hsum := sum_le_sum (s := range T) fun t h => step t (mem_range.mp h)
+  rw [sum_const, card_range, nsmul_eq_mul,
+    sum_range_sub (fun t => 3 * G ^ 2 / q t)] at hsum
+  have hlast : (T : ℝ) * α ≤ 3 * G ^ 2 / q T :=
+    hsum.trans (sub_le_self _ (div_nonneg (by positivity) (hq 0).le))
+  have hl : best ≤ q T := le_add_of_nonneg_right (by positivity)
+  rw [le_div_iff₀ (by positivity)]
+  linarith only [(le_div_iff₀ (hq T)).mp hlast,
+    mul_le_mul_of_nonneg_left hl (show 0 ≤ (T : ℝ) * α by positivity)]
+
 end LeanOCO.Chapter02

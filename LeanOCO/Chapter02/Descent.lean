@@ -273,4 +273,74 @@ theorem ridgeGD_rate_log (hp : ∀ y, IsProjection K y (proj y))
   apply div_le_div_of_nonneg_right _ (by positivity)
   linarith only [mul_le_mul_of_nonneg_left hlog (show 0 ≤ β * D ^ 2 by positivity)]
 
+/-- Tune the ridge for a reduction via geometric contraction. -/
+noncomputable def contractionRidge (β : ℝ) (T : ℕ) : ℝ :=
+  2 * β * Real.log T / T
+
+private theorem contractionRidge_factor (hb : 0 < β) (hT : 2 ≤ T)
+    (he : ρ = contractionRidge β T) :
+    0 < ρ ∧ (1 - ρ / (β + ρ)) ^ T ≤ 1 / (T : ℝ) := by
+  have ht : 1 < (T : ℝ) := by exact_mod_cast (show 1 < T by omega)
+  have ht' : 0 < (T : ℝ) := by linarith
+  have hlog := Real.log_pos ht
+  have hρ : 0 < ρ := by rw [he, contractionRidge]; positivity
+  have hbound : 2 * Real.log T ≤ T := by
+    have hh := Real.log_le_sub_one_of_pos (show (0 : ℝ) < T / 2 by positivity)
+    rw [Real.log_div ht'.ne' (by norm_num)] at hh
+    linarith only [hh, Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)]
+  have hle : ρ ≤ β := by
+    rw [he, contractionRidge, div_le_iff₀ ht']
+    linarith only [mul_le_mul_of_nonneg_left hbound hb.le]
+  have hratio : Real.log T / T ≤ ρ / (β + ρ) := by
+    calc
+      _ = ρ / (2 * β) := by rw [he, contractionRidge]; field_simp
+      _ ≤ _ := div_le_div_of_nonneg_left hρ.le (by positivity) (by linarith only [hle])
+  have hr : ρ / (β + ρ) ≤ 1 :=
+    (div_le_one (by positivity : 0 < β + ρ)).mpr (by linarith only [hb])
+  refine ⟨hρ, ?_⟩
+  have hh := pow_le_pow_left₀ (sub_nonneg.mpr hr)
+    (show 1 - ρ / (β + ρ) ≤ Real.exp (-(Real.log T / T)) by
+      linarith only [hratio, Real.add_one_le_exp (-(Real.log T / T))]) T
+  rw [← Real.exp_nat_mul, mul_neg, mul_div_cancel₀ _ ht'.ne',
+    Real.exp_neg, Real.exp_log ht'] at hh
+  simpa only [one_div] using hh
+
+/-- An alternative to the excess-smoothness argument for Lemma 2.7.
+Use the reciprocal of the smoothness of the regularized objective.
+The estimate only requires a bound on the initial distance. -/
+theorem ridgeGD_contraction_rate (hp : ∀ y, IsProjection K y (proj y))
+    (hK : Convex ℝ K) (hb : 0 < β) (hT : 2 ≤ T)
+    (hl : LowerModelOn K f g 0) (hs : UpperModelOn K f g β)
+    (ha : a ∈ K) (hu : u ∈ K) (hmin : IsMinOn f K u) (hd : ‖u - a‖ ≤ D) :
+    let r := contractionRidge β T
+    f (ridgeGD proj g a (β + r) r T) - f u ≤
+      (f a - f u) / T + β * D ^ 2 * Real.log T / T := by
+  let r := contractionRidge β T
+  obtain ⟨hr, hpow⟩ := contractionRidge_factor hb hT (show r = contractionRidge β T from rfl)
+  let y := basicGD proj (ridgeGradient g a r) (fun _ => 1 / (β + r)) a
+  change f (y T) - f u ≤ _
+  have run : IsGDRun K (ridgeGradient g a r) (fun _ => 1 / (β + r)) y T :=
+    basicGD_isRun hp ha _ _ T
+  have h := run.geometric hK hr (show r ≤ β + r by linarith only [hb])
+    (hl.ridge a r) (hs.ridge a r) hu
+  have hy : y 0 = a := by unfold y; rw [basicGD]
+  rw [hy] at h
+  have hinit : ridgeObjective f a r a - ridgeObjective f a r u ≤ f a - f u := by
+    unfold ridgeObjective
+    rw [sub_self, norm_zero]
+    linarith only [mul_nonneg hr.le (sq_nonneg ‖u - a‖)]
+  have hn := sub_nonneg.mpr ((div_le_one (show 0 < β + r by positivity)).mpr
+    (show r ≤ β + r by linarith only [hb]))
+  have hfinal := h.trans (mul_le_mul hinit hpow (pow_nonneg hn T)
+    (sub_nonneg.mpr (show f u ≤ f a from hmin ha)))
+  have hpen := mul_le_mul_of_nonneg_left
+    (pow_le_pow_left₀ (norm_nonneg _) hd 2) (show 0 ≤ r / 2 by positivity)
+  have hcost : r / 2 * D ^ 2 = β * D ^ 2 * Real.log T / T := by
+    unfold r contractionRidge
+    ring
+  unfold ridgeObjective at hfinal
+  rw [← hcost]
+  rw [← mul_div_assoc, mul_one] at hfinal
+  linarith only [hfinal, hpen, mul_nonneg hr.le (sq_nonneg ‖y T - a‖)]
+
 end LeanOCO.Chapter02

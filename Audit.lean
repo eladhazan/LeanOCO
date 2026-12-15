@@ -28,9 +28,11 @@ run_cmd do
 #print axioms LeanOCO.Chapter02.IsProjection.norm_sub_le
 #print axioms LeanOCO.Chapter02.first_order_optimality
 #print axioms LeanOCO.Chapter02.polyak_rate
+#print axioms LeanOCO.Chapter02.polyak_rate_strong_reciprocal
 #print axioms LeanOCO.Chapter02.polyak_average_counterexample
 #print axioms LeanOCO.Chapter02.IsGDRun.geometric
 #print axioms LeanOCO.Chapter02.ridgeGD_rate
+#print axioms LeanOCO.Chapter02.ridgeGD_contraction_rate
 #print axioms LeanOCO.Chapter02.ballSmooth_unitBall
 #print axioms LeanOCO.Chapter02.ballSmooth_smooth
 #print axioms LeanOCO.Chapter02.smoothGD_rate

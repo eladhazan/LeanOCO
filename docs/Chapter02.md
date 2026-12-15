@@ -19,6 +19,8 @@ Lean verifies the four comparisons between distance, gradient norm and loss gap 
 
 **Correction to Lemma 2.5.** The first two bounds control the average of the gaps. The third uses the actual update, the distance decrease from strong convexity, and the final part of the sequence. The fourth controls the last iterate. Taking the best iterate gives the minimum of the applicable bounds.
 
+A second proof, `polyak_rate_strong_reciprocal`, adds the least observed gap to the scaled squared distance. With $q_t=\min_{0\le i\le T}h_i+\alpha d_t^2$, the potential $3G^2/q_t$ increases by at least $\alpha$ per step whenever the least gap is positive. This gives the same constant without a suffix or a parity case.
+
 The full average cannot generally satisfy the geometric estimate. Take $f(x)=x^2/2$, $x_0=1$, $u=0$, $\alpha=\beta=G=1$ and $T=16$. The initial loss alone contributes $1/32$ to the average, which exceeds $(3/4)^{16}$. The theorem `polyak_average_counterexample` verifies this with the actual algorithm. The best-iterate conclusion of Theorem 2.3 is preserved.
 
 ## Theorem 2.6 and Lemma 2.7
@@ -32,6 +34,12 @@ $$
 For a minimizer $u$ this implies the printed exponential estimate, including $\alpha=\beta$. The chosen chord fraction stays in $[0,1]$ for all $0<\alpha\le\beta$.
 
 Algorithm 5 adds $\rho\lVert x-x_1\rVert^2/2$. This raises the smoothness parameter to $\beta+\rho$. To retain the printed step $1/\beta$, the proof uses a direct telescoping comparison with an error term $\rho D^2$. Setting $\rho=\beta\log T/(D^2 T)$ gives the explicit bound $\beta(D^2/2+\log T)/T$ after $T$ updates.
+
+A second version, `ridgeGD_contraction_rate`, uses $\rho=2\beta\log(T)/T$ and step $1/(\beta+\rho)$ for $T\ge2$. The geometric bound holds against any feasible comparator, so we can compare directly to a minimizer $u$ of $f$. If $\lVert x_1-u\rVert\le D$, this gives
+
+$$
+f(x_{T+1})-f(u)\le \frac{f(x_1)-f(u)}{T}+\frac{\beta D^2\log T}{T}.
+$$
 
 ## Lemma 2.8 and ball smoothing
 
