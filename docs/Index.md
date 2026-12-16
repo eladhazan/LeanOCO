@@ -82,7 +82,7 @@ The [Chapter 2 notes](Chapter02.md) describe the deterministic optimization resu
 | Example 6.6 and Lemma 6.7 | [Random sign](../LeanOCO/Chapter06/SphereScalar.lean), [polar integral](../LeanOCO/Chapter06/SpherePolar.lean), [gradient identity](../LeanOCO/Chapter06/Sphere.lean) and [sphere moments](../LeanOCO/Chapter06/Isotropy.lean) |
 | Corollary 6.8 | [Inverse transpose, symmetric case and quarter-turn counterexample](../LeanOCO/Chapter06/Ellipsoid.lean) |
 | Algorithm 23, Theorem 6.9 | [Query and projection](../LeanOCO/Chapter06/FKM.lean), [expected regret](../LeanOCO/Chapter06/FKMBound.lean) and [small-slope counterexample](../LeanOCO/Chapter06/FKMExample.lean) |
-| Definition 6.10 and Lemmas 6.11–6.12 | [Self-concordance and local distance](../LeanOCO/Chapter06/Barrier.lean), [gauge estimate](../LeanOCO/Chapter06/BarrierRadial.lean) and [Dikin feasibility](../LeanOCO/Chapter06/BarrierDikin.lean) |
+| Definition 6.10 and Lemmas 6.11–6.12 | [Self-concordance](../LeanOCO/Chapter06/Barrier.lean), [full rank on bounded domains](../LeanOCO/Chapter06/BarrierRank.lean#L71), [constrained stability](../LeanOCO/Chapter06/Barrier.lean#L201), [gauge estimate](../LeanOCO/Chapter06/BarrierRadial.lean) and [Dikin feasibility](../LeanOCO/Chapter06/BarrierDikin.lean) |
 | Algorithm 24, Theorem 6.13 | [Spectral construction](../LeanOCO/Chapter06/DikinMap.lean), [constrained leaders](../LeanOCO/Chapter06/BarrierRegret.lean) and [SCRiBLe regret for fresh uniform draws](../LeanOCO/Chapter06/SCRiBLe.lean) |
 
 ## Verified results · §7.3

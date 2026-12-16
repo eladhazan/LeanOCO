@@ -120,9 +120,9 @@ The tables cover 82 numbered results, 16 definitions, one numbered example and 3
 | Lemma 6.7 | [`sphere_gradient`](../LeanOCO/Chapter06/Sphere.lean#L145) | Gradient identity for continuous losses in positive finite dimension |
 | Corollary 6.8 | [`gradient`](../LeanOCO/Chapter06/Ellipsoid.lean#L41) | Corrected. Inverse transpose for general invertible maps |
 | Theorem 6.9 | [`regret_tuned`](../LeanOCO/Chapter06/FKMBound.lean#L149) | Corrected coefficient for FKM |
-| Definition 6.10 | [`IsBarrier`](../LeanOCO/Chapter06/Barrier.lean#L31) | Self-concordant barrier hypotheses |
+| Definition 6.10 | [`IsBarrier`](../LeanOCO/Chapter06/Barrier.lean#L31) | Barrier hypotheses and full rank on bounded domains |
 | Lemma 6.11 | [`gauge_bound`](../LeanOCO/Chapter06/BarrierRadial.lean#L120) | Barrier geometry and Dikin feasibility |
-| Lemma 6.12 | [`local_distance`](../LeanOCO/Chapter06/Barrier.lean#L159) | Local norm control near the minimizer |
+| Lemma 6.12 | [`constrained_distance`](../LeanOCO/Chapter06/Barrier.lean#L201) | Local distance between constrained minimizers under a linear perturbation |
 | Theorem 6.13 | [`IsRun.regret_tuned`](../LeanOCO/Chapter06/SCRiBLe.lean#L203) | SCRiBLe given a trajectory law with fresh uniform directions and integrability |
 | Algorithm 20 | [`expectedLoss`](../LeanOCO/Chapter06/Explore.lean#L168) | Simple multiarmed bandit with exploration |
 | Algorithm 21 | [`expectedLoss`](../LeanOCO/Chapter06/Exp3.lean#L43) | EXP3 |

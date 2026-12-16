@@ -27,7 +27,7 @@ With losses in $[0,1]$, the book's step $\sqrt{\log(n)/(nT)}$ gives $\tfrac32\sq
 
 ## The reduction to first-order algorithms
 
-[Definition 6.4, Algorithm 22 and Lemma 6.5](../LeanOCO/Chapter06/Bandit.lean) represent a policy by its action on past gradients. The full-information guarantee must hold for every compatible loss sequence in a class closed under linear perturbations. At the center $x_t$, tilt the loss by the linear functional with coefficient $g_t-\nabla f_t(x_t)$. This makes its gradient exactly $g_t$. The pathwise guarantee now applies to the actual gradient history.
+[Definition 6.4, Algorithm 22 and Lemma 6.5](../LeanOCO/Chapter06/Bandit.lean) represent a policy by its action on past gradients. The full-information bound applies to every sequence of differentiable convex losses. Lean also allows a smaller class if it is closed under adding linear functions. At the center $x_t$, tilt the loss by the linear functional with coefficient $g_t-\nabla f_t(x_t)$. This makes its gradient exactly $g_t$. The pathwise guarantee now applies to the actual gradient history.
 
 The proof needs the estimation error to have zero expected pairing with $x_t-u$. It uses the weak form of conditional unbiasedness against continuous tests of the current play and assumes integrability of the relevant pairings, losses and bound. Conditional unbiasedness given the history suffices. The resulting inequality controls loss at the centers. Moving to the query points costs a separate term.
 
@@ -91,7 +91,7 @@ The dimension is one, $D=2$ and $G=1/16384$. The estimate has magnitude at most 
 
 ## Self-concordance and SCRiBLe
 
-[Definition 6.10 and Lemma 6.12](../LeanOCO/Chapter06/Barrier.lean) use the interior gradient, a positive definite Hessian, the directional third-derivative bound, the gradient inequality with parameter $\nu$, and closed sublevels inside the interior to express divergence at the boundary. The proof bounds changes in reciprocal directional curvature along a chord. It gives the local distance estimate for a Newton decrement at most $1/4$ and a version for two constrained minimizers.
+[Definition 6.10](../LeanOCO/Chapter06/Barrier.lean#L31) encodes divergence at the boundary by requiring the sublevel sets of the barrier to be closed in the ambient space. On a bounded convex body, [of_bounded](../LeanOCO/Chapter06/BarrierRank.lean#L71) derives positive definiteness of the Hessian from the barrier conditions. If the curvature vanished in a nonzero direction, the third derivative bound would [propagate zero curvature along the chord](../LeanOCO/Chapter06/BarrierRank.lean#L49). The gradient inequality would then make the barrier constant up to the boundary, contradicting divergence. Thus the [Hessian is injective](../LeanOCO/Chapter06/BarrierRank.lean#L152) and has full rank in finite dimensions.
 
 [Lemma 6.11](../LeanOCO/Chapter06/BarrierRadial.lean) follows from concavity of $\exp(-R/\nu)$ along rays. The gauge uses strictly positive scales. For any interior point $x_0$, $u\in K$ and $0<\delta\le1$, set $z=x_0+(1-\delta)(u-x_0)$. Then $z$ is interior and
 
@@ -99,9 +99,17 @@ $$
 R(z)-R(x_0)\le\nu\log(1/\delta).
 $$
 
+[Lemma 6.12](../LeanOCO/Chapter06/Barrier.lean#L201) controls two minimizers over the same convex subset of the interior. Let $x$ minimize $R(z)+a^\top z$ and $y$ minimize $R(z)+(a+b)^\top z$. The two first-order optimality inequalities give
+
+$$
+\|x-y\|_x\le 2\|b\|_x^* \quad\text{when}\quad \|b\|_x^*\le 1/4.
+$$
+
+This covers active constraints in SCRiBLe. The [Newton decrement bound](../LeanOCO/Chapter06/Barrier.lean#L159) is also available separately.
+
 The proofs also establish [Dikin ellipsoid feasibility for closed domains](../LeanOCO/Chapter06/BarrierDikin.lean), [existence of the local inverse square root](../LeanOCO/Chapter06/DikinMap.lean) and [existence of the center and constrained leaders on compact domains](../LeanOCO/Chapter06/BarrierRegret.lean).
 
-[Algorithm 24 and Theorem 6.13](../LeanOCO/Chapter06/SCRiBLe.lean) use the body contracted toward the starting center $x_0$. Constrained minimizers need only satisfy the two directional optimality inequalities. This avoids inferring a zero gradient at an active constraint.
+[Algorithm 24 and Theorem 6.13](../LeanOCO/Chapter06/SCRiBLe.lean) use the body contracted toward the starting center $x_0$.
 
 The guarantee applies to any run obeying the stated minimizations. It assumes a probability law on trajectories with integrable queried losses and estimator pairings. At each round the direction is uniform conditional on the center and local operators, specified through continuous test functions. The proof constructs the deterministic ingredients separately and assumes such a jointly sampled run. For fixed linear losses bounded in absolute value by one, the estimate has local dual norm at most $n$. With $\eta n\le1/4$,
 
