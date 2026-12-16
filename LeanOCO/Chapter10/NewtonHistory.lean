@@ -62,7 +62,7 @@ private theorem offset_sum (b : ℕ → ℝ) (r m : ℕ) :
   induction m with
   | zero => simp
   | succ m ih =>
-    rw [Nat.succ_eq_add_one, ← Nat.add_assoc, sum_Ico_succ_top (by omega : r ≤ r+m), ih, sum_range_succ]
+    rw [← Nat.add_assoc, sum_Ico_succ_top (by omega : r ≤ r+m), ih, sum_range_succ]
 
 /-- Both history algorithms use the same family of ONS restarts.
 The local time of the copy starting at r is zero on round r. -/
