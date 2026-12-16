@@ -151,6 +151,10 @@ run_cmd do
 #print axioms LeanOCO.Chapter07.matrixCompletion_psd_rate
 #print axioms LeanOCO.Chapter07.rectangular_oracle
 #print axioms LeanOCO.Chapter07.rank_le_iff_factor
+#print axioms LeanOCO.Chapter07.nuclear_le_rank
+#print axioms LeanOCO.Chapter07.nuclear_trace_of_svd
+#print axioms LeanOCO.Chapter07.traceBudget_oracle
+#print axioms LeanOCO.Chapter07.power_schedule
 
 #print axioms LeanOCO.Chapter08.LP.farkas
 #print axioms LeanOCO.Chapter08.LP.attained
