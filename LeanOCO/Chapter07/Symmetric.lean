@@ -45,12 +45,15 @@ theorem rayleigh_symmetricPart (g : FrobeniusMatrix ι) (v : EuclideanSpace ℝ 
 noncomputable def symMatrix (g : FrobeniusMatrix ι) : Matrix ι ι ℝ :=
   Matrix.of fun i j => symmetricPart g (i, j)
 
+omit [Fintype ι] in
 theorem symMatrix_hermitian (g : FrobeniusMatrix ι) : (symMatrix g).IsHermitian := by
   change (symMatrix g).conjTranspose = symMatrix g
   ext i j
   rw [Matrix.conjTranspose_apply, star_trivial]
   change (g (j, i) + g (i, j)) / 2 = (g (i, j) + g (j, i)) / 2
   rw [add_comm]
+
+variable [DecidableEq ι]
 
 theorem rayleigh_symMatrix (g : FrobeniusMatrix ι) (v : EuclideanSpace ℝ ι) :
     rayleigh g v = inner ℝ ((symMatrix g).toEuclideanLin v) v := by
@@ -69,7 +72,7 @@ theorem exists_top_direction [Nonempty ι] (g : FrobeniusMatrix ι) :
       (symMatrix g).toEuclideanLin v = r • v ∧
       ∀ w : EuclideanSpace ℝ ι, ‖w‖ = 1 → rayleigh g w ≤ rayleigh g v := by
   classical
-  let h := symMatrix_hermitian g
+  have h := symMatrix_hermitian g
   let b := h.eigenvectorBasis
   let d := h.eigenvalues
   let A := (symMatrix g).toEuclideanLin

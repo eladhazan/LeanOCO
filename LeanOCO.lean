@@ -32,6 +32,8 @@ public import LeanOCO.Chapter07.MatrixCompletion
 public import LeanOCO.Chapter07.Oracle
 public import LeanOCO.Chapter07.Symmetric
 public import LeanOCO.Chapter07.TraceSpectrum
+public import LeanOCO.Chapter07.MatrixRate
+public import LeanOCO.Chapter07.Rectangular
 public import LeanOCO.Chapter08.Duality
 public import LeanOCO.Chapter08.Minimax
 public import LeanOCO.Chapter09.Compression
