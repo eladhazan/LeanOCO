@@ -68,7 +68,9 @@ Numbering follows the revised manuscript. The [numbering changes](Book.md#number
 | Reference | What changed |
 | --- | --- |
 | [Theorem 9.1](Chapter09.md#no-free-lunch) | Condition on the sampled inputs. The learner sees the labels on sampled points, while each unseen label is still a fair coin. |
-| [Definition 9.2 and Theorem 9.4](Chapter09.md#finite-classes-and-pac-learning) | The PAC guarantee assumes realizability. For agnostic learning with losses in $[0,1]$, control both tails for each hypothesis and compare the empirical minimizer to a risk minimizer. |
+| [Definition 9.2](Chapter09.md#finite-classes-and-pac-learning) | The PAC guarantee assumes realizability. |
+| [Definition 9.3](Chapter09.md#finite-classes-and-pac-learning) | Agnostic PAC learning compares with the infimum of the risks. An arbitrary hypothesis class need not contain a risk minimizer. |
+| [Theorem 9.4](Chapter09.md#finite-classes-and-pac-learning) | For a nonempty finite class and losses in $[0,1]$, control both tails for each hypothesis and compare the empirical minimizer to a risk minimizer. |
 | [Algorithm 29 and Theorem 9.5](Chapter09.md#online-to-batch) | Condition on the full history before the fresh draw. Allow $\delta/2$ for each tail and $\epsilon/2$ each for average regret and sampling error. |
 | [Theorem 9.7 and Equation (9.2)](Chapter09.md#martingales) | Include the first increment. The two tails can have different probabilities, so apply the upper bound to each sign separately. |
 | [Definition 9.8 and Theorem 9.9](Chapter09.md#compression) | A fixed subset of $k$ positions leaves $T-k$ independent checks. The bound applies to every consistent decoding from such a subset. |

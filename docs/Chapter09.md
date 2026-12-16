@@ -16,7 +16,7 @@ For $|X|\ge 2m$, the probability of error at least $1/10$ is at least $1/6$. Thi
 
 ## Finite classes and PAC learning
 
-[Definitions 9.2–9.3](../LeanOCO/Chapter09/PAC.lean) use proper learning. For the realizable guarantee the distribution must admit a zero-risk predictor, as discussed immediately after Definition 9.2. The agnostic version compares with every member of the class. No zero-risk assumption is needed there.
+[Definitions 9.2–9.3](../LeanOCO/Chapter09/PAC.lean) use proper learning. For the realizable guarantee the distribution must admit a zero-risk predictor, as discussed immediately after Definition 9.2. In [Definition 9.3](../LeanOCO/Chapter09/PAC.lean#L34), a single event of probability at least $1-\delta$ gives $L(A(S_T))\le L(h)+\epsilon$ for every $h\in H$. Equivalently, $L(A(S_T))\le\inf_{h\in H} L(h)+\epsilon$ on that event. The infimum need not be attained or equal zero.
 
 [Theorem 9.4](../LeanOCO/Chapter09/MeasureERM.lean) assumes that for each fixed $h$ the observed losses are measurable up to a null set, independent across rounds and have common mean $L(h)$. The losses of different hypotheses on the same example can be dependent. For a finite nonempty $H$, losses in $[0,1]$, $\epsilon,\delta>0$ and positive $T$, empirical risk minimization succeeds with probability at least $1-\delta$ when
 
