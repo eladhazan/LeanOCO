@@ -9,7 +9,7 @@ public import LeanOCO.Chapter02.Reduction
 
 Hazan, *Introduction to Online Convex Optimization*, Theorem 12.4.
 We apply the cascade to the ball-smoothed penalty with its full 2G
-Lipschitz constant. The exact mean radius restores the desired constant.
+Lipschitz constant. The book bound uses the maximum radius. A sharper variant uses the mean.
 -/
 
 @[expose] public section
@@ -92,7 +92,7 @@ theorem boost_regret (hw : ∀ i < N, IsWeak (W i) K c H γ R T)
 for the diameter of the rescaled points. -/
 noncomputable def radius (D γ : ℝ) (N : ℕ) : ℝ := 2 * D / (γ * Real.sqrt N)
 
-/-- Theorem 12.4 at the corrected radius, using the canonical projection
+/-- A sharper variant at twice the book radius, using the canonical projection
 onto the closed convex decision set. -/
 theorem boost_tuned (hw : ∀ i < N, IsWeak (W i) K c H γ R T)
     (hK : Convex ℝ K) (hc : c ∈ K) (hcl : IsClosed K) (hγ : 0 < γ)
@@ -111,6 +111,41 @@ theorem boost_tuned (hw : ∀ i < N, IsWeak (W i) K c H γ R T)
   refine hs.trans ((add_le_add le_rfl (mul_le_mul_of_nonneg_left hz
     (show 0 ≤ 2 * (G : ℝ) * T by positivity))).trans_eq ?_)
   unfold radius
+  field_simp
+  ring_nf
+  rw [Real.sq_sqrt (by positivity)]
+  ring
+
+/-- Theorem 12.4 with δ = D/(γ√N) and the leading constant 6.
+The projection costs nothing and the comparator costs at most 2Gδ per round. -/
+theorem boost_book (hw : ∀ i < N, IsWeak (W i) K c H γ R T)
+    (hK : Convex ℝ K) (hc : c ∈ K) (hcl : IsClosed K) (hγ : 0 < γ)
+    (hG : 0 < G) (hD : 0 < D) (hd : ∀ x ∈ K, ∀ y ∈ K, ‖x - y‖ ≤ D)
+    (hf : ∀ t < T, ConvexOn ℝ Set.univ (f t)) (hl : ∀ t < T, LipschitzWith G (f t))
+    (a : ℕ → A) (hN : 0 < N) (hh : h ∈ convexHull ℝ H) (hH : ∀ p ∈ H, ∀ x, p x ∈ K) :
+    (∑ t ∈ range T, (f t (boost μ (projection ⟨c,hc⟩ hcl hK) W a c γ D
+      (D / (γ * Real.sqrt N)) G f N t) - f t (h (a t)))) ≤
+      6 * d * G * D * T / (γ * Real.sqrt N) + 2 * G * D * R / γ := by
+  let δ := D / (γ * Real.sqrt N)
+  let p := projection ⟨c,hc⟩ hcl hK
+  have hp : ∀ x, IsProjection K x (p x) := projection_spec ⟨c,hc⟩ hcl hK
+  have hδ : 0 < δ := by unfold δ; positivity
+  have hs := proxy_regret hw hK hc hγ (by positivity : 0 < 2 * (G : ℝ) * D) hd
+    (by positivity) (extension_models μ hp hK hδ hf hl) a hN hh hH (proj := p)
+    (f := f) (C₁ := 0) (C₂ := 2 * G * δ) (by
+      intro t ht x
+      rw [add_zero]
+      exact projection_le_extension μ hp hK hδ (hf t ht) (hl t ht) x) (by
+      intro t ht u hu
+      have he := (abs_le.mp (extension_error_book μ hp hδ (hl t ht) hu)).2
+      linarith only [he])
+  have hdim : 1 ≤ d := by exact_mod_cast (Module.finrank_pos (R := ℝ) (M := E))
+  have hcost : 2 * G * δ ≤ 2 * d * G * δ := by
+    linarith only [mul_le_mul_of_nonneg_right hdim (show 0 ≤ 2 * (G : ℝ) * δ by positivity)]
+  rw [zero_add] at hs
+  refine hs.trans ((add_le_add le_rfl (mul_le_mul_of_nonneg_left hcost
+    (show (0 : ℝ) ≤ T by positivity))).trans_eq ?_)
+  unfold δ
   field_simp
   ring_nf
   rw [Real.sq_sqrt (by positivity)]

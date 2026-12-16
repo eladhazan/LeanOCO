@@ -258,4 +258,15 @@ theorem extension_ball_counterexample (hd : 1 < d) (hδ : 0 < δ)
   rw [lt_div_iff₀ hv]
   linarith only [hm,mul_lt_mul_of_pos_left he hv]
 
+omit [Nontrivial E] in
+/-- Lemma 12.3(1) in the revised text. Lemma 2.8 applies directly
+to the penalized loss, which agrees with f on K. -/
+theorem extension_error_book (hp : ∀ x, IsProjection K x (p x)) (hδ : 0 < δ)
+    (hl : LipschitzWith G f) {x : E} (hx : x ∈ K) :
+    |extension μ p G δ f x - f x| ≤ 2 * G * δ := by
+  have h := ballSmooth_approx μ hδ (penalty_lipschitz hp hl G) x
+  have he : penalize p G f x = f x := by rw [penalize, distance_zero hp hx, mul_zero, add_zero]
+  rw [he, NNReal.coe_add, ← two_mul, mul_comm δ] at h
+  exact h
+
 end LeanOCO.Chapter12

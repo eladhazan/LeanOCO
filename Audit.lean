@@ -267,6 +267,9 @@ run_cmd do
 #print axioms LeanOCO.Chapter12.extension_counterexample
 #print axioms LeanOCO.Chapter12.extension_ball_counterexample
 #print axioms LeanOCO.Chapter12.smooth_regret
+#print axioms LeanOCO.Chapter12.extension_error_book
+#print axioms LeanOCO.Chapter12.projection_le_extension
+#print axioms LeanOCO.Chapter12.boost_book
 #print axioms LeanOCO.Chapter12.boost_tuned
 #print axioms LeanOCO.Chapter12.moreau_smooth
 #print axioms LeanOCO.Chapter12.moreau_boost
