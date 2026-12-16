@@ -31,8 +31,8 @@ private theorem padded_sum (r s : ℕ) (hr : 1 ≤ r) (a : ℕ → ℝ) :
   | succ s ih =>
     rw [sum_range_succ, ← ih]
     by_cases h : r ≤ s+1
-    · rw [if_pos h, sum_Ico_succ_top h]
-    · rw [if_neg h, add_zero, empty (s+1+1) (by omega), empty (s+1) (by omega)]
+    · rw [ite_eq_left h, sum_Ico_succ_top h]
+    · rw [ite_eq_right h, add_zero, empty (s+1+1) (by omega), empty (s+1) (by omega)]
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {K : Set E} {T : ℕ} {D G : ℝ} {x g : ℕ → E} {f : ℕ → E → ℝ}
@@ -59,21 +59,21 @@ theorem ogd_adaptive
     intro t ht
     by_cases h : r ≤ t+1
     · have h' : r ≤ t+1+1 := by omega
-      simpa only [y, d, if_pos h, max_eq_right h, max_eq_right h'] using
+      simpa only [y, d, ite_eq_left h, max_eq_right h, max_eq_right h'] using
         run.step t (ht.trans_le hs)
     · have h' : t+1+1 ≤ r := by omega
       have hp : IsProjection K (x r) (x r) :=
         ⟨hm, fun z _ => by rw [sub_self, norm_zero]; exact norm_nonneg _⟩
-      simpa only [y, d, if_neg h, smul_zero, sub_zero, max_eq_left (le_of_not_ge h),
+      simpa only [y, d, ite_eq_right h, smul_zero, sub_zero, max_eq_left (le_of_not_ge h),
         max_eq_left h'] using hp
   have hd' (t : ℕ) (ht : t < s) : ‖d t‖ ≤ G := by
     by_cases h : r ≤ t+1
-    · simpa only [d, if_pos h] using hg (t+1) (by omega) (by omega)
-    · simpa only [d, if_neg h, norm_zero] using hG.le
+    · simpa only [d, ite_eq_left h] using hg (t+1) (by omega) (by omega)
+    · simpa only [d, ite_eq_right h, norm_zero] using hG.le
   have hsub' (t : ℕ) (ht : t < s) (z : E) (hz : z ∈ K) :
       F t (y t) + inner ℝ (d t) (z - y t) ≤ F t z := by
     by_cases h : r ≤ t+1
-    · simpa only [F, y, d, if_pos h, max_eq_right h] using
+    · simpa only [F, y, d, ite_eq_left h, max_eq_right h] using
         hsub (t+1) (by omega) (by omega) z hz
     · simp [F, d, h]
   rw [padded_sum r s hr]
@@ -81,7 +81,7 @@ theorem ogd_adaptive
     (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (Nat.cast_le.mpr hs)) (by positivity)))
   refine sum_congr rfl fun t _ => ?_
   by_cases h : r ≤ t+1
-  · simp only [F, y, if_pos h, max_eq_right h]
+  · simp only [F, y, ite_eq_left h, max_eq_right h]
   · simp [F, h]
 
 /-- The current sign together with just the signs revealed before this play.
@@ -104,7 +104,7 @@ private theorem full_interval_signs (G : ℝ) (A : IntervalPlayer D) (u : ℝ) (
       refine Eq.trans ?_ ih
       apply sum_congr rfl
       intro t ht
-      simp only [signRound, if_neg (mem_Ico.mp ht).2.ne]
+      simp only [signRound, ite_eq_right (mem_Ico.mp ht).2.ne]
     have hb : signRound (b :: s) (s.length+1) = (b,s) := by simp [signRound]
     rw [he, hb]
     simp only [playerLoss, fixedLoss, walk, signCost]

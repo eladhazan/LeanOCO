@@ -262,7 +262,7 @@ theorem flh2_interval (hα : 0 < α) (hB : 0 ≤ B)
     have ht := Nat.lt_pow_succ_log_self (by decide : 1 < 2) (s+1-r)
     rw [pow_succ]
     omega
-  simpa only [Nat.cast_add, Nat.cast_one] using
+  simpa only [Nat.cast_succ] using
     flh2_level (Nat.succ_pos _) hlen hα hB hr hrs hs hf ha hbase hu
 
 /-- Theorem 10.7. The first conjunct counts simultaneous base learners.

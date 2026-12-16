@@ -224,6 +224,8 @@ run_cmd do
 #print axioms LeanOCO.Chapter10.cover_level
 #print axioms LeanOCO.Chapter10.flh2_level
 #print axioms LeanOCO.Chapter10.flh2_regret_log
+#print axioms LeanOCO.Chapter10.ons_prefix
+#print axioms LeanOCO.Chapter10.ons_histories
 #print axioms LeanOCO.Chapter10.Schedule.raw_step
 #print axioms LeanOCO.Chapter10.printed_ratio_counterexample
 #print axioms LeanOCO.Chapter10.Schedule.restart_interval

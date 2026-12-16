@@ -158,8 +158,8 @@ theorem cover_level {s r q : ℕ} {a : ℕ → ℝ} {M : ℝ} (hM : 0 ≤ M)
       positivity
     obtain ⟨i,hi,hri,hhalf⟩ := alive_cover hr (show r ≤ j-1 by omega)
     have hij := (mem_alive.mp hi).2.1
-    rw [pow_succ] at hk
-    have hp := ih i (by omega) hri (by omega)
+    simp only [pow_succ] at hk
+    have hp := ih i (by omega) hri (by simp only [pow_succ]; omega)
     have hq := h i (j-1) hri hij (by omega) hi
     rw [Nat.sub_add_cancel (by omega : 1 ≤ j)] at hq
     rw [← sum_Ico_consecutive a hri (by omega : i ≤ j), Nat.cast_succ, add_mul, one_mul]
@@ -176,7 +176,7 @@ theorem cover_bound {s r : ℕ} {a : ℕ → ℝ} {M : ℝ} (hM : 0 ≤ M)
     have ht := Nat.lt_pow_succ_log_self (by decide : 1 < 2) (s+1-r)
     rw [pow_succ]
     omega
-  simpa only [Nat.cast_add, Nat.cast_one] using
+  simpa only [Nat.cast_succ] using
     cover_level hM hr hrs (Nat.succ_pos _) hlen h
 
 end LeanOCO.Chapter10

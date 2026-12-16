@@ -59,6 +59,7 @@ public import LeanOCO.Chapter10.FixedShare
 public import LeanOCO.Chapter10.HistoryCheck
 public import LeanOCO.Chapter10.Anytime
 public import LeanOCO.Chapter10.IntervalOGD
+public import LeanOCO.Chapter10.NewtonHistory
 public import LeanOCO.Chapter10.Switching
 public import LeanOCO.Chapter10.Tracking
 public import LeanOCO.Chapter11.AdaBoost

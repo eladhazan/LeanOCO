@@ -60,7 +60,7 @@ theorem strong_interval (hn : 0 < n)
     have hpos : 0 ≤ x t - η t * (x t - 1) :=
       sub_nonneg.mpr ((mul_nonpos_of_nonneg_of_nonpos he (sub_nonpos.mpr hmem.2)).trans hmem.1)
     have hproj := (run.step t ht').norm_sub_le (convex_Icc (0 : ℝ) 1) hzero
-    simp only [target, if_neg (not_lt.mpr hm), smul_eq_mul, sub_zero, Real.norm_eq_abs,
+    simp only [target, ite_eq_right (not_lt.mpr hm), smul_eq_mul, sub_zero, Real.norm_eq_abs,
       abs_of_nonneg hpos] at hproj
     linarith only [le_abs_self (x (t+1)), hproj, mul_nonneg he hmem.1]
   have hbound : ∀ j ≤ n, 2 * (n : ℝ) * x (m+j) ≤ j := by
@@ -87,7 +87,7 @@ theorem strong_interval (hn : 0 < n)
       have hx' : x t ≤ 1/2 := by
         apply le_of_mul_le_mul_left _ (by positivity : 0 < 2 * (n : ℝ))
         linarith only [h, hj]
-      simp only [quadratic, target, if_neg (not_lt.mpr hm)]
+      simp only [quadratic, target, ite_eq_right (not_lt.mpr hm)]
       linarith only [hx', sq_nonneg (x t - 1/2)]
 
 /-- Exercise 3. At horizon 3n, the last n rounds cost at least T/24. -/
@@ -121,14 +121,14 @@ theorem lazy_run (hη : ∀ t, 0 ≤ η t) (hd : Antitone η) (t : ℕ) (ht : t 
     | succ j ih =>
       intro hj
       have hlt : j < n := hj
-      rw [lazyState, slope, if_pos hlt, Nat.cast_succ]
+      rw [lazyState, slope, ite_eq_left hlt, Nat.cast_succ]
       linarith only [ih hlt.le, hd hlt.le]
   have hlast (j : ℕ) : lazyState n η (n+j) ≤ ((j : ℝ) - n) * η n := by
     induction j with
     | zero => simpa using hfirst n le_rfl
     | succ j ih =>
       have hge : n ≤ n+j := by omega
-      rw [show n + j.succ = n+j+1 by omega, lazyState, slope, if_neg (not_lt.mpr hge), Nat.cast_succ]
+      rw [show n + j.succ = n+j+1 by omega, lazyState, slope, ite_eq_right (not_lt.mpr hge), Nat.cast_succ]
       linarith only [ih, hd hge]
   have hy : lazyState n η t ≤ 0 := by
     by_cases h : t ≤ n
