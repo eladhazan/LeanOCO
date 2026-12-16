@@ -44,8 +44,12 @@ run_cmd do
 
 #print axioms LeanOCO.Chapter03.IsOGDRun.regret_le_best
 #print axioms LeanOCO.Chapter03.randomized_regret_lower_bound
+#print axioms LeanOCO.Chapter03.measure_expected_regret_lower_bound
+#print axioms LeanOCO.Chapter03.measure_regret_lower_bound
 #print axioms LeanOCO.Chapter03.IsOGDRun.regret_le_log_best
 #print axioms LeanOCO.Chapter03.sgd_bound_best
+#print axioms LeanOCO.Chapter03.sgd_measure_bound
+#print axioms LeanOCO.Chapter03.sgd_measure_bound_best
 #print axioms LeanOCO.Chapter03.SVM.unbiased
 #print axioms LeanOCO.Chapter03.SVM.expected_bound
 

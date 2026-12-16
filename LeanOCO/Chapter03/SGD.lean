@@ -48,7 +48,7 @@ theorem sgd_mem {proj : E → E} (hp : ∀ y, LeanOCO.Chapter02.IsProjection K y
     (η : ℕ → ℝ) (oracle : ℕ → E → E) : sgd proj x₀ η oracle T ∈ K :=
   sgdAverage_mem hK hT (fun t ht => (ogd_isRun hp h₀ T η oracle).mem t ht.le)
 
-private theorem jensen_gap {x : ℕ → E} (hf : ConvexOn ℝ K f)
+theorem jensen_gap {x : ℕ → E} (hf : ConvexOn ℝ K f)
     (hT : 0 < T) (hx : ∀ t < T, x t ∈ K) (z : E) :
     T * (f (sgdAverage T x) - f z) ≤ ∑ t ∈ range T, (f (x t) - f z) := by
   have hj := hf.map_sum_le (p := x) (w := fun _ : ℕ => (T : ℝ)⁻¹)
@@ -95,7 +95,7 @@ theorem IsOGDRun.linear_second_moment {x g : ℕ → E}
   rw [sum_add_distrib, sum_range_sub p, hp0, sub_zero]
   exact add_le_add hp le_rfl
 
-private theorem sum_steps_le (hD : 0 < D) (hG : 0 < G) (T : ℕ) :
+theorem sum_steps_le (hD : 0 < D) (hG : 0 < G) (T : ℕ) :
     (∑ t ∈ range T, ogdRate D G t * G ^ 2) ≤ 2 * D * G * Real.sqrt T := by
   induction T with
   | zero => simp

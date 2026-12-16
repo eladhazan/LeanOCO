@@ -7,8 +7,8 @@ public import LeanOCO.Chapter02.PolyakRates
 public import LeanOCO.Chapter02.Projection
 public import LeanOCO.Chapter02.SVM
 public import LeanOCO.Chapter02.SlowRate
-public import LeanOCO.Chapter03.LowerBound
-public import LeanOCO.Chapter03.SGD
+public import LeanOCO.Chapter03.MeasureLowerBound
+public import LeanOCO.Chapter03.MeasureSGD
 public import LeanOCO.Chapter03.SVM
 public import LeanOCO.Chapter04.EWOO
 public import LeanOCO.Chapter04.NewtonBound
