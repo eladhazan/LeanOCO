@@ -31,9 +31,9 @@ The tables cover 82 numbered mathematical results, 16 definitions, one numbered 
 | Theorem 2.2 | [`first_order_optimality`](../LeanOCO/Chapter02/Projection.lean#L105) | First-order necessary condition |
 | Theorem 2.3 | [`polyak_rate`](../LeanOCO/Chapter02/PolyakRates.lean#L226) | Best iterate under Polyak steps |
 | Lemma 2.4 | [`LowerModel.distance_le`](../LeanOCO/Chapter02/Polyak.lean#L37) | Distance, gradient and gap comparisons with curvature |
-| Lemma 2.5 | [`polyak_average_counterexample`](../LeanOCO/Chapter02/PolyakRates.lean#L247) | Corrected. Distinguish the average, last and best iterates |
+| Lemma 2.5 | [`polyak_recurrence`](../LeanOCO/Chapter02/PolyakRates.lean#L33) | [Corrected bounds](Chapter02.md) for the average, last and best iterates, with a [counterexample](../LeanOCO/Chapter02/PolyakRates.lean#L247) to the full average bound |
 | Theorem 2.6 | [`IsGDRun.exponential`](../LeanOCO/Chapter02/Descent.lean#L119) | Projected descent with both curvature bounds |
-| Lemma 2.7 | [`ridgeGD_rate_log`](../LeanOCO/Chapter02/Descent.lean#L259) | Reduction by adding a quadratic |
+| Lemma 2.7 | [`ridgeGD_rate_log`](../LeanOCO/Chapter02/Descent.lean#L259) | Reduction by adding a quadratic. See also the [contraction proof](../LeanOCO/Chapter02/Descent.lean#L311) |
 | Lemma 2.8 | [`ballSmooth_models`](../LeanOCO/Chapter02/Reduction.lean#L135) | Uniform ball smoothing and its first-order models |
 | Lemma 2.9 | [`smoothGD_rate`](../LeanOCO/Chapter02/Reduction.lean#L182) | Corrected. Use the reciprocal smoothness step |
 | Theorem 2.10 | [`weightedGD_spec`](../LeanOCO/Chapter02/Averaging.lean#L112) | Weighted average for strongly convex losses |
@@ -51,9 +51,9 @@ The tables cover 82 numbered mathematical results, 16 definitions, one numbered 
 | Book item | Lean declaration | What it covers |
 | --- | --- | --- |
 | Theorem 3.1 | [`IsOGDRun.regret_le_best`](../LeanOCO/Chapter03/OGD.lean#L215) | Projected online gradient descent |
-| Theorem 3.2 | [`randomized_regret_lower_bound`](../LeanOCO/Chapter03/LowerBound.lean#L156) | Independent signs, with finite independent learner randomness |
+| Theorem 3.2 | [`measure_regret_lower_bound`](../LeanOCO/Chapter03/MeasureLowerBound.lean#L61) | Independent signs, with arbitrary independent learner randomness |
 | Theorem 3.3 | [`IsOGDRun.regret_le_log_best`](../LeanOCO/Chapter03/OGD.lean#L224) | Strong convexity and logarithmic regret |
-| Theorem 3.4 | [`sgd_bound_best`](../LeanOCO/Chapter03/SGD.lean#L218) | Stochastic gradient descent on a finite probability space |
+| Theorem 3.4 | [`sgd_measure_bound_best`](../LeanOCO/Chapter03/MeasureSGD.lean#L95) | Stochastic gradient descent on a general probability space |
 | Algorithm 8 | [`ogd`](../LeanOCO/Chapter03/OGD.lean#L24) | Online gradient descent |
 | Algorithm 9 | [`sgd`](../LeanOCO/Chapter03/SGD.lean#L31) | Stochastic gradient descent |
 | Algorithm 10 | [`expected_bound`](../LeanOCO/Chapter03/SVM.lean#L151) | Support vector machine with fresh uniform indices and inverse-time steps |

@@ -6,7 +6,7 @@ See [statement checks and proposed corrections](Corrections.md) for counterexamp
 
 ## Convex optimization and first-order methods · Chapters 2 and 3
 
-The [Chapter 2 notes](Chapter02.md) describe the deterministic optimization results. The [Chapter 3 notes](Chapter03.md) give the online regret bounds and finite probability assumptions.
+The [Chapter 2 notes](Chapter02.md) describe the deterministic optimization results. The [Chapter 3 notes](Chapter03.md) give the online regret bounds and stochastic assumptions.
 
 | Book item | LeanOCO proof components |
 | --- | --- |
@@ -19,8 +19,8 @@ The [Chapter 2 notes](Chapter02.md) describe the deterministic optimization resu
 | Theorem 2.10 | [Weighted average of projected iterates](../LeanOCO/Chapter02/Averaging.lean) |
 | Algorithm 7, §2.5 | [SVM training and its data-dependent convergence bound](../LeanOCO/Chapter02/SVM.lean) |
 | Algorithm 8, Theorems 3.1 and 3.3 | [`IsOGDRun.regret_le_best` and `IsOGDRun.regret_le_log_best`](../LeanOCO/Chapter03/OGD.lean) |
-| Theorem 3.2 | [Independent signs](../LeanOCO/Chapter03/RandomWalk.lean) and [the lower bound for deterministic and finitely randomized players](../LeanOCO/Chapter03/LowerBound.lean) |
-| Algorithm 9, Theorem 3.4 | [`sgd_bound_best`](../LeanOCO/Chapter03/SGD.lean) for a finite distribution of trajectories |
+| Theorem 3.2 | [Independent signs](../LeanOCO/Chapter03/RandomWalk.lean) and [the lower bound for randomized players](../LeanOCO/Chapter03/MeasureLowerBound.lean) |
+| Algorithm 9, Theorem 3.4 | [`sgd_measure_bound_best`](../LeanOCO/Chapter03/MeasureSGD.lean) for a general distribution of trajectories |
 | Algorithm 10 | [Stochastic SVM training](../LeanOCO/Chapter03/SVM.lean) |
 
 ## Second-order methods · §§4.2–4.4
@@ -112,7 +112,7 @@ The links below point to local proof notes. The [numbered index](Book.md) links 
 | --- | --- | --- |
 | 1 | Introduction | [Weighted majority and Hedge](Chapter01.md) |
 | 2 | Basic Concepts in Convex Optimization | [Theorems and Lemmas 2.1–2.10](Chapter02.md), with corrections to Lemmas 2.5 and 2.9. |
-| 3 | First-Order Algorithms for Online Convex Optimization | [Theorems 3.1–3.4](Chapter03.md), using finite probability spaces in the stochastic results. |
+| 3 | First-Order Algorithms for Online Convex Optimization | [Theorems 3.1–3.4](Chapter03.md), including general probability spaces for the stochastic results. |
 | 4 | Second-Order Methods | [Exp-concavity, EWOO and Online Newton Step](Chapter04.md), with explicit horizon conditions. |
 | 5 | Regularization | [§§5.1–5.4](Chapter05.md), [§5.5](FPL.md) and [§5.6](AdaGrad.md), with corrections to Theorems 5.6, 5.8 and 5.12. |
 | 6 | Bandit Convex Optimization | [Algorithms 20–24](Chapter06.md), with corrections to Corollary 6.8 and Theorem 6.9. SCRiBLe assumes a trajectory law with fresh uniform samples. |
@@ -130,7 +130,7 @@ The links below point to local proof notes. The [numbered index](Book.md) links 
 | --- | --- | --- |
 | Theorem 1.5 | [ATLAS Hedge][hedge] | The local proof reuses the Chapter 5 update and the Chapter 6 one-step estimate. |
 | Theorem 3.1 | [`ogd_regret_le_three_halves`][ogd] | LeanOCO derives the projection inequalities and both regret formulations. |
-| Theorem 3.2 | [CSLib Frontier][lower] and [ATLAS][lowerat] | LeanOCO uses an interval and also treats finite random seeds. |
+| Theorem 3.2 | [CSLib Frontier][lower] and [ATLAS][lowerat] | LeanOCO uses an interval and allows arbitrary independent random seeds. |
 | Theorem 3.3 | [`ogd_regret_le_log`][ogd] | LeanOCO uses the quadratic lower model with coefficient $\alpha/2$ and begins with $1/\alpha$. |
 | Algorithm 12, Theorem 4.5 | [`IsONSRun` and `ons_regret_le_hazan`][ons] | LeanOCO uses actual weighted minimizers and also gives a bound using the observed gradients. |
 | Algorithm 13, Lemmas 5.3–5.4 | [CSLib Frontier][ftrl] | Related formulation. The local proof tracks the regularizer scaling and prefix indexing of the book. |

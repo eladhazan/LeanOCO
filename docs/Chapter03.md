@@ -49,7 +49,7 @@ $$
 \mathbb E[\mathrm{Regret}_T]\ge \frac{DG\sqrt{T}}{2\sqrt 3}.
 $$
 
-The formalization uses exact finite expectations. It allows arbitrary deterministic causal strategies and finite mixtures with an independent random seed. For any such mixture, one fixed loss sequence attains the lower bound in expectation over that seed.
+Fixing the learner’s random seed gives a deterministic causal strategy. [MeasureLowerBound.lean](../LeanOCO/Chapter03/MeasureLowerBound.lean) integrates this bound over any independent seed, assuming integrable regret for each sign history. Exchanging the integral with the finite average over signs shows that a single fixed loss sequence attains the lower bound in expectation over the seed. The [finite version](../LeanOCO/Chapter03/LowerBound.lean) needs no integrability assumptions.
 
 ## Algorithm 9 and Theorem 3.4
 
@@ -61,7 +61,7 @@ $$
 \mathbb E f(\bar x_T)\le \inf_{u\in K} f(u)+\frac{3GD}{2\sqrt T}.
 $$
 
-The finite formulation allows dependence between rounds, subject to the stated conditional unbiasedness. General probability spaces remain outside this proof.
+[MeasureSGD.lean](../LeanOCO/Chapter03/MeasureSGD.lean) proves the same bound on any probability space, with the projected updates holding almost surely. The proof uses the [weak form of conditional unbiasedness](../LeanOCO/Chapter06/Bandit.lean) tested against $x_t-u$ for each fixed comparator $u$. The error pairings, squared sampled norms and objective value at the average must be integrable. Neither proof requires independence between rounds.
 
 ## Algorithm 10
 

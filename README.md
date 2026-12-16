@@ -19,9 +19,9 @@ The [numbered index](docs/Book.md) covers all 13 chapters. It links the book's 8
 | Topic | Bound | Scope |
 | --- | --- | --- |
 | [Online gradient descent](LeanOCO/Chapter03/OGD.lean) | $3GD\sqrt T/2$ | Convex losses |
-| [Lower bound](LeanOCO/Chapter03/LowerBound.lean) | $DG\sqrt T/(2\sqrt 3)$ | Independent fair signs, including learners with finite independent random seeds |
+| [Lower bound](LeanOCO/Chapter03/MeasureLowerBound.lean) | $DG\sqrt T/(2\sqrt 3)$ | Independent fair signs, with arbitrary independent learner randomness |
 | [Logarithmic regret](LeanOCO/Chapter03/OGD.lean) | $G^2(1+\log T)/(2\alpha)$ | Strongly convex losses |
-| [Stochastic gradient descent](LeanOCO/Chapter03/SGD.lean) | $3GD/(2\sqrt T)$ | Expected excess loss on finite probability spaces |
+| [Stochastic gradient descent](LeanOCO/Chapter03/MeasureSGD.lean) | $3GD/(2\sqrt T)$ | Expected excess loss on general probability spaces |
 
 ## Chapter 4 · Second-order methods
 

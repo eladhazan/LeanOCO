@@ -17,7 +17,7 @@ Lean verifies the four comparisons between distance, gradient norm and loss gap 
 | $\alpha$-strongly convex with bounded subgradients at the plays | $3G^2/(\alpha T)$ |
 | Both curvature models with $0<\alpha\le\beta$ | $\beta d_0^2(1-\alpha/(4\beta))^T$ |
 
-**Correction to Lemma 2.5.** The first two bounds control the average of the gaps. The third uses the actual update, the distance decrease from strong convexity, and the final part of the sequence. The fourth controls the last iterate. Taking the best iterate gives the minimum of the applicable bounds.
+**Correction to Lemma 2.5.** The [first bound](../LeanOCO/Chapter02/PolyakRates.lean#L50) and the [smooth bound](../LeanOCO/Chapter02/PolyakRates.lean#L81) control the average of the gaps. The [third](../LeanOCO/Chapter02/PolyakRates.lean#L163) uses the actual update, the distance decrease from strong convexity, and the final part of the sequence. The [fourth](../LeanOCO/Chapter02/PolyakRates.lean#L91) controls the last iterate. Taking the best iterate gives the minimum of the applicable bounds.
 
 A second proof, `polyak_rate_strong_reciprocal`, adds the least observed gap to the scaled squared distance. With $q_t=\min_{0\le i\le T}h_i+\alpha d_t^2$, the potential $3G^2/q_t$ increases by at least $\alpha$ per step whenever the least gap is positive. This gives the same constant without a suffix or a parity case.
 
@@ -35,7 +35,7 @@ For a minimizer $u$ this implies the printed exponential estimate, including $\a
 
 Algorithm 5 adds $\rho\lVert x-x_1\rVert^2/2$. This raises the smoothness parameter to $\beta+\rho$. To retain the printed step $1/\beta$, the proof uses a direct telescoping comparison with an error term $\rho D^2$. Setting $\rho=\beta\log T/(D^2 T)$ gives the explicit bound $\beta(D^2/2+\log T)/T$ after $T$ updates.
 
-A second version, `ridgeGD_contraction_rate`, uses $\rho=2\beta\log(T)/T$ and step $1/(\beta+\rho)$ for $T\ge2$. The geometric bound holds against any feasible comparator, so we can compare directly to a minimizer $u$ of $f$. If $\lVert x_1-u\rVert\le D$, this gives
+A second version, [`ridgeGD_contraction_rate`](../LeanOCO/Chapter02/Descent.lean#L311), uses $\rho=2\beta\log(T)/T$ and step $1/(\beta+\rho)$ for $T\ge2$. The geometric bound holds against any feasible comparator, so we can compare directly to a minimizer $u$ of $f$. If $\lVert x_1-u\rVert\le D$, this gives
 
 $$
 f(x_{T+1})-f(u)\le \frac{f(x_1)-f(u)}{T}+\frac{\beta D^2\log T}{T}.
