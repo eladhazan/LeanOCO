@@ -287,10 +287,13 @@ run_cmd do
 
 #print axioms LeanOCO.Chapter13.mixed_game
 #print axioms LeanOCO.Chapter13.blackwell
+#print axioms LeanOCO.Chapter13.IsGame.responsive_of_separable
 #print axioms LeanOCO.Chapter13.response_iff_separable
 #print axioms LeanOCO.Chapter13.distance_duality
 #print axioms LeanOCO.Chapter13.approach_of_regret
+#print axioms LeanOCO.Chapter13.ogd_strategy_of_bound
 #print axioms LeanOCO.Chapter13.ogd_strategy
+#print axioms LeanOCO.Chapter13.Counterexample.generalized
 #print axioms LeanOCO.Chapter13.Counterexample.squared_error
 #print axioms LeanOCO.Chapter13.polar_distance
 #print axioms LeanOCO.Chapter13.regret_of_approach
@@ -300,6 +303,7 @@ run_cmd do
 #print axioms LeanOCO.Chapter13.oco_to_approach
 #print axioms LeanOCO.Chapter13.feedback_causal
 #print axioms LeanOCO.Chapter13.feedback_approachable
+#print axioms LeanOCO.Chapter13.approach_to_oco_uniform
 #print axioms LeanOCO.Chapter13.approach_to_oco
 #print axioms LeanOCO.Chapter13.approachable_no_common_row
 #print axioms LeanOCO.Chapter13.polarSet_convex

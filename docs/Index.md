@@ -2,7 +2,7 @@
 
 Numbering follows Elad Hazan, [*Introduction to Online Convex Optimization*, second edition, arXiv:1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=5). See the [complete numbered index](Book.md) for all 13 chapters. This guide gives additional proof components for Chapters 2–12 and pointers to related work. A link to an external module identifies a candidate for reuse. Its hypotheses, constants and quantifiers still need comparison with the book before it can count toward LeanOCO coverage.
 
-The [verification notes](Corrections.md) separate [resolved changes](Corrections.md#resolved-in-the-revised-manuscript) from [outstanding issues](Corrections.md#outstanding-issues). Numbering follows arXiv v3.
+The [verification notes](Corrections.md) describe all tracked corrections resolved in the revised manuscript, including [Chapter 13](Chapter13.md).
 
 ## Convex optimization and first-order methods · Chapters 2 and 3
 

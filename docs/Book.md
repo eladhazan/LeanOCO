@@ -227,13 +227,13 @@ The tables cover 82 numbered results, 16 definitions, one numbered example and 3
 | Book item | Lean declaration | What it covers |
 | --- | --- | --- |
 | Definition 13.1 | [`mixed`](../LeanOCO/Chapter13/VectorGame.lean#L23) | Mixed play for finite vector games |
-| Definition 13.2 | [`IsGame`](../LeanOCO/Chapter13/Approach.lean#L108) | Generalized game with continuous, separately affine payoff |
+| Definition 13.2 | [`GeneralizedGame`](../LeanOCO/Chapter13/Approach.lean#L108) | Generalized game with an arbitrary vector payoff |
 | Definition 13.3 | [`Approachable`](../LeanOCO/Chapter13/Approach.lean#L29) | Approachability by a causal strategy |
-| Theorem 13.4 | [`blackwell`](../LeanOCO/Chapter13/Approach.lean#L266) | Characterization with the payoff hypothesis explicit |
+| Theorem 13.4 | [`blackwell`](../LeanOCO/Chapter13/Approach.lean#L282) | Characterization with the payoff hypothesis explicit |
 | Lemma 13.5 | [`distance_duality`](../LeanOCO/Chapter13/Support.lean#L61) | Support-function representation of distance |
-| Lemma 13.6 | [`response_iff_separable`](../LeanOCO/Chapter13/Approach.lean#L273) | A response for each separating direction |
+| Lemma 13.6 | [`response_iff_separable`](../LeanOCO/Chapter13/Approach.lean#L324) | A response for each separating direction |
 | Theorem 13.7 | [`approach_of_regret`](../LeanOCO/Chapter13/Support.lean#L105) | Regret to distance for average payoff |
-| Lemma 13.8 | [`polar_distance`](../LeanOCO/Chapter13/Polar.lean#L108) | Distance to the polar with a comparator radius |
-| Theorem 13.9 | [`regret_of_approach`](../LeanOCO/Chapter13/Polar.lean#L133) | Recentered lift for a diameter bound |
+| Lemma 13.8 | [`polar_distance_le`](../LeanOCO/Chapter13/Polar.lean#L122) | Distance to the polar after recentering at a feasible point |
+| Theorem 13.9 | [`approach_to_oco_uniform`](../LeanOCO/Chapter13/Polar.lean#L338) | Regret bound for all cost sequences and comparators |
 | Algorithm 37 | [`oco_to_approach`](../LeanOCO/Chapter13/Approach.lean#L75) | Causal reduction from OCO to approachability |
 | Algorithm 38 | [`approach_to_oco`](../LeanOCO/Chapter13/Polar.lean#L276) | Approachability to online optimization via supporting gradients |

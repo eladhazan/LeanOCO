@@ -8,7 +8,7 @@ public import Mathlib.Topology.Sion
 
 Hazan, *Introduction to Online Convex Optimization*, §§13.1–13.2.
 The characterization needs more than closed bounded convex action sets.
-We assume continuity and affinity in each action on the feasible product.
+Theorem 13.4 and Lemma 13.6 assume continuity and affinity in each action.
 Sion applies to the scalar payoff for one fixed direction at a time.
 -/
 
@@ -104,14 +104,18 @@ variable [NormedAddCommGroup A] [NormedSpace ℝ A]
 variable [NormedAddCommGroup B] [NormedSpace ℝ B]
 variable {X : Set A} {Y : Set B} {U : A → B → E} {S : Set E}
 
-/-- Definition 13.2 with the regularity needed for minimax. -/
-structure IsGame (X : Set A) (Y : Set B) (U : A → B → E) : Prop where
+/-- Definition 13.2. The action sets are compact and convex. The payoff is arbitrary. -/
+structure GeneralizedGame (X : Set A) (Y : Set B) (_U : A → B → E) : Prop where
   row : X.Nonempty
   col : Y.Nonempty
   row_compact : IsCompact X
   col_compact : IsCompact Y
   row_convex : Convex ℝ X
   col_convex : Convex ℝ Y
+
+/-- The extra payoff hypotheses of Theorem 13.4 and Lemma 13.6. -/
+structure IsGame (X : Set A) (Y : Set B) (U : A → B → E) : Prop
+    extends GeneralizedGame X Y U where
   continuous : ContinuousOn (Function.uncurry U) (X ×ˢ Y)
   affine_row : ∀ x ∈ X, ∀ x' ∈ X, ∀ y ∈ Y, ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → a+b=1 →
     U (a • x + b • x') y = a • U x y + b • U x' y
@@ -180,9 +184,11 @@ theorem IsGame.necessary (h : IsGame X Y U) (hne : S.Nonempty) (hcl : IsClosed S
   obtain ⟨x,hx,rfl⟩ := hp
   exact ⟨x,hx,hs⟩
 
+omit [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B] in
 /-- A strategy can be chosen once for all horizons. Its state is the
-Chapter 3 recursion, with support point minus payoff as subgradient. -/
-theorem ogd_strategy [CompleteSpace E] (h : IsGame X Y U)
+Chapter 3 recursion, with support point minus payoff as subgradient.
+Only the directional oracle and bound are used, even for nonlinear payoffs. -/
+theorem ogd_strategy_of_bound [CompleteSpace E] (hrow : X.Nonempty)
     (hne : S.Nonempty) (hk : IsCompact S) (hc : Convex ℝ S) (hor : Separable X Y U S)
     {G : ℝ} (hG : 0 < G)
     (hbound : ∀ x ∈ X, ∀ y ∈ Y, ∀ p ∈ S, ‖p - U x y‖ ≤ G) :
@@ -196,7 +202,7 @@ theorem ogd_strategy [CompleteSpace E] (h : IsGame X Y U)
     by_cases hv : v ∈ K
     · obtain ⟨x,hx,ho⟩ := hor v hv
       exact ⟨x,hx,fun _ => ho⟩
-    · exact ⟨h.row.choose,h.row.choose_spec,fun hm => (hv hm).elim⟩
+    · exact ⟨hrow.choose,hrow.choose_spec,fun hm => (hv hm).elim⟩
   choose o ho hs using hex
   choose p hp hmax using support_max hne hk
   let proj := projection ⟨0,h₀⟩ isClosed_closedBall hK
@@ -242,6 +248,16 @@ theorem ogd_strategy [CompleteSpace E] (h : IsGame X Y U)
   field_simp
   nlinarith [congrArg (fun r : ℝ => G * r) (Real.sq_sqrt (by positivity : 0 ≤ (T : ℝ)))]
 
+/-- The OGD bound specialized to games satisfying the Blackwell hypotheses. -/
+theorem ogd_strategy [CompleteSpace E] (h : IsGame X Y U)
+    (hne : S.Nonempty) (hk : IsCompact S) (hc : Convex ℝ S) (hor : Separable X Y U S)
+    {G : ℝ} (hG : 0 < G)
+    (hbound : ∀ x ∈ X, ∀ y ∈ Y, ∀ p ∈ S, ‖p - U x y‖ ≤ G) :
+    ∃ a : (ℕ → B) → ℕ → A, Causal a ∧ ∀ y : ℕ → B, (∀ t, y t ∈ Y) →
+      (∀ t, a y t ∈ X) ∧ ∀ T : ℕ, 0 < T →
+        infDist (average (fun t => U (a y t) (y t)) T) S ≤ 3 * G / Real.sqrt T :=
+  ogd_strategy_of_bound h.row hne hk hc hor hG hbound
+
 theorem IsGame.sufficient [CompleteSpace E] (h : IsGame X Y U)
     (hne : S.Nonempty) (hk : IsCompact S) (hc : Convex ℝ S)
     (hor : Separable X Y U S) : Approachable X Y U S := by
@@ -268,11 +284,46 @@ theorem blackwell [CompleteSpace E] (h : IsGame X Y U)
     Approachable X Y U S ↔ Responsive X Y U S :=
   ⟨h.necessary hne hk.isClosed, fun hr => h.sufficient hne hk hc (h.separable hk hr)⟩
 
-/-- Lemma 13.6. The converse follows by running the oracle strategy
-against a constant column, with no minimax interchange over directions. -/
+/-- Lemma 13.6, converse. Fix the column and apply Lemma 13.5 to
+the compact convex set of differences s - U(x,y). The halfspace
+condition makes its support nonnegative in every unit direction. -/
+theorem IsGame.responsive_of_separable [CompleteSpace E] (h : IsGame X Y U)
+    (hne : S.Nonempty) (hk : IsCompact S) (hc : Convex ℝ S)
+    (hor : Separable X Y U S) : Responsive X Y U S := by
+  intro y hy
+  let d : A × E → E := fun p => p.2 - U p.1 y
+  let C := d '' (X ×ˢ S)
+  have hn : C.Nonempty := (h.row.prod hne).image d
+  have hf : Set.MapsTo (Prod.fst : A × E → A) (X ×ˢ S) X := fun _ hp => hp.1
+  have hd : ContinuousOn d (X ×ˢ S) :=
+    continuous_snd.continuousOn.sub ((h.row_continuous hy).comp continuous_fst.continuousOn hf)
+  have hck : IsCompact C := (h.row_compact.prod hk).image_of_continuousOn hd
+  have hcc : Convex ℝ C := by
+    rintro _ ⟨⟨x,s⟩,⟨hx,hs⟩,rfl⟩ _ ⟨⟨z,t⟩,⟨hz,ht⟩,rfl⟩ a b ha hb hab
+    refine ⟨(a • x + b • z, a • s + b • t),
+      ⟨h.row_convex hx hz ha hb hab, hc hs ht ha hb hab⟩, ?_⟩
+    change a • s + b • t - U (a • x + b • z) y =
+      a • (s - U x y) + b • (t - U z y)
+    rw [h.affine_row _ hx _ hz _ hy a b ha hb hab, smul_sub, smul_sub, sub_add_sub_comm]
+  obtain ⟨w, hw, he⟩ := (distance_duality hn hck hcc (0 : E)).1
+  change inner ℝ w (0 : E) - support C w = infDist (0 : E) C at he
+  obtain ⟨x, hx, hr⟩ := hor w hw
+  obtain ⟨s, hs, hm⟩ := support_max hne hk w
+  have hmem : s - U x y ∈ C := ⟨(x,s),⟨hx,hs⟩,rfl⟩
+  have hzero : infDist (0 : E) C ≤ 0 := by
+    rw [← he, inner_zero_right]
+    refine sub_nonpos.mpr (le_trans ?_ (le_support hck hmem w))
+    rw [inner_sub_right]
+    exact sub_nonneg.mpr ((hr y hy).trans_eq hm)
+  have hz := (hck.isClosed.mem_iff_infDist_zero hn).2 (le_antisymm hzero infDist_nonneg)
+  obtain ⟨⟨z,t⟩,⟨hz',ht⟩,heq⟩ := hz
+  change t - U z y = 0 at heq
+  exact ⟨z,hz',sub_eq_zero.mp heq ▸ ht⟩
+
+/-- Lemma 13.6. Each implication is independent of the characterization theorem. -/
 theorem response_iff_separable [CompleteSpace E] (h : IsGame X Y U)
     (hne : S.Nonempty) (hk : IsCompact S) (hc : Convex ℝ S) :
     Responsive X Y U S ↔ Separable X Y U S :=
-  ⟨h.separable hk, fun hs => h.necessary hne hk.isClosed (h.sufficient hne hk hc hs)⟩
+  ⟨h.separable hk, h.responsive_of_separable hne hk hc⟩
 
 end LeanOCO.Chapter13
