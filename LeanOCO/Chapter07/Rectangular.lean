@@ -39,6 +39,7 @@ theorem rectAtom_pairing (G : EuclideanSpace ℝ (ι × κ))
   change G (i, j) * (u i * v j) = _
   ring
 
+omit [Fintype ι] [Fintype κ] in
 private theorem rectAtom_neg (a : EuclideanSpace ℝ ι) (b : EuclideanSpace ℝ κ) :
     rectAtom (-a) b = -rectAtom a b := by
   ext p
@@ -65,7 +66,7 @@ theorem rectangular_oracle {k : ℝ} (hk : 0 ≤ k) (G : EuclideanSpace ℝ (ι 
     simp [rectAtom_neg]
   · rintro X ⟨n, s, a, b, hs, hsum, ha, hb, rfl⟩
     have hpos : 0 ≤ inner ℝ G (rectAtom u v) := by linarith only [hlo u v hu hv]
-    rw [real_inner_smul_right, real_inner_comm G (∑ i, s i • rectAtom (a i) (b i)), sum_inner]
+    rw [real_inner_smul_right, inner_sum]
     calc
       (-k) * inner ℝ G (rectAtom u v) ≤ -(∑ i, s i) * inner ℝ G (rectAtom u v) :=
         mul_le_mul_of_nonneg_right (neg_le_neg hsum) hpos
@@ -74,7 +75,7 @@ theorem rectangular_oracle {k : ℝ} (hk : 0 ≤ k) (G : EuclideanSpace ℝ (ι 
       _ ≤ _ := by
         apply Finset.sum_le_sum
         intro i _
-        rw [real_inner_smul_left, real_inner_comm (rectAtom (a i) (b i))]
+        rw [real_inner_smul_right]
         exact mul_le_mul_of_nonneg_left (hlo _ _ (ha i) (hb i)) (hs i)
 
 end LeanOCO.Chapter07

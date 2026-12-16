@@ -150,6 +150,7 @@ run_cmd do
 #print axioms LeanOCO.Chapter07.mem_traceHull_iff_posSemidef
 #print axioms LeanOCO.Chapter07.matrixCompletion_psd_rate
 #print axioms LeanOCO.Chapter07.rectangular_oracle
+#print axioms LeanOCO.Chapter07.rank_le_iff_factor
 
 #print axioms LeanOCO.Chapter08.LP.farkas
 #print axioms LeanOCO.Chapter08.LP.attained
