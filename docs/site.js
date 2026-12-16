@@ -147,7 +147,9 @@
     openAnchor();
     if (location.hash === "#verify") document.getElementById("verify").scrollIntoView();
   }
-  fetch("Book.md")
+  // Load the index with the same revision as this script and revalidate on later visits.
+  const revision = new URL(document.currentScript.src).search;
+  fetch("Book.md" + revision, { cache: "no-cache" })
     .then(response => {
       if (!response.ok) throw new Error("Book index unavailable");
       return response.text();
