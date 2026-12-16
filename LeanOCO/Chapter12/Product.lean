@@ -89,7 +89,7 @@ private theorem local_step (hw : ∀ i < N, IsWeakInMean (W i) ν K c H γ R T)
     hr.add (integrable_const C)
   have hu' := integral_mono hint hr' hu
   rw [integral_add hr (integrable_const C), integral_add (integrable_const b) hi,
-    integral_const_mul] at hu'
+    integral_const_mul (fwWeight i.val) lin] at hu'
   simp only [integral_const, probReal_univ, one_smul] at hu'
   exact hu'.trans (add_le_add (add_le_add le_rfl
     (mul_le_mul_of_nonneg_left hlin.2 (fwWeight_pos i.val).le)) le_rfl)
@@ -105,7 +105,7 @@ theorem smooth_regret_mean (hw : ∀ i < N, IsWeakInMean (W i) ν K c H γ R T)
     (∀ i ≤ N, Integrable (gap i) P) →
     (∫ ω, gap N ω ∂P) ≤ 2 * β * D^2 * T / (γ^2 * N) + L * D * R / γ := by
   intro P gap hint
-  letI : IsProbabilityMeasure P := by unfold P; infer_instance
+  let _ : IsProbabilityMeasure P := by unfold P; infer_instance
   refine gap_rate (T := T) (γ := γ) (D := D) hb hN
     (fun i => ∫ ω, gap i ω ∂P) (L*D*R/γ) ?_
   intro i hi
@@ -147,7 +147,7 @@ theorem boost_book_mean (hw : ∀ i < N, IsWeakInMean (W i) ν K c H γ R T)
       f t (h (a t))) ∂P) ≤
       6 * d * G * D * T / (γ * Real.sqrt N) + 2 * G * D * R / γ := by
   intro δ proj P F' x actual hint ha
-  letI : IsProbabilityMeasure P := by unfold P; infer_instance
+  let _ : IsProbabilityMeasure P := by unfold P; infer_instance
   have hproj : ∀ x, IsProjection K x (proj x) := projection_spec ⟨c,hc⟩ hcl hK
   have hδ : 0 < δ := by unfold δ; positivity
   let gap ω := ∑ t ∈ range T, (F' t (x ω N t) - F' t (h (a t)))
