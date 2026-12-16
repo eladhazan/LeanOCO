@@ -194,6 +194,25 @@ run_cmd do
 #print axioms LeanOCO.Chapter09.hard_domain
 #print axioms LeanOCO.Chapter09.label_noise
 #print axioms LeanOCO.Chapter09.gap_increment
+#print axioms LeanOCO.Chapter09.Hinge.scaled_mem
+#print axioms LeanOCO.Chapter09.Hinge.scaled_convex
+#print axioms LeanOCO.Chapter09.Hinge.regret
+#print axioms LeanOCO.Chapter09.Hinge.confidence
+#print axioms LeanOCO.Chapter09.Hinge.stream_batch
+#print axioms LeanOCO.Chapter09.random_iterate_rate
+#print axioms LeanOCO.Chapter09.rectangle_compression
+#print axioms LeanOCO.Chapter09.Hyperplane.projection_support
+#print axioms LeanOCO.Chapter09.Hyperplane.hyperplane_compression
+#print axioms LeanOCO.Chapter09.uniform_loss_tail
+#print axioms LeanOCO.Chapter09.measure_erm_confidence
+#print axioms LeanOCO.Chapter09.SamplingGap.of_conditional_risk
+#print axioms LeanOCO.Chapter09.SamplingGap.partialSums
+#print axioms LeanOCO.Chapter09.two_gap_tail
+#print axioms LeanOCO.Chapter09.measure_online_to_batch
+#print axioms LeanOCO.Chapter09.measure_online_confidence
+#print axioms LeanOCO.Chapter09.measure_fixed_compression
+#print axioms LeanOCO.Chapter09.measure_compression_tail
+#print axioms LeanOCO.Chapter09.measure_compression_book
 
 #print axioms LeanOCO.Chapter10.dynamic_tuned
 #print axioms LeanOCO.Chapter10.AdaptiveLE.bound

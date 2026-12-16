@@ -125,7 +125,7 @@ The links below point to local proof notes. The [numbered index](Book.md) links 
 | 6 | Bandit Convex Optimization | [Algorithms 20–24](Chapter06.md), with corrections to Corollary 6.8 and Theorem 6.9. SCRiBLe assumes a trajectory law with fresh uniform samples. |
 | 7 | Projection-Free Algorithms | [Theorems 7.1 and 7.3, Lemmas 7.2 and 7.4](Chapter07.md). Algorithm 26 uses the fixed-trace hull. |
 | 8 | Games, Duality, and Regret | [Farkas, LP duality and minimax](Chapter08.md) |
-| 9 | Learning Theory, Generalization, and Online Convex Optimization | [Finite sampling, PAC learning, online to batch and compression](Chapter09.md) |
+| 9 | Learning Theory, Generalization, and Online Convex Optimization | [PAC learning, online to batch and compression](Chapter09.md) |
 | 10 | Learning in Changing Environments | [Dynamic regret, Fixed Share and history algorithms](Chapter10.md) |
 | 11 | Boosting and Regret | [Weak learning, boosting and AdaBoost](Chapter11.md) |
 | 12 | Online Boosting | [Weak online learners, smoothing and regret](Chapter12.md) |
@@ -144,7 +144,7 @@ The links below point to local proof notes. The [numbered index](Book.md) links 
 | Algorithm 19 | [CSLib Frontier][ada] | Related work. LeanOCO derives the exact constants for both variants with possibly singular matrices. |
 | Algorithm 21 | [Reward-based EXP3][exp3] | LeanOCO uses the loss-based update of §6.2.1 and computes the expectation recursively. |
 | Theorem 8.3 | [Zero-sum games][game] | The local minimax proof takes the limit of finite-time regret guarantees. |
-| Theorem 9.5 | [Online-to-batch conversion][batch] | The local proof uses one excess-loss martingale for finite sampling laws. |
+| Theorem 9.5 | [Online-to-batch conversion][batch] | The general proof uses two martingales. The finite i.i.d. proof combines them into one. |
 | Theorem 10.1 | [Dynamic regret][dynamic] | The local proof retains the comparator movement term and the squared diameter separately. |
 | Algorithm 35 | [AdaBoost][boost] | The local proof models weak calls with a finite sampling tree and handles a perfect round. |
 | Theorem 13.4 | [Blackwell approachability][blackwell] | The local proofs include causal strategies for both directions of the reduction. |

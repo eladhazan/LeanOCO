@@ -165,12 +165,12 @@ The tables cover 82 numbered results, 16 definitions, one numbered example and 3
 | Theorem 9.1 | [`no_free_lunch`](../LeanOCO/Chapter09/NoFreeLunch.lean#L100) | Binary targets on a finite domain, deterministic learner |
 | Definition 9.2 | [`PAC`](../LeanOCO/Chapter09/PAC.lean#L27) | Proper learning under realizability |
 | Definition 9.3 | [`AgnosticPAC`](../LeanOCO/Chapter09/PAC.lean#L34) | Proper agnostic learning |
-| Theorem 9.4 | [`finite_agnostic_pac`](../LeanOCO/Chapter09/PAC.lean#L95) | Finite example laws and finite hypothesis classes |
-| Theorem 9.5 | [`online_to_batch`](../LeanOCO/Chapter09/Generalization.lean#L177) | Bounded convex losses and fresh finite i.i.d. samples |
+| Theorem 9.4 | [`measure_erm_confidence`](../LeanOCO/Chapter09/MeasureERM.lean#L84) | Finite class and independent bounded losses for each hypothesis |
+| Theorem 9.5 | [`measure_online_to_batch`](../LeanOCO/Chapter09/MeasureBatch.lean#L96) | Two conditional sampling gaps and convex population risk |
 | Definition 9.6 | [`Martingale`](../LeanOCO/Chapter09/Azuma.lean#L31) | Martingale via testing against the past |
 | Theorem 9.7 | [`measure_azuma`](../LeanOCO/Chapter09/MeasureAzuma.lean#L102) | General filtration with almost surely unit-bounded increments |
-| Definition 9.8 | [`Compresses`](../LeanOCO/Chapter09/Compression.lean#L25) | Reconstruction from an ordered sample tuple |
-| Theorem 9.9 | [`compression_book`](../LeanOCO/Chapter09/Compression.lean#L126) | Consistent compression under a finite i.i.d. law |
+| Definition 9.8 | [`Compresses`](../LeanOCO/Chapter09/Compression.lean#L25) | Finite-law variant allowing ordered tuples with repetitions |
+| Theorem 9.9 | [`measure_compression_book`](../LeanOCO/Chapter09/MeasureCompression.lean#L135) | Measurable compression from distinct i.i.d. sample positions |
 | Algorithm 29 | [`batch`](../LeanOCO/Chapter09/Generalization.lean#L134) | Online-to-batch averaging |
 
 ## Chapter 10
