@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Integral.Layercake
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -392,6 +394,62 @@ private theorem coord_nonneg (h : IsExponential μ η) (i : ι) :
     change μ (Set.Ici 0) = 1
     simpa using h 0
   exact (measurePreserving_eval (fun _ : ι => μ) i).quasiMeasurePreserving.ae ha
+
+/-- Integrating the exponential tail gives the expected positive part.
+The exponential law has no mass on the negative half-line. -/
+theorem IsExponential.mean (h : IsExponential μ η) (hη : 0 < η) :
+    (∫ z, max z 0 ∂μ) = 1 / η := by
+  have hn : (0 : ℝ → ℝ) ≤ᵐ[μ] fun z => max z 0 :=
+    Eventually.of_forall (fun z => le_max_right z 0)
+  calc
+    _ = ∫ t in Set.Ioi (0 : ℝ), exp (-η * t) := by
+      rw [(h.integrable hη).integral_eq_integral_meas_le hn]
+      apply setIntegral_congr_fun measurableSet_Ioi
+      intro t ht
+      have ht' : 0 < t := ht
+      have hs : {z : ℝ | t ≤ max z 0} = Set.Ici t := by
+        ext z
+        simp only [Set.mem_setOf_eq, Set.mem_Ici, le_max_iff, not_le.mpr ht', or_false]
+      rw [hs, measureReal_def, h t, max_eq_left ht'.le, ENNReal.toReal_ofReal (exp_pos _).le]
+    _ = 1 / η := by
+      rw [integral_exp_mul_Ioi (neg_lt_zero.mpr hη), mul_zero, exp_zero, neg_div_neg_eq]
+
+omit [LinearOrder ι] in
+/-- Exercise 7 at any positive rate. The norm on a finite product is
+the maximum of the absolute coordinate values. -/
+theorem expected_max_le (h : IsExponential μ η) (hη : 0 < η) :
+    (∫ x, ‖x‖ ∂noise ι μ) ≤ (1 + log (Fintype.card ι)) / η := by
+  let i := Classical.arbitrary ι
+  let q := log (Fintype.card ι) / η
+  have hq : 0 ≤ q := div_nonneg (log_nonneg (by exact_mod_cast Fintype.card_pos)) hη.le
+  have hs : Integrable (fun x => ∑ j : ι, excess q (x j)) (noise ι μ) :=
+    integrable_finsetSum _ fun j _ => coord_integrable h hη hq j
+  have ha : ∀ᵐ x ∂noise ι μ, ∀ j, 0 ≤ x j := ae_all_iff.mpr (fun j => coord_nonneg h j)
+  have hp : ∀ᵐ x ∂noise ι μ, ‖x‖ ≤ q + ∑ j : ι, excess q (x j) := by
+    filter_upwards [ha] with x hx
+    rw [pi_norm_le_iff_of_nonempty]
+    intro j
+    rw [Real.norm_eq_abs, abs_of_nonneg (hx j)]
+    have hj : x j - q ≤ ∑ k : ι, excess q (x k) :=
+      (le_max_left _ _).trans (single_le_sum (f := fun k => excess q (x k))
+        (fun _ _ => le_max_right _ _) (mem_univ j))
+    linarith only [hj]
+  have hu := (integrable_const (μ := noise ι μ) q).add hs
+  have hn : Integrable (fun x : ι → ℝ => ‖x‖) (noise ι μ) :=
+    hu.mono_nonneg continuous_norm.aestronglyMeasurable (.of_forall norm_nonneg) hp
+  have hi := integral_mono_ae hn hu hp
+  simp only [Pi.add_apply] at hi
+  rw [integral_add (integrable_const _) hs, integral_const, probReal_univ, one_smul,
+    excess_cancel h hη i (q := q) rfl, coord_integral h le_rfl i, mul_zero, exp_zero,
+    one_mul, h.mean hη] at hi
+  exact hi.trans_eq (by unfold q; rw [← add_div, add_comm])
+
+omit [LinearOrder ι] in
+/-- Exercise 7 for independent unit-rate exponential coordinates. -/
+theorem expected_max_unit (h : IsExponential μ 1) :
+    (∫ x, ‖x‖ ∂noise ι μ) ≤ 1 + log (Fintype.card ι) := by
+  simpa only [div_one] using expected_max_le (ι := ι) h zero_lt_one
+
 
 /-- Previous losses before round t, with t starting at zero. -/
 noncomputable def past (g : ℕ → ι → ℝ) (t : ℕ) : ι → ℝ :=

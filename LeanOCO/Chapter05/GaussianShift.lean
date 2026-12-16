@@ -74,8 +74,9 @@ theorem gaussian_translation [MeasurableSpace E] [BorelSpace E]
     (((hi.add (hs v)).const_mul (1 + t ^ 2 / 2)).sub ((hs m).const_mul b)) hpoint
   change (∫ x, t * |p x - p (x - v)| ∂μ) ≤
     ∫ x, (1 + t ^ 2 / 2) * (p x + p (x - v)) - b * p (x - m) ∂μ at h
-  rw [integral_const_mul, integral_sub ((hi.add (hs v)).const_mul _)
-    ((hs m).const_mul _), integral_const_mul, integral_const_mul,
+  have hsum : Integrable (fun x => p x + p (x - v)) μ := hi.add (hs v)
+  rw [integral_const_mul, integral_sub (hsum.const_mul (1 + t ^ 2 / 2))
+    ((hs m).const_mul b), integral_const_mul, integral_const_mul,
     integral_add hi (hs v), hm, mass v, mass m] at h
   apply le_of_mul_le_mul_left _ (by positivity : 0 < ‖v‖ / 2)
   unfold t b at h

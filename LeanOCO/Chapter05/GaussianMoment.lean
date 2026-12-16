@@ -83,7 +83,7 @@ private theorem gaussian_fourier (t : E) :
 
 /-- The normalized Gaussian density gives Mathlib's standard Gaussian law. -/
 theorem gaussian_law : law volume gaussianDensity = stdGaussian E := by
-  letI := gaussian_probability E
+  let := gaussian_probability E
   apply Measure.ext_of_charFun
   funext t
   rw [charFun_stdGaussian, charFun_apply]
@@ -101,8 +101,11 @@ theorem gaussian_sq_moment :
   have coord (i : Fin (finrank ℝ E)) :
       (∫ x : E, ⟪b i, x⟫ ^ 2 ∂stdGaussian E) = 1 := by
     have h := covarianceBilin_apply (μ := stdGaussian E) IsGaussian.memLp_two_id (b i) (b i)
-    simpa only [covarianceBilin_stdGaussian, innerSL_apply_apply, real_inner_self_eq_norm_sq,
-      b.orthonormal.1 i, one_pow, id_eq, integral_id_stdGaussian, sub_zero, ← pow_two] using h.symm
+    have hi : covarianceBilin (stdGaussian E) (b i) (b i) = 1 := by
+      rw [covarianceBilin_stdGaussian]
+      change ⟪b i, b i⟫ = 1
+      rw [real_inner_self_eq_norm_sq, b.orthonormal.1 i, one_pow]
+    simpa only [id_eq, integral_id_stdGaussian, sub_zero, ← pow_two] using h.symm.trans hi
   simp_rw [← b.sum_sq_inner_right]
   rw [integral_finsetSum _ (fun i _ ↦ integrable_of_integral_eq_one (coord i))]
   simp [coord]
