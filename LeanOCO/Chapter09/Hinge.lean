@@ -155,4 +155,26 @@ theorem confidence [Fintype Z] (p : Law Z) (hB : 0 < B) (hv : ∀ z, ‖v z‖ �
   rw [eq, eq, ← add_div]
   exact div_lt_div_of_pos_right h (by positivity)
 
+/-- One pass through the sample, carrying just the current iterate and
+the sum of previous iterates. Each step makes one projection call. -/
+noncomputable def stream (B : ℝ) (v : Z → E) (proj : E → E) (s : Fin T → Z) :
+    ℕ → E × E
+  | 0 => (0, 0)
+  | t + 1 =>
+    let state := stream B v proj s t
+    let g := -active (feature v s t) state.1
+    (proj (state.1 - ogdRate (2*B) 1 t • g), state.2 + state.1)
+
+/-- The single pass computes exactly the predictor in the statistical bound. -/
+theorem stream_batch (B : ℝ) (v : Z → E) (proj : E → E) (s : Fin T → Z) :
+    (T : ℝ)⁻¹ • (stream B v proj s T).2 = batch (play B v proj) s := by
+  have h (n : ℕ) : stream B v proj s n =
+      (path B v proj s n, ∑ t ∈ range n, path B v proj s t) := by
+    induction n with
+    | zero => simp only [stream, path, ogd, range_zero, sum_empty]
+    | succ n ih =>
+      rw [stream, ih, sum_range_succ]
+      simp only [path, ogd]
+  simp only [h, ← Fin.sum_univ_eq_sum_range, smul_sum, batch, play]
+
 end LeanOCO.Chapter09.Hinge

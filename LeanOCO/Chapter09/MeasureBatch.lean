@@ -118,4 +118,26 @@ theorem measure_online_to_batch {E : Type*} [NormedAddCommGroup E] [InnerProduct
       mul_div_cancel_left₀ _ (by norm_num : (8 : ℝ) ≠ 0), exp_neg,
       exp_log (by positivity), inv_div, mul_div_cancel₀ _ (by norm_num : (2 : ℝ) ≠ 0)]
 
+/-- The accuracy form of Theorem 9.5. Both the regret and the sampling
+term are at most half the allowed error. -/
+theorem measure_online_confidence {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {K : Set E} {L : E → ℝ} (hc : ConvexOn ℝ K L) (x : Ω → ℕ → E) (u : E)
+    (obs : ℕ → Ω → E → ℝ) (hm : ∀ ω t, t < T → x ω t ∈ K)
+    (hx : SamplingGap μ F (fun t ω => L (x ω t) - obs t ω (x ω t)))
+    (hu : SamplingGap μ F (fun t ω => L u - obs t ω u))
+    {R : ℝ} (hr : ∀ ω, (∑ t ∈ range T, (obs t ω (x ω t) - obs t ω u)) ≤ R)
+    (hT : 0 < T) {δ ε : ℝ} (hd : 0 < δ) (hd' : δ ≤ 1) (he : 0 < ε)
+    (hR : R/T ≤ ε/2) (hs : 32 * log (2/δ) / ε^2 ≤ T) :
+    μ.real {ω | L u + ε < L (Chapter03.sgdAverage T (x ω))} ≤ δ := by
+  have ht : (0 : ℝ) < T := by exact_mod_cast hT
+  have hb : √(8 * log (2/δ) / T) ≤ ε/2 := by
+    apply Real.sqrt_le_iff.mpr
+    refine ⟨by positivity, (div_le_iff₀ ht).mpr ?_⟩
+    rw [div_le_iff₀ (by positivity)] at hs
+    linarith only [hs]
+  refine le_trans (measureReal_mono ?_) (measure_online_to_batch hc x u obs hm hx hu hr hT hd hd')
+  intro ω hω
+  exact lt_of_le_of_lt (by linarith only [hR, hb] :
+    L u + R/T + √(8 * log (2/δ) / T) ≤ L u + ε) hω
+
 end LeanOCO.Chapter09

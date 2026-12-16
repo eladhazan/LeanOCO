@@ -52,7 +52,8 @@ theorem measure_fixed_compression (I : Finset (Fin m)) (err : (I → Z) → Set 
         (fun _ => μ) p using 1
       all_goals
         unfold P Q
-        congr 2 <;> exact Subsingleton.elim _ _
+        congr 2
+        exact Subsingleton.elim _ _
   have hc : Fintype.card J = m - I.card := by
     unfold J
     rw [Fintype.card_subtype_compl, Fintype.card_fin]

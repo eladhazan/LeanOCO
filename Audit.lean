@@ -198,6 +198,7 @@ run_cmd do
 #print axioms LeanOCO.Chapter09.Hinge.scaled_convex
 #print axioms LeanOCO.Chapter09.Hinge.regret
 #print axioms LeanOCO.Chapter09.Hinge.confidence
+#print axioms LeanOCO.Chapter09.Hinge.stream_batch
 #print axioms LeanOCO.Chapter09.random_iterate_rate
 #print axioms LeanOCO.Chapter09.rectangle_compression
 #print axioms LeanOCO.Chapter09.Hyperplane.projection_support
@@ -208,6 +209,7 @@ run_cmd do
 #print axioms LeanOCO.Chapter09.SamplingGap.partialSums
 #print axioms LeanOCO.Chapter09.two_gap_tail
 #print axioms LeanOCO.Chapter09.measure_online_to_batch
+#print axioms LeanOCO.Chapter09.measure_online_confidence
 #print axioms LeanOCO.Chapter09.measure_fixed_compression
 #print axioms LeanOCO.Chapter09.measure_compression_tail
 #print axioms LeanOCO.Chapter09.measure_compression_book

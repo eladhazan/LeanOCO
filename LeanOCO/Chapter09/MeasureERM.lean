@@ -63,7 +63,6 @@ theorem uniform_loss_tail (X : H → Fin T → Ω → ℝ) (L : H → ℝ)
         -(T * ε^2 / 2) := by
       push_cast
       field_simp
-      <;> ring
     rw [hd] at hp hn
     rw [two_mul]
     refine le_trans (measureReal_mono ?_) ((measureReal_union_le _ _).trans (add_le_add hp hn))

@@ -1,6 +1,6 @@
 # Lean verification notes
 
-**The manuscript review is complete through Chapter 8.** All issues tracked here for Chapters 1–8 have been resolved. The remaining items concern Chapters 9–13.
+**The manuscript review is complete through Chapter 9.** All issues tracked here for Chapters 1–9 have been resolved. The remaining items concern Chapters 10–13.
 
 [Resolved in the revised manuscript](#resolved-in-the-revised-manuscript) · [Outstanding issues](#outstanding-issues) · [Proof index](Book.md)
 
@@ -63,6 +63,16 @@ Numbering follows the [public PDF, arXiv v3](https://arxiv.org/pdf/1909.05207v3)
 | [Lemma 8.4](../LeanOCO/Chapter08/Algorithm.lean#L123) | Compare each fixed column with the best response at each round. The returned average satisfies all constraints within $\varepsilon$ after $T\ge 8\log n/\varepsilon^2$ rounds. |
 | [Exercises](Chapter08.md#exercises) | The convex-concave game assumes continuity and nonempty domains. Under sublinear regret the average payoff converges to the game value. |
 
+### Chapter 9 · Learning theory and generalization
+
+| Reference | What changed |
+| --- | --- |
+| [Theorem 9.1](Chapter09.md#no-free-lunch) | Condition on the sampled inputs. The learner sees the labels on sampled points, while each unseen label is still a fair coin. |
+| [Definition 9.2 and Theorem 9.4](Chapter09.md#finite-classes-and-pac-learning) | The PAC guarantee assumes realizability. For agnostic learning with losses in $[0,1]$, control both tails for each hypothesis and compare the empirical minimizer to a risk minimizer. |
+| [Algorithm 29 and Theorem 9.5](Chapter09.md#online-to-batch) | Condition on the full history before the fresh draw. Allow $\delta/2$ for each tail and $\epsilon/2$ each for average regret and sampling error. |
+| [Theorem 9.7 and Equation (9.2)](Chapter09.md#martingales) | Include the first increment. The two tails can have different probabilities, so apply the upper bound to each sign separately. |
+| [Definition 9.8 and Theorem 9.9](Chapter09.md#compression) | A fixed subset of $k$ positions leaves $T-k$ independent checks. The bound applies to every consistent decoding from such a subset. |
+
 ## Outstanding issues
 
 ### Statements and algorithms
@@ -75,11 +85,10 @@ These three examples affect an algorithm, a bound or a reduction. Each link lead
 | [Theorem 13.4 and Lemma 13.6](Chapter13.md#the-characterization-and-its-hypotheses) · Approachability | For $U(x,y)=(x-y)^2$ on $[0,1]$, each $y$ admits a zero payoff at $x=y$. Yet choosing the farther endpoint against a causal strategy forces payoff at least $1/4$ every round. | State the payoff assumptions for the generalized game. Continuous, separately affine payoffs suffice on compact convex action sets. |
 | [Lemma 13.8 and the proof of Theorem 13.9](Chapter13.md#the-reverse-reduction) · Reduction to OCO | On $K=[2,3]$, the uncentered construction gives regret 1 where the diameter estimate gives at most 0.9. | Center the construction at a feasible point or use a radius bound. |
 
-### Two local corrections
+### Local correction
 
 | Reference | Example and proposed revision |
 | --- | --- |
-| [Equation (9.2)](Chapter09.md#martingales) | A centered increment taking $1$ with probability $1/3$ and $-1/2$ otherwise has unequal tails at $3/4$. Apply the one-sided bound to each sign separately. |
 | [Proposition 10.8](Chapter10.md#correction-to-proposition-108) | With zero losses, the printed right side is negative on round two. For a continuing expert add $\log(t/(t-1))$ to the change in log posterior. |
 
 ### Open question
@@ -90,8 +99,6 @@ These three examples affect an algorithm, a bound or a reduction. Each link lead
 
 | Reference | Point to check during revision |
 | --- | --- |
-| [Theorem 9.5](Chapter09.md#online-to-batch) | Allocate $\epsilon/2$ each to per-round regret and sampling error. |
-| [Theorem 9.9](Chapter09.md#compression) | For a fixed tuple of at most $k$ training indices, at least $T-k$ independent checks remain. Use $T-k$ in the denominator before simplifying. |
 | [Theorem 10.3](Chapter10.md#adaptive-regret-and-fixed-share) | Apply the probability floor after mixing. The raw posterior can be arbitrarily small. |
 | [Algorithms 34–35](Chapter11.md) | Accept weak error equal to $1/2-\gamma$. If AdaBoost obtains zero error, return the classifier before taking a logarithm. |
 | [Algorithm 37](Chapter13.md#the-forward-reduction) | Choose the direction from past losses, play its response, then form the current loss from the observed payoff. |
