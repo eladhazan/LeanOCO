@@ -301,7 +301,7 @@ theorem flh2_regret_log (hT : 2 < T) (hα : 0 < α) (hB : 0 ≤ B)
     Nat.le_log_of_pow_le (by decide) (by simpa using hT.le)
   have hlog : (Nat.log 2 T : ℝ) ≤ log T / log 2 := by
     have he : (2 : ℝ)^(Nat.log 2 T) ≤ T := by
-      exact_mod_cast Nat.pow_log_le_self 2 hpos
+      exact_mod_cast Nat.pow_log_le_self 2 hpos.ne'
     rw [le_div_iff₀ (log_pos (by norm_num)), ← log_pow]
     exact log_le_log (by positivity) he
   intro r s hr hrs hs u hu
