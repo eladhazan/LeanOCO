@@ -112,6 +112,15 @@ local notation "I" => Set.Icc (0 : ℝ) 1
 /-- The counterexample uses a continuous loss but no separate affinity. -/
 noncomputable def payoff (x y : ℝ) : ℝ := (x-y)^2
 
+/-- The squared-error example still satisfies Definition 13.2. -/
+theorem generalized : GeneralizedGame I I payoff where
+  row := ⟨0, by simp⟩
+  col := ⟨0, by simp⟩
+  row_compact := isCompact_Icc
+  col_compact := isCompact_Icc
+  row_convex := convex_Icc _ _
+  col_convex := convex_Icc _ _
+
 private noncomputable def far (x : ℝ) : ℝ := if x < 1/2 then 1 else 0
 
 private theorem far_mem (x : ℝ) : far x ∈ I := by
@@ -129,7 +138,7 @@ private noncomputable def defeat (a : (ℕ → ℝ) → ℕ → ℝ) (t : ℕ) :
   far (a (fun s => if _h : s < t then defeat a s else 0) t)
 termination_by t
 
-/-- Definition 13.2 by itself is insufficient for both sufficiency
+/-- The hypotheses of Definition 13.2 alone do not imply sufficiency
 in Theorem 13.4 and the forward direction of Lemma 13.6. -/
 theorem squared_error :
     Responsive I I payoff {0} ∧ ¬ Separable I I payoff {0} ∧

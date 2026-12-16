@@ -332,4 +332,42 @@ theorem uncentered_example :
   · rw [reward_pair, Real.inner_apply]
     norm_num
 
+/-- Algorithm 38 and Theorem 13.9 with a uniform distance bound.
+The same rate applies to every cost sequence and every comparator,
+so taking the worst case over sequences preserves the bound. -/
+theorem approach_to_oco_uniform [CompleteSpace E] {B : Type*} {Y : Set B}
+    (hb : b ∈ K) (hd : ∀ x ∈ K, ∀ y ∈ K, ‖x - y‖ ≤ D)
+    {a : (ℕ → E) → ℕ → E} (hc : Causal a) {R : ℕ → ℝ}
+    (ha : ∀ g : ℕ → E, (∀ t, g t ∈ F) → (∀ t, a g t ∈ K) ∧
+      ∀ T : ℕ, 0 < T →
+        infDist (average (fun t => reward b (a g t) (g t)) T) (polar b K) ≤ R T)
+    {f : B → E → ℝ} {d : B → E → E}
+    (hg : ∀ y ∈ Y, ∀ x ∈ K, d y x ∈ F)
+    (hs : ∀ y ∈ Y, ∀ x ∈ K, ∀ u ∈ K, f y x + inner ℝ (d y x) (u - x) ≤ f y u) :
+    ∃ p : (ℕ → B) → ℕ → E, Causal p ∧
+      ∀ y : ℕ → B, (∀ t, y t ∈ Y) → (∀ t, p y t ∈ K) ∧
+        ∀ T : ℕ, 0 < T → ∀ u ∈ K,
+          ∑ t ∈ range T, (f (y t) (p y t) - f (y t) u) ≤ T * (D+1) * R T := by
+  classical
+  let d₀ := fun y x => d y (if x ∈ K then x else b)
+  refine ⟨_,feedback_causal hc d₀,?_⟩
+  intro y hy
+  let g := feedback a d₀ y
+  have he (t : ℕ) : g t = d₀ (y t) (a g t) := feedback_eq hc d₀ y t
+  have hmem : ∀ t, g t ∈ F := by
+    intro t
+    rw [he]
+    unfold d₀
+    apply hg _ (hy t)
+    split <;> assumption
+  obtain ⟨hm,hr⟩ := ha g hmem
+  refine ⟨hm,?_⟩
+  intro T hT u hu
+  refine regret_of_approach (x := a g) (g := g) (f := fun t => f (y t))
+    hT hu (hd u hu b hb) (hr T hT) ?_
+  intro t _
+  have hgrad : d (y t) (a g t) = g t := by
+    simpa only [d₀, ite_eq_left (hm t)] using (he t).symm
+  simpa only [hgrad] using hs _ (hy t) _ (hm t) u hu
+
 end LeanOCO.Chapter13
