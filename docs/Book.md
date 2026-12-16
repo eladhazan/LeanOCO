@@ -153,8 +153,8 @@ The tables cover 82 numbered results, 16 definitions, one numbered example and 3
 | Theorem 8.1 | [`attained`](../LeanOCO/Chapter08/Duality.lean#L125) | LP duality with attainment, plus the both-infeasible case |
 | Definition 8.2 | [`payoff`](../LeanOCO/Chapter08/Game.lean#L30) | Finite two-player zero-sum games |
 | Theorem 8.3 | [`minimax_eq`](../LeanOCO/Chapter08/Minimax.lean#L135) | Exact minimax via regret and compactness |
-| Lemma 8.4 | [`simpleLP_approx`](../LeanOCO/Chapter08/Minimax.lean#L177) | Best response versus exponential weights |
-| Algorithm 28 | [`simpleLP`](../LeanOCO/Chapter08/Game.lean#L120) | Approximate LP solution via a zero-sum game |
+| Lemma 8.4 | [`algorithm28_value`](../LeanOCO/Chapter08/Algorithm.lean#L123) | Mixed best responses and the bound from Corollary 5.7 |
+| Algorithm 28 | [`algorithm28_approx`](../LeanOCO/Chapter08/Algorithm.lean#L135) | Approximate solution of the game LP with the revised learning rate |
 
 ## Chapter 9
 

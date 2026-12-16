@@ -166,6 +166,21 @@ run_cmd do
 #print axioms LeanOCO.Chapter08.minimax
 #print axioms LeanOCO.Chapter08.minimax_eq
 #print axioms LeanOCO.Chapter08.simpleLP_approx
+#print axioms LeanOCO.Chapter08.gameRows_next
+#print axioms LeanOCO.Chapter08.game_regret
+#print axioms LeanOCO.Chapter08.game_gap
+#print axioms LeanOCO.Chapter08.columns_bestReplies
+#print axioms LeanOCO.Chapter08.algorithm28_value
+#print axioms LeanOCO.Chapter08.algorithm28_approx
+#print axioms LeanOCO.Chapter08.equilibrium_not_unique
+#print axioms LeanOCO.Chapter08.convex_concave_saddle
+#print axioms LeanOCO.Chapter08.convex_concave_minimax
+#print axioms LeanOCO.Chapter08.repeated_payoff_bounds
+#print axioms LeanOCO.Chapter08.repeated_payoff_tendsto
+#print axioms LeanOCO.Chapter08.lpGame_skew
+#print axioms LeanOCO.Chapter08.lpGame_iff_optimal
+#print axioms LeanOCO.Chapter08.sdp_response
+#print axioms LeanOCO.Chapter08.sdp_gap
 
 #print axioms LeanOCO.Chapter09.no_free_lunch
 #print axioms LeanOCO.Chapter09.finite_agnostic_pac

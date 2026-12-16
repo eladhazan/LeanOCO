@@ -1,6 +1,6 @@
 # Proof guide and related work
 
-Numbering follows Elad Hazan, [*Introduction to Online Convex Optimization*, second edition, arXiv:1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=5). See the [complete numbered index](Book.md) for all 13 chapters. This guide gives additional proof components for Chapters 2–7 and pointers to related work. A link to an external module identifies a candidate for reuse. Its hypotheses, constants and quantifiers still need comparison with the book before it can count toward LeanOCO coverage.
+Numbering follows Elad Hazan, [*Introduction to Online Convex Optimization*, second edition, arXiv:1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=5). See the [complete numbered index](Book.md) for all 13 chapters. This guide gives additional proof components for Chapters 2–8 and pointers to related work. A link to an external module identifies a candidate for reuse. Its hypotheses, constants and quantifiers still need comparison with the book before it can count toward LeanOCO coverage.
 
 The [verification notes](Corrections.md) separate [resolved changes](Corrections.md#resolved-in-the-revised-manuscript) from [outstanding issues](Corrections.md#outstanding-issues). Numbering follows arXiv v3.
 
@@ -106,6 +106,10 @@ The [proof notes](Chapter07.md) specify the initial index and the feasible set f
 | Theorem 7.3 · Regret | [`IsOCGRun.regret_le`](../LeanOCO/Chapter07/OnlineConditionalGradient.lean#L113) proves $R_T(u)\le 8DGT^{3/4}$ for each feasible comparator. [`regret_le_of_leader_gap`](../LeanOCO/Chapter07/Leaders.lean) separates the exact leader's regret from the approximation cost. [`sum_sqrt_gap_le_sharp`](../LeanOCO/Chapter07/Sums.lean) controls that cost. |
 
 The objective uses the full squared norm. Its quadratic remainder is $\sigma_t^2\lVert v_t-x_t\rVert^2$, which is at most $D^2\sigma_t^2$. The changing objective contributes a separate drift term.
+
+## Games, duality and regret · Chapter 8
+
+The [Chapter 8 notes](Chapter08.md) give the proof of LP duality, the minimax argument, and all five exercises. The [revised Algorithm 28](../LeanOCO/Chapter08/Algorithm.lean#L81) uses the learning rate of Corollary 5.7 with arbitrary mixed best responses. The [alternative analysis](../LeanOCO/Chapter08/Game.lean#L206) gives a sharper bound with a different learning rate.
 
 ## Chapter map
 

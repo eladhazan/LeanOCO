@@ -1,6 +1,6 @@
 # Lean verification notes
 
-**The manuscript review is complete through Chapter 7.** All issues tracked here for Chapters 1–7 have been resolved. The remaining items concern Chapters 8–13.
+**The manuscript review is complete through Chapter 8.** All issues tracked here for Chapters 1–8 have been resolved. The remaining items concern Chapters 9–13.
 
 [Resolved in the revised manuscript](#resolved-in-the-revised-manuscript) · [Outstanding issues](#outstanding-issues) · [Proof index](Book.md)
 
@@ -53,6 +53,16 @@ Numbering follows the [public PDF, arXiv v3](https://arxiv.org/pdf/1909.05207v3)
 | [Lemma 7.4](Chapter07.md#lemma-74) | The full squared norm gives a quadratic remainder $D^2\sigma_t^2$. The proof starts at zero gap and bounds the change due to the current gradient. |
 | [Theorem 7.3](Chapter07.md#theorem-73) | Applying RFTL to the linearized losses counts the distance to the regularized leader once and preserves the bound $8DGT^{3/4}$. |
 
+### Chapter 8 · Games, duality and regret
+
+| Reference | What changed |
+| --- | --- |
+| [Theorem 8.1](Chapter08.md#linear-programming-duality) | Both programs can be infeasible, as for $A=0$, $b=1$ and $c=-1$. The statement now covers all four feasibility cases. |
+| [Definition 8.2 and Theorem 8.3](Chapter08.md#zero-sum-games) | The row player's loss is the column player's reward. The value is unique, but there can be multiple pairs of mutual best responses. |
+| [Equation (8.1) and Algorithm 28](Chapter08.md#algorithm-28-and-lemma-84) | The normalizer sums over rows. The column player chooses a maximizing strategy. Corollary 5.7 gives $2\sqrt{2T\log n}$ with $\eta=\sqrt{\log n/(2T)}$. |
+| [Lemma 8.4](../LeanOCO/Chapter08/Algorithm.lean#L123) | Compare each fixed column with the best response at each round. The returned average satisfies all constraints within $\varepsilon$ after $T\ge 8\log n/\varepsilon^2$ rounds. |
+| [Exercises](Chapter08.md#exercises) | The convex-concave game assumes continuity and nonempty domains. Under sublinear regret the average payoff converges to the game value. |
+
 ## Outstanding issues
 
 ### Statements and algorithms
@@ -65,11 +75,10 @@ These three examples affect an algorithm, a bound or a reduction. Each link lead
 | [Theorem 13.4 and Lemma 13.6](Chapter13.md#the-characterization-and-its-hypotheses) · Approachability | For $U(x,y)=(x-y)^2$ on $[0,1]$, each $y$ admits a zero payoff at $x=y$. Yet choosing the farther endpoint against a causal strategy forces payoff at least $1/4$ every round. | State the payoff assumptions for the generalized game. Continuous, separately affine payoffs suffice on compact convex action sets. |
 | [Lemma 13.8 and the proof of Theorem 13.9](Chapter13.md#the-reverse-reduction) · Reduction to OCO | On $K=[2,3]$, the uncentered construction gives regret 1 where the diameter estimate gives at most 0.9. | Center the construction at a feasible point or use a radius bound. |
 
-### Three local corrections
+### Two local corrections
 
 | Reference | Example and proposed revision |
 | --- | --- |
-| [Theorem 8.1](Chapter08.md#linear-programming-duality) | A linear program and its dual can both be infeasible. Include this case, witnessed by $A=0$, $b=1$, $c=-1$. |
 | [Equation (9.2)](Chapter09.md#martingales) | A centered increment taking $1$ with probability $1/3$ and $-1/2$ otherwise has unequal tails at $3/4$. Apply the one-sided bound to each sign separately. |
 | [Proposition 10.8](Chapter10.md#correction-to-proposition-108) | With zero losses, the printed right side is negative on round two. For a continuing expert add $\log(t/(t-1))$ to the change in log posterior. |
 
@@ -81,7 +90,6 @@ These three examples affect an algorithm, a bound or a reduction. Each link lead
 
 | Reference | Point to check during revision |
 | --- | --- |
-| [Theorem 8.3 and Algorithm 28](Chapter08.md#algorithm-28-and-lemma-84) | Use the summation index for the probability in the exponential-weights denominator throughout the proof. In the algorithm choose a maximizing action using $\arg\max$. |
 | [Theorem 9.5](Chapter09.md#online-to-batch) | Allocate $\epsilon/2$ each to per-round regret and sampling error. |
 | [Theorem 9.9](Chapter09.md#compression) | For a fixed tuple of at most $k$ training indices, at least $T-k$ independent checks remain. Use $T-k$ in the denominator before simplifying. |
 | [Theorem 10.3](Chapter10.md#adaptive-regret-and-fixed-share) | Apply the probability floor after mixing. The raw posterior can be arbitrarily small. |
