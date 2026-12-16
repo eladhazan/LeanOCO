@@ -44,14 +44,14 @@ $$
 
 ### Correction to Proposition 10.8
 
-For $t\ge2$ an expert continuing from $t-1$ incurs a **positive** log correction,
+The revised manuscript [corrects Proposition 10.8](../LeanOCO/Chapter10/HistoryCheck.lean#L23). For $t\ge2$, the bound for an expert continuing from round $t-1$ includes a **positive** log correction.
 
 $$
 \alpha(f_t(x_t)-f_t(x_t^i))
 \le\log q_t^i-\log q_{t-1}^i+\log\frac{t}{t-1}.
 $$
 
-[HistoryCheck.lean](../LeanOCO/Chapter10/HistoryCheck.lean) checks the correction and a counterexample to the printed reciprocal. Set $\alpha=1$ and all losses to zero. At time two the first expert is still active. Its previous posterior was one, its current posterior is at most one, and the printed right side is strictly negative. The loss gap is zero.
+The formula in arXiv v3 inverts this ratio. A [two-round example](../LeanOCO/Chapter10/HistoryCheck.lean#L51) shows why the sign matters. Set $\alpha=1$ and all losses to zero. On round two the first expert’s posterior cannot exceed its initial value of one. Adding $\log(1/2)$ makes the right side negative, even though the loss gap is zero.
 
 ### Interval and resource bounds
 

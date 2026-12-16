@@ -186,7 +186,7 @@ The tables cover 82 numbered results, 16 definitions, one numbered example and 3
 | Theorem 10.5 | [`flh_regret`](../LeanOCO/Chapter10/History.lean#L224) | Follow the Leading History with restarts |
 | Theorem 10.6 | [`simple_flh_regret`](../LeanOCO/Chapter10/FixedShare.lean#L162) | Fixed Share over all restart times |
 | Theorem 10.7 | [`flh2_regret_log`](../LeanOCO/Chapter10/History.lean#L293) | Adaptive regret of FLH2 for T > 2 |
-| Proposition 10.8 | [`Schedule.raw_step`](../LeanOCO/Chapter10/HistoryCheck.lean#L23) | Corrected. The logarithm uses the reciprocal of the printed ratio |
+| Proposition 10.8 | [`Schedule.raw_step`](../LeanOCO/Chapter10/HistoryCheck.lean#L23) | The revised bound adds log(t/(t − 1)) for a continuing expert |
 | Lemma 10.9 | [`Schedule.restart_interval`](../LeanOCO/Chapter10/History.lean#L212) | Comparison over the lifetime of a retained expert |
 | Lemma 10.10 | [`flh2_level`](../LeanOCO/Chapter10/History.lean#L236) | Dyadic covering of an arbitrary interval |
 | Algorithm 30 | [`fixedPlay`](../LeanOCO/Chapter10/FixedShare.lean#L92) | Fixed Share |

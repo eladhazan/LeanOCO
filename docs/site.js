@@ -67,7 +67,15 @@
     "Theorem 9.4": "empirical risk minimization agnostic pac sample complexity",
     "Theorem 9.5": "online to batch conversion martingale regret",
     "Theorem 9.7": "azuma hoeffding inequality martingale concentration",
-    "Theorem 9.9": "sample compression generalization bound"
+    "Theorem 9.9": "sample compression generalization bound",
+    "Theorem 10.1": "path length moving comparator projected ogd",
+    "Definition 10.2": "adaptive regret",
+    "Theorem 10.3": "adaptive regret exp concave experts",
+    "Theorem 10.5": "adaptive interval regret flh",
+    "Theorem 10.6": "adaptive regret simple flh",
+    "Theorem 10.7": "follow the leading history pruned histories dyadic pruning",
+    "Proposition 10.8": "flh flh2 posterior weights log ratio",
+    "Lemma 10.10": "flh2 pruned histories"
   };
   function makeChapter(chapter) {
     const group = element("details");

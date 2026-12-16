@@ -81,7 +81,7 @@ Numbering follows the [public PDF, arXiv v3](https://arxiv.org/pdf/1909.05207v3)
 | [Definition 10.2 and Exercises 1–4](Chapter10.md#exercises) | Compare losses on each interval. A comparator on $k$ segments can change at most $k-1$ times. |
 | [Theorem 10.3 and Lemma 10.4](Chapter10.md#adaptive-regret-and-fixed-share) | The weight floor $\delta/N$ holds after mixing. The raw posterior can be arbitrarily small. |
 | [Theorems 10.5 and 10.6](Chapter10.md#follow-the-leading-history) | Each active copy predicts from its own restart. Use feasible predictions for future copies and a regret bound valid on every prefix. |
-| [Proposition 10.8 and Lemma 10.9](Chapter10.md#correction-to-proposition-108) | For a continuing expert add $\log(t/(t-1))$ to the change in log posterior. The sum telescopes to the cost $\log(s)/\alpha$ for restart $r$. |
+| [Proposition 10.8 and Lemma 10.9](Chapter10.md#correction-to-proposition-108) | The revised bound adds $\log(t/(t-1))$ for a continuing expert. For a restart at $r$ that survives through $s$, these terms sum to $\log(s/r)$. Including the initial $\log r$ gives a regret bound of $\log(s)/\alpha$ against that expert. |
 | [Theorem 10.7 and Lemma 10.10](Chapter10.md#interval-and-resource-bounds) | Induction starts with intervals of up to three rounds. For $T>2$ the regret multiplier is $\log_2 T$. |
 
 ## Outstanding issues
