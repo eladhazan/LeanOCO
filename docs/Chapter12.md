@@ -4,7 +4,9 @@
 
 ## From a weak learner to a mixture of policies
 
-In Definition 12.1, a weak learner compares its cumulative linear loss with a weighted combination of the loss of any policy in $H$ and the loss of a baseline $c\in K$, with weights $\gamma$ and $1-\gamma$ and additive regret $R$. The book takes $0<\gamma<1$ and uses the center of mass. The analysis below only requires $\gamma>0$. `IsWeak` permits any common baseline and expresses the unit range condition via pairwise differences on $K$. `IsWeak.compete_hull` extends the guarantee to every $h\in\mathrm{conv}(H)$, with the same mixture weights across contexts. This formulation also covers classes without an attaining minimizer.
+For binary predictions the loss is $-y_t h(a_t)$, so minimizing loss maximizes correlation. Allowing $y_t\in[-1,1]$ accommodates linear feedback of varying magnitude.
+
+In Definition 12.1, a weak learner compares its cumulative linear loss with a weighted combination of the loss of any policy in $H$ and the loss of a baseline $c\in K$, with weights $\gamma$ and $1-\gamma$ and additive regret $R$. The book takes $0<\gamma\le 1$ and uses the center of mass. The analysis below only requires $\gamma>0$. `IsWeak` permits any common baseline and expresses the unit range condition via pairwise differences on $K$. `IsWeak.compete_hull` extends the guarantee to every $h\in\mathrm{conv}(H)$, with the same mixture weights across contexts. This formulation also covers classes without an attaining minimizer.
 
 The cascade in Algorithm 36 starts at $c$ and uses the update
 
@@ -28,36 +30,35 @@ The proof subtracts $LDR/\gamma$ from the cumulative gap and applies [Lemma 7.2]
 
 Definition 12.2 averages $f+\kappa\,\mathrm{dist}(\cdot,K)$ over a ball of radius $\delta$. Write $F$ for this average. We assume a globally convex $G$-Lipschitz loss and a nonempty closed convex decision set in dimension $d\ge 1$.
 
-**Lemma 12.3(1) needs a larger bound.** The function being averaged has Lipschitz constant at most $G+\kappa$. Integrating the radius of the ball exactly gives, for $u\in K$,
+**Lemma 12.3.** For $\kappa=G$ the penalized loss is $2G$-Lipschitz and agrees with $f$ on $K$. Applying the ball smoothing bound from [Chapter 2](Chapter02.md) gives `extension_error_book`. Lipschitz continuity followed by Jensen's inequality gives `projection_le_extension`. Together they yield
 
 $$
-0\le F(u)-f(u)\le (G+\kappa)\frac{d\delta}{d+1}.
+|F(u)-f(u)|\le 2G\delta\quad (u\in K),\qquad f(\Pi_K x)\le F(x)\quad(x\in\mathbb R^d).
 $$
 
-In `extension_counterexample`, take $K=\{0\}$, $f(x)=\lVert x\rVert$ and $G=\kappa=1$. The integrand at the origin is $2\lVert z\rVert$, so the error is $2d\delta/(d+1)>\delta$ for $d>1$. This violates the stated bound even at the prescribed penalty.
+For general $\kappa\ge 0$, `extension_error` integrates the radius exactly to give $0\le F(u)-f(u)\le (G+\kappa)d\delta/(d+1)$ on $K$.
+
+**Why the penalty matters in the public PDF.** In `extension_counterexample`, take $K=\{0\}$, $f(x)=\lVert x\rVert$ and $G=\kappa=1$. The integrand at the origin is $2\lVert z\rVert$, so the error is $2d\delta/(d+1)>\delta$ for $d>1$. This violates the stated bound even at the prescribed penalty.
 
 The same issue occurs in a decision set with interior. In `extension_ball_counterexample`, take $K$ to be a closed ball centered at the origin of radius $0<r<\delta(d-1)/(d+1)$. The distance penalty is at least $\lVert z\rVert-r$, so the error at the center is at least $2d\delta/(d+1)-r>\delta$.
 
-**Lemma 12.3(2)** holds at $\kappa=G$. `projection_extension` proves $F(\Pi_K x)\le F(x)+\delta G$ by applying the midpoint inequality to the distance penalty. For regret, `projection_le_extension` gives the more direct comparison $f(\Pi_K x)\le F(x)$.
+The separate inequality $F(\Pi_K x)\le F(x)+\delta G$ in the public PDF also holds at $\kappa=G$. The proof in `projection_extension` uses the midpoint inequality for the distance penalty.
 
 ## Theorem 12.4 with a revised radius
 
-[Chapter 2](Chapter02.md) gives $\beta=2dG/\delta$ for the penalized loss, since its Lipschitz bound is $2G$. For the projected predictions $x_t=\Pi_K x_t^N$, `boost_regret` proves
+For the projected predictions $x_t=\Pi_K x_t^N$, use the two parts of Lemma 12.3 in Lemma 12.5 with $L=2G$ and $\beta=2dG/\delta$. Projection adds no error and the comparator costs at most $2G\delta$ per round. Taking $\delta=D/(\gamma\sqrt N)$, `boost_book` gives
 
 $$
+\begin{aligned}
 \sum_{t=1}^T\big(f_t(x_t)-f_t(h(a_t))\big)
-\le \frac{4dGD^2T}{\delta\gamma^2 N}
-+\frac{2GD}{\gamma}R+\frac{2G T d\delta}{d+1}.
+&\le \frac{4dGD^2T}{\delta\gamma^2 N}+2GT\delta+\frac{2GD}{\gamma}R\\
+&\le \frac{6dGDT}{\gamma\sqrt N}+\frac{2GD}{\gamma}R.
+\end{aligned}
 $$
 
-With $\delta=2D/(\gamma\sqrt N)$, `boost_tuned` gives
+The last step uses $4d+2\le 6d$. The radius $D/\sqrt{\gamma N}$ in the public PDF would leave a factor $\gamma^{-3/2}$ in the first term.
 
-$$
-\sum_{t=1}^T\big(f_t(x_t)-f_t(h(a_t))\big)
-\le \frac{4dGDT}{\gamma\sqrt N}+\frac{2GD}{\gamma}R.
-$$
-
-The book states $\delta=D/\sqrt{\gamma N}$. Substituting that value into the smoothness term leaves a factor $\gamma^{-3/2}$. The theorem here establishes the desired dependence on $\gamma$ using the revised radius. It leaves the guarantee at the printed radius open.
+The sharper bound in `boost_regret` replaces $2GT\delta$ by $2GTd\delta/(d+1)$. With $\delta=2D/(\gamma\sqrt N)$, `boost_tuned` reduces the leading constant to 4. The applications below use this variant.
 
 ## Moreau smoothing
 

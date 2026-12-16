@@ -1,6 +1,6 @@
 # Lean verification notes
 
-**The manuscript review is complete through Chapter 11.** All issues tracked here for Chapters 1–11 have been resolved. The remaining items concern Chapters 12–13.
+**The revised manuscript resolves all tracked corrections through Chapter 12.** The remaining items concern Chapter 13.
 
 [Resolved in the revised manuscript](#resolved-in-the-revised-manuscript) · [Outstanding issues](#outstanding-issues) · [Proof index](Book.md)
 
@@ -92,21 +92,24 @@ Numbering follows the [public PDF, arXiv v3](https://arxiv.org/pdf/1909.05207v3)
 | [Algorithm 35](Chapter11.md#algorithm-35) | At weighted error zero return the classifier. At error one return its negation. Both tests precede the logarithm. |
 | [§11.2.4 and Exercise 4](Chapter11.md#generalization-of-the-unweighted-vote) | For Algorithm 34, repeating weak calls at fixed confidence keeps the sample size $k$ per call independent of $T$. The $Tk$ retained examples, in order and with repetitions allowed, determine the unweighted vote. With EG, the population error bound holds with probability at least $1-2\delta$. |
 
+### Chapter 12 · Online boosting
+
+| Reference | What changed |
+| --- | --- |
+| [Definition 12.1 and Algorithm 36](Chapter12.md#from-a-weak-learner-to-a-mixture-of-policies) | The binary loss is negative correlation. The weak guarantee includes $\gamma=1$, and the algorithm divides linear feedback by $2GD$ to give it range at most one. |
+| [Lemma 12.3](Chapter12.md#ball-smoothing-and-the-projection-step) | At $\kappa=G$, the penalized loss is $2G$-Lipschitz. Smoothing changes its value on $K$ by at most $2G\delta$, and the smoothed value at any point bounds the original loss of its projection. |
+| [Theorem 12.4](Chapter12.md#theorem-124-with-a-revised-radius) | Taking $\delta=D/(\gamma\sqrt N)$ gives regret at most $6dGDT/(\gamma\sqrt N)+2GD R/\gamma$. |
+
 ## Outstanding issues
 
 ### Statements and algorithms
 
-These three examples affect an algorithm, a bound or a reduction. Each link leads to the corresponding proof notes.
+Both examples concern Chapter 13. Each link leads to the corresponding proof notes.
 
 | Reference | Where the current argument fails | Proposed revision |
 | --- | --- | --- |
-| [Lemma 12.3(1)](Chapter12.md#ball-smoothing-and-the-projection-step) · Smoothing | With $K=\lbrace 0\rbrace$, $f(x)=\lVert x\rVert$ and $G=\kappa=1$, the error at zero is $2d\delta/(d+1)>\delta$ for $d>1$. A small ball also works. | Include the distance penalty. The error on $K$ is at most $(G+\kappa)d\delta/(d+1)$. |
 | [Theorem 13.4 and Lemma 13.6](Chapter13.md#the-characterization-and-its-hypotheses) · Approachability | For $U(x,y)=(x-y)^2$ on $[0,1]$, each $y$ admits a zero payoff at $x=y$. Yet choosing the farther endpoint against a causal strategy forces payoff at least $1/4$ every round. | State the payoff assumptions for the generalized game. Continuous, separately affine payoffs suffice on compact convex action sets. |
 | [Lemma 13.8 and the proof of Theorem 13.9](Chapter13.md#the-reverse-reduction) · Reduction to OCO | On $K=[2,3]$, the uncentered construction gives regret 1 where the diameter estimate gives at most 0.9. | Center the construction at a feasible point or use a radius bound. |
-
-### Open question
-
-**[Theorem 12.4](Chapter12.md#theorem-124-with-a-revised-radius).** Does the printed radius $\delta=D/\sqrt{\gamma N}$ give the claimed regret bound? The current proof loses a factor $1/\sqrt{\gamma}$ in the smoothness term. Lean verifies the desired dependence on $\gamma$ with $\delta=2D/(\gamma\sqrt N)$. The counterexample to Lemma 12.3 does not settle Theorem 12.4.
 
 ### Proof details and conventions
 

@@ -213,8 +213,8 @@ The tables cover 82 numbered results, 16 definitions, one numbered example and 3
 | --- | --- | --- |
 | Definition 12.1 | [`IsWeak`](../LeanOCO/Chapter12/Weak.lean#L35) | Weak online learner |
 | Definition 12.2 | [`extension`](../LeanOCO/Chapter12/Extension.lean#L84) | Distance penalty and ball smoothing |
-| Lemma 12.3 | [`extension_error`](../LeanOCO/Chapter12/Extension.lean#L195) | Corrected approximation error for the smoothed penalty |
-| Theorem 12.4 | [`boost_tuned`](../LeanOCO/Chapter12/Boost.lean#L97) | Online boosting with revised smoothing radius |
+| Lemma 12.3 | [`extension_error_book`](../LeanOCO/Chapter12/Extension.lean#L264), [`projection_le_extension`](../LeanOCO/Chapter12/Extension.lean#L117) | Approximation on the decision set and comparison after projection |
+| Theorem 12.4 | [`boost_book`](../LeanOCO/Chapter12/Boost.lean#L121) | Online boosting with the revised smoothing radius and leading constant 6 |
 | Lemma 12.5 | [`smooth_regret`](../LeanOCO/Chapter12/Regret.lean#L74) | Regret on smooth proxy losses |
 | Algorithm 36 | [`boost`](../LeanOCO/Chapter12/Boost.lean#L60) | Cascade of weak learners followed by projection |
 
