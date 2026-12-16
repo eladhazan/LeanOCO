@@ -141,6 +141,20 @@ run_cmd do
 #print axioms LeanOCO.Chapter07.ocg_regret
 #print axioms LeanOCO.Chapter07.conditionalGradient_rate
 #print axioms LeanOCO.Chapter07.matrixCompletion_rate
+#print axioms LeanOCO.Chapter07.symmetricPart_inner
+#print axioms LeanOCO.Chapter07.rayleigh_symmetricPart
+#print axioms LeanOCO.Chapter07.exists_top_direction
+#print axioms LeanOCO.Chapter07.eigenvector_oracle
+#print axioms LeanOCO.Chapter07.mem_traceHull_of_posSemidef
+#print axioms LeanOCO.Chapter07.traceBudget_upper_iff
+#print axioms LeanOCO.Chapter07.mem_traceHull_iff_posSemidef
+#print axioms LeanOCO.Chapter07.matrixCompletion_psd_rate
+#print axioms LeanOCO.Chapter07.rectangular_oracle
+#print axioms LeanOCO.Chapter07.rank_le_iff_factor
+#print axioms LeanOCO.Chapter07.nuclear_le_rank
+#print axioms LeanOCO.Chapter07.nuclear_trace_of_svd
+#print axioms LeanOCO.Chapter07.traceBudget_oracle
+#print axioms LeanOCO.Chapter07.power_schedule
 
 #print axioms LeanOCO.Chapter08.LP.farkas
 #print axioms LeanOCO.Chapter08.LP.attained

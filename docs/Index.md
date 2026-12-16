@@ -93,7 +93,7 @@ The [proof notes](Chapter07.md) specify the initial index and the feasible set f
 | --- | --- |
 | Algorithm 25, Theorem 7.1 | [`conditionalGradient_rate`](../LeanOCO/Chapter07/Offline.lean) gives $2\beta D^2/(T+1)$ after $T\ge 1$ updates using [Lemmata][fw]. |
 | Lemma 7.2 | [`offline_rate`](../LeanOCO/Chapter07/OfflineRate.lean) solves the recurrence. The first bound applies after one update. |
-| Equation (7.3), Algorithm 26 | [Masked gradient](../LeanOCO/Chapter07/MatrixLoss.lean), [rank-one oracle](../LeanOCO/Chapter07/MatrixOracle.lean) and [`matrixCompletion_rate`](../LeanOCO/Chapter07/MatrixCompletion.lean) on the hull of PSD atoms of trace $k$. |
+| Equation (7.3), Algorithm 26 | [Masked gradient](../LeanOCO/Chapter07/MatrixLoss.lean), [symmetric eigenvector oracle](../LeanOCO/Chapter07/Symmetric.lean#L103), [fixed-trace convergence](../LeanOCO/Chapter07/MatrixRate.lean#L43) and [rectangular linear step](../LeanOCO/Chapter07/Rectangular.lean#L51). |
 
 ## Verified results · §7.5
 

@@ -141,7 +141,7 @@ The tables cover 82 numbered results, 16 definitions, one numbered example and 3
 | Theorem 7.3 | [`IsOCGRun.regret_le`](../LeanOCO/Chapter07/OnlineConditionalGradient.lean#L113) | Online conditional gradient with the book’s regret constant 8 |
 | Lemma 7.4 | [`IsOCGRun.tracking`](../LeanOCO/Chapter07/OnlineConditionalGradient.lean#L35) | Tracking an exact leader |
 | Algorithm 25 | [`conditionalGradient`](../LeanOCO/Chapter07/Offline.lean#L27) | Frank–Wolfe based on Lemmata |
-| Algorithm 26 | [`matrixCompletion_rate`](../LeanOCO/Chapter07/MatrixCompletion.lean#L45) | Matrix completion on the hull of fixed-trace atoms |
+| Algorithm 26 | [`matrixCompletion_psd_rate`](../LeanOCO/Chapter07/MatrixRate.lean#L43) | Matrix completion with symmetric gradients and a fixed trace |
 | Algorithm 27 | [`ocg_isRun`](../LeanOCO/Chapter07/Oracle.lean#L80) | Online conditional gradient |
 
 ## Chapter 8

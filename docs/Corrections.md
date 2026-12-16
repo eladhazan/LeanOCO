@@ -1,6 +1,6 @@
 # Lean verification notes
 
-**The manuscript review is complete through Chapter 6.** All issues tracked here for Chapters 1–6 have been resolved. The remaining items concern Chapters 7–13.
+**The manuscript review is complete through Chapter 7.** All issues tracked here for Chapters 1–7 have been resolved. The remaining items concern Chapters 8–13.
 
 [Resolved in the revised manuscript](#resolved-in-the-revised-manuscript) · [Outstanding issues](#outstanding-issues) · [Proof index](Book.md)
 
@@ -43,15 +43,24 @@ Numbering follows the [public PDF, arXiv v3](https://arxiv.org/pdf/1909.05207v3)
 | [Lemma 6.12](../LeanOCO/Chapter06/Barrier.lean#L201) · Constrained minimizers | The stability bound now covers two minimizers over the same convex subset of the interior. Directional optimality suffices even when a constraint is active. |
 | [Algorithm 24 and Theorem 6.13](Chapter06.md#self-concordance-and-scrible) · SCRiBLe | The feasible set contracts toward the analytic center. The regret proof applies the strengthened stability lemma to the constrained leaders. |
 
+### Chapter 7 · Projection-free algorithms
+
+| Reference | What changed |
+| --- | --- |
+| [Theorem 7.1 and Lemma 7.2](Chapter07.md#offline-conditional-gradient) | The first bound applies to $x_2$ after one full Frank–Wolfe step. The starting point $x_1$ is arbitrary. |
+| [Algorithm 26](Chapter07.md#matrix-completion) | In the square variant, the decision is positive semidefinite with trace exactly $k$. Symmetrizing the gradient preserves the objective. For the rectangular problem, one leading singular vector pair gives the linear step. |
+| [Exercise 3(a)](../LeanOCO/Chapter07/TraceSpectrum.lean#L71) | A trace budget allows zero. The matrix and vector problems have equal optimal values, even when a matrix optimizer has rank greater than one. |
+| [Lemma 7.4](Chapter07.md#lemma-74) | The full squared norm gives a quadratic remainder $D^2\sigma_t^2$. The proof starts at zero gap and bounds the change due to the current gradient. |
+| [Theorem 7.3](Chapter07.md#theorem-73) | Applying RFTL to the linearized losses counts the distance to the regularized leader once and preserves the bound $8DGT^{3/4}$. |
+
 ## Outstanding issues
 
 ### Statements and algorithms
 
-These four examples affect an algorithm, a bound or a reduction. Each link leads to the corresponding proof notes.
+These three examples affect an algorithm, a bound or a reduction. Each link leads to the corresponding proof notes.
 
 | Reference | Where the current argument fails | Proposed revision |
 | --- | --- | --- |
-| [Algorithm 26](Chapter07.md#matrix-completion) · Matrix completion | For $k>0$, the objective $\langle I,X\rangle$ costs $k$ at every fixed-trace atom. The zero matrix is feasible under a trace budget and costs zero. | Use the rank-one rule on the convex hull of positive semidefinite atoms of trace $k$, or change the linear oracle to match the intended feasible set. |
 | [Lemma 12.3(1)](Chapter12.md#ball-smoothing-and-the-projection-step) · Smoothing | With $K=\lbrace 0\rbrace$, $f(x)=\lVert x\rVert$ and $G=\kappa=1$, the error at zero is $2d\delta/(d+1)>\delta$ for $d>1$. A small ball also works. | Include the distance penalty. The error on $K$ is at most $(G+\kappa)d\delta/(d+1)$. |
 | [Theorem 13.4 and Lemma 13.6](Chapter13.md#the-characterization-and-its-hypotheses) · Approachability | For $U(x,y)=(x-y)^2$ on $[0,1]$, each $y$ admits a zero payoff at $x=y$. Yet choosing the farther endpoint against a causal strategy forces payoff at least $1/4$ every round. | State the payoff assumptions for the generalized game. Continuous, separately affine payoffs suffice on compact convex action sets. |
 | [Lemma 13.8 and the proof of Theorem 13.9](Chapter13.md#the-reverse-reduction) · Reduction to OCO | On $K=[2,3]$, the uncentered construction gives regret 1 where the diameter estimate gives at most 0.9. | Center the construction at a feasible point or use a radius bound. |
@@ -72,8 +81,6 @@ These four examples affect an algorithm, a bound or a reduction. Each link leads
 
 | Reference | Point to check during revision |
 | --- | --- |
-| [Theorem 7.1 and Lemma 7.2](Chapter07.md#offline-conditional-gradient) | Count updates from the initial point $x_1$. The first guarantee applies to $x_2$. |
-| [Lemma 7.4](Chapter07.md#lemma-74) | Use the full quadratic remainder for the unhalved squared norm. The tracking conclusion and Theorem 7.3 still follow. |
 | [Theorem 8.3 and Algorithm 28](Chapter08.md#algorithm-28-and-lemma-84) | Use the summation index for the probability in the exponential-weights denominator throughout the proof. In the algorithm choose a maximizing action using $\arg\max$. |
 | [Theorem 9.5](Chapter09.md#online-to-batch) | Allocate $\epsilon/2$ each to per-round regret and sampling error. |
 | [Theorem 9.9](Chapter09.md#compression) | For a fixed tuple of at most $k$ training indices, at least $T-k$ independent checks remain. Use $T-k$ in the denominator before simplifying. |
