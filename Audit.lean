@@ -120,6 +120,10 @@ run_cmd do
 #print axioms LeanOCO.Chapter06.FKM.regret_tuned
 #print axioms LeanOCO.Chapter06.FKM.flatLoss_spec
 #print axioms LeanOCO.Chapter06.FKM.printed_counterexample
+#print axioms LeanOCO.Chapter06.IsBarrier.curvature_zero
+#print axioms LeanOCO.Chapter06.IsBarrier.of_bounded
+#print axioms LeanOCO.Chapter06.IsBarrier.hessian_injective
+#print axioms LeanOCO.Chapter06.IsBarrier.constrained_distance
 #print axioms LeanOCO.Chapter06.IsBarrier.gauge_bound
 #print axioms LeanOCO.Chapter06.IsBarrier.local_distance
 #print axioms LeanOCO.Chapter06.IsBarrier.dikin

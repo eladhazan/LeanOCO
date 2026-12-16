@@ -195,6 +195,34 @@ theorem shift_bound (hB : IsBarrier K R dR H ν) {p g : E} {η n : ℝ}
   rw [← neg_sub y x, inner_neg_right]
   linarith only [hlo, mul_le_mul_of_nonneg_left hlen hn]
 
+/-- Lemma 6.12 for two linear perturbations of the same barrier.
+Only the first-order inequalities along the chord between the minimizers
+are needed, so neither gradient is required to vanish. -/
+theorem constrained_distance (hB : IsBarrier K R dR H ν) {C : Set E} {a b : E} {B : E → E}
+    (hC : Convex ℝ C) (hi : C ⊆ interior K) (hx : x ∈ C) (hy : y ∈ C)
+    (hminx : IsMinOn (fun z => R z + inner ℝ a z) C x)
+    (hminy : IsMinOn (fun z => R z + inner ℝ (a + b) z) C y)
+    (hm : IsHessianMetric (H x) B) (hsmall : inverseNorm B b ≤ 1 / 4) :
+    hessianNorm (H x) (x - y) ≤ 2 * inverseNorm B b := by
+  have hd (z p : E) (hz : z ∈ C) :
+      HasGradientAt (fun u => R u + inner ℝ p u) (dR z + p) z := by
+    have ht := (hB.grad z (hi hz)).hasFDerivAt.add (InnerProductSpace.toDual ℝ E p).hasFDerivAt
+    rw [← map_add] at ht
+    exact ht
+  have h0 := LeanOCO.Chapter02.first_order_optimality hC hx hminx (hd x a hx) hy
+  have h1 := LeanOCO.Chapter02.first_order_optimality hC hy hminy (hd y (a + b) hy) hx
+  have he : hessianNorm (H x) (x - y) = hessianNorm (H x) (y - x) := by
+    rw [← neg_sub y x]
+    simp only [hessianNorm, map_neg, inner_neg_left, inner_neg_right, neg_neg]
+  have hp := hm.pairing b (x - y)
+  rw [he] at hp ⊢
+  refine local_displacement (Real.sqrt_nonneg _) (Real.sqrt_nonneg _) hsmall
+    ((hB.secant (hi hx) (hi hy)).trans ?_)
+  rw [inner_add_left] at h0
+  rw [← neg_sub y x, inner_neg_right, inner_add_left, inner_add_left] at h1
+  rw [← neg_sub y x, inner_neg_right] at hp
+  linarith only [h0, h1, hp]
+
 end IsBarrier
 
 end LeanOCO.Chapter06
