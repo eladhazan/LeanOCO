@@ -263,4 +263,53 @@ theorem negEntropy_diameter {u : ι → ℝ} (hx : InSimplex x) (hu : InSimplex 
     negEntropy x - negEntropy u ≤ Real.log (Fintype.card ι) := by
   linarith only [(negEntropy_bounds hx).2, (negEntropy_bounds hu).1]
 
+omit [Nonempty ι] in
+/-- Exercise 5. On probability vectors the linear correction cancels,
+leaving the relative entropy. The first vector may have zero coordinates. -/
+theorem entropyDiv_eq_relativeEntropy (hx : InSimplex x) (hw : InSimplex w)
+    (hp : ∀ i, 0 < w i) :
+    entropyDiv x w = ∑ i, x i * Real.log (x i / w i) := by
+  calc
+    _ = ∑ i, (x i * Real.log (x i / w i) - (x i - w i)) := by
+      unfold entropyDiv
+      apply sum_congr rfl
+      intro i _
+      unfold entropyTerm
+      by_cases hi : x i = 0
+      · rw [hi]
+        ring
+      · rw [Real.log_div hi (hp i).ne']
+        ring
+    _ = _ := by rw [sum_sub_distrib, sum_sub_distrib, hx.2, hw.2, sub_self, sub_zero]
+
+/-- The diameter bound in Exercise 5 is attained by a vertex and the
+uniform vector, including on the one-point simplex. -/
+theorem negEntropy_diameter_attained :
+    ∃ x u : ι → ℝ, InSimplex x ∧ InSimplex u ∧
+      negEntropy x - negEntropy u = Real.log (Fintype.card ι) := by
+  classical
+  let j := Classical.arbitrary ι
+  let x := fun i : ι => if i = j then (1 : ℝ) else 0
+  let u := fun _ : ι => 1 / (Fintype.card ι : ℝ)
+  have hx : InSimplex x := by
+    constructor
+    · intro i
+      unfold x
+      split <;> norm_num
+    · simp [x]
+  have hu : InSimplex u := by
+    have hm := normalize_mem (w := fun _ : ι => 1) (fun _ => zero_lt_one)
+    rw [normalize_const zero_lt_one] at hm
+    exact hm
+  have hvertex : negEntropy x = 0 := by
+    apply sum_eq_zero
+    intro i _
+    unfold x
+    split <;> simp
+  have hlog (i : ι) : Real.log (u i) = -Real.log (Fintype.card ι) := by
+    rw [show u i = 1 / (Fintype.card ι : ℝ) from rfl, one_div, Real.log_inv]
+  have huniform : negEntropy u = -Real.log (Fintype.card ι) := by
+    simp only [negEntropy, hlog, ← sum_mul, hu.2, one_mul]
+  exact ⟨x, u, hx, hu, by rw [hvertex, huniform, zero_sub, neg_neg]⟩
+
 end LeanOCO.Chapter05

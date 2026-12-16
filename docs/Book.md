@@ -89,7 +89,7 @@ The tables cover 82 numbered results, 16 definitions, one numbered example and 3
 | Corollary 5.7 | [`eg_regret_le_tuned`](../LeanOCO/Chapter05/Exponentiated.lean#L220) | Entropic update on a simplex |
 | Theorem 5.8 | [`Oracle.mean_regret_sharp`](../LeanOCO/Chapter05/FPLSharp.lean#L186) | Follow the perturbed leader for convex losses with a tuned step size |
 | Corollary 5.9 | [`Oracle.sampled_regret_sharp`](../LeanOCO/Chapter05/FPLSharp.lean#L174) | Sampled linear leader in expectation |
-| Theorem 5.10 | [`algorithm18`](../LeanOCO/Chapter05/ExpertFPL.lean#L483) | Expert advice with exponential perturbations |
+| Theorem 5.10 | [`algorithm18`](../LeanOCO/Chapter05/ExpertFPL.lean#L578) | Expert advice with exponential perturbations |
 | Lemma 5.11 | [`full_trace_eq_sqrt_min`](../LeanOCO/Chapter05/FullOpt.lean#L203) | Trace and optimal metric, including the range condition |
 | Theorem 5.12 | [`IsFullRun.regret_le_tuned`](../LeanOCO/Chapter05/Full.lean#L165) | AdaGrad with the step size used in the proof. The notes cover both variants |
 | Lemma 5.13 | [`IsFullRun.regret_le_drift`](../LeanOCO/Chapter05/Full.lean#L129) | Time-varying potential and metric drift |
@@ -102,7 +102,7 @@ The tables cover 82 numbered results, 16 definitions, one numbered example and 3
 | Algorithm 15 | [`egPlay`](../LeanOCO/Chapter05/Exponentiated.lean#L36) | Exponentiated gradient |
 | Algorithm 16 | [`mean`](../LeanOCO/Chapter05/FPL.lean#L138) | Mean perturbed leader for convex costs |
 | Algorithm 17 | [`play`](../LeanOCO/Chapter05/FPL.lean#L134) | Sampled perturbed leader for linear costs |
-| Algorithm 18 | [`play`](../LeanOCO/Chapter05/ExpertFPL.lean#L365) | Perturbed leader for expert advice |
+| Algorithm 18 | [`play`](../LeanOCO/Chapter05/ExpertFPL.lean#L460) | Perturbed leader for expert advice |
 | Algorithm 19 | [`fullAdaGrad`](../LeanOCO/Chapter05/Full.lean#L80) | AdaGrad, with the diagonal variant in Diagonal.lean |
 
 ## Chapter 6
