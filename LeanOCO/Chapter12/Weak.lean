@@ -142,7 +142,8 @@ theorem cascade_causal (W : ℕ → Learner A E) (c : E) (γ B : ℝ)
 
 /-- At every stage the state belongs to the domain dilated by 1/γ
 around c. This is the diameter estimate needed for Lemma 12.5. -/
-theorem cascade_mem {W : ℕ → Learner A E} (hw : ∀ i < N, IsWeak (W i) K c H γ R T)
+theorem cascade_mem_of_feasible {W : ℕ → Learner A E}
+    (hw : ∀ i < N, ∀ a g, ∀ t < T, response (W i) a g t ∈ K)
     (hK : Convex ℝ K) (hc : c ∈ K)
     (a : ℕ → A) (B : ℝ) (g : ℕ → E → E) {t : ℕ} (ht : t < T) {i : ℕ} (hi : i ≤ N) :
     ∃ z ∈ K, cascade W a c γ B g i t = amplify c γ z := by
@@ -151,12 +152,18 @@ theorem cascade_mem {W : ℕ → Learner A E} (hw : ∀ i < N, IsWeak (W i) K c 
   | succ i ih =>
     obtain ⟨z,hz,he⟩ := ih (Nat.le_of_succ_le hi)
     let w := response (W i) a (normalize B (fun s => g s (cascade W a c γ B g i s))) t
-    have hm : w ∈ K := (hw i hi).feasible _ _ _ ht
+    have hm : w ∈ K := hw i hi _ _ _ ht
     refine ⟨_, hK hz hm (sub_nonneg.mpr (fwWeight_le_one i)) (fwWeight_pos i).le
       (by ring), ?_⟩
     change cascade W a c γ B g i t + fwWeight i • (amplify c γ w - cascade W a c γ B g i t) = _
     rw [he]
     unfold amplify
     module
+
+theorem cascade_mem {W : ℕ → Learner A E} (hw : ∀ i < N, IsWeak (W i) K c H γ R T)
+    (hK : Convex ℝ K) (hc : c ∈ K)
+    (a : ℕ → A) (B : ℝ) (g : ℕ → E → E) {t : ℕ} (ht : t < T) {i : ℕ} (hi : i ≤ N) :
+    ∃ z ∈ K, cascade W a c γ B g i t = amplify c γ z := by
+  exact cascade_mem_of_feasible (N := N) (W := W) (T := T) (γ := γ) (fun i hi => (hw i hi).feasible) hK hc a B g ht hi
 
 end LeanOCO.Chapter12

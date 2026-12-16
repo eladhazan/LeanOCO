@@ -40,34 +40,58 @@ private theorem round_bound (hm : Models F g L β T) (hb : 0 ≤ β) {t : ℕ} (
     mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hd 2)
       (by positivity : 0 ≤ β / 2 * η^2)]
 
-private theorem cascade_step (hw : ∀ i < N, IsWeak (W i) K c H γ R T)
-    (hK : Convex ℝ K) (hc : c ∈ K) (hγ : 0 < γ) (hB : 0 < L*D)
+/-- The smoothness step before applying weak regret. It holds for
+each realization of the learner randomness, using only feasibility. -/
+theorem cascade_gap (hw : ∀ i < N, ∀ a g, ∀ t < T, response (W i) a g t ∈ K)
+    (hK : Convex ℝ K) (hc : c ∈ K) (hγ : 0 < γ)
     (hd : ∀ x ∈ K, ∀ y ∈ K, ‖x - y‖ ≤ D) (hb : 0 ≤ β)
-    (hm : Models F g L β T) (a : ℕ → A) (hh : h ∈ convexHull ℝ H)
+    (hm : Models F g L β T) (a : ℕ → A) (h : A → E)
     {i : ℕ} (hi : i < N) :
     let x := cascade W a c γ (L*D) g
     let Δ := fun j => ∑ t ∈ range T, (F t (x j t) - F t (h (a t)))
-    Δ (i+1) ≤ (1 - fwWeight i) * Δ i + fwWeight i * (L * D * R / γ) +
+    let v := fun t => g t (x i t)
+    let w := response (W i) a (normalize (L*D) v)
+    Δ (i+1) ≤ (1 - fwWeight i) * Δ i +
+      fwWeight i * (∑ t ∈ range T, inner ℝ (v t) (amplify c γ (w t) - h (a t))) +
       T * (β / 2 * (D / γ)^2 * fwWeight i ^ 2) := by
   let x := cascade W a c γ (L*D) g
   let v t := g t (x i t)
   let w := response (W i) a (normalize (L*D) v)
   let C := β / 2 * (D / γ)^2 * fwWeight i^2
   have hdist (t : ℕ) (ht : t < T) : ‖amplify c γ (w t) - x i t‖ ≤ D / γ := by
-    obtain ⟨z,hz,he⟩ := cascade_mem hw hK hc a (L*D) g ht hi.le
+    obtain ⟨z,hz,he⟩ := cascade_mem_of_feasible (γ := γ) hw hK hc a (L*D) g ht hi.le
     change x i t = _ at he
-    have hz' : w t ∈ K := (hw i hi).feasible _ _ _ ht
+    have hz' : w t ∈ K := hw i hi _ _ _ ht
     rw [he, amplify, amplify, add_sub_add_left_eq_sub, ← smul_sub, sub_sub_sub_cancel_right,
       norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hγ, div_eq_inv_mul]
     exact mul_le_mul_of_nonneg_left (hd _ hz' _ hz) (by positivity)
-  have hcomp := (hw i hi).scaled hγ hB hd a v (fun t ht => hm.bound t ht _) hh
   refine le_trans (b := ∑ t ∈ range T,
       ((1 - fwWeight i) * (F t (x i t) - F t (h (a t))) +
         fwWeight i * inner ℝ (v t) (amplify c γ (w t) - h (a t)) + C)) ?_ ?_
   · exact sum_le_sum (fun t ht =>
       round_bound hm hb (mem_range.mp ht) (hdist t (mem_range.mp ht)) (fwWeight_pos i).le)
-  · rw [sum_add_distrib, sum_add_distrib, ← mul_sum, ← mul_sum, sum_const, card_range, nsmul_eq_mul]
-    exact add_le_add (add_le_add le_rfl (mul_le_mul_of_nonneg_left hcomp (fwWeight_pos i).le)) le_rfl
+  · apply le_of_eq
+    rw [sum_add_distrib, sum_add_distrib, ← mul_sum, ← mul_sum, sum_const, card_range, nsmul_eq_mul]
+
+
+/-- The same scalar recurrence controls a deterministic gap and its expectation. -/
+theorem gap_rate (hb : 0 ≤ β) (hN : 0 < N) (gap : ℕ → ℝ) (r : ℝ)
+    (hs : ∀ i < N, gap (i+1) ≤ (1 - fwWeight i) * gap i + fwWeight i * r +
+      T * (β / 2 * (D / γ)^2 * fwWeight i ^ 2)) :
+    gap N ≤ 2 * β * D^2 * T / (γ^2 * N) + r := by
+  let Δ := fun i => gap i - r
+  let C := (T : ℝ) * (β / 2 * (D / γ)^2)
+  have hr : ∀ i < N, Δ (i+1) ≤ (1 - fwWeight i) * Δ i + C * fwWeight i ^ 2 := by
+    intro i hi
+    dsimp only [Δ, C]
+    linarith only [hs i hi]
+  have hrec := offline_rate (by unfold C; positivity) hr hN
+  have he : 4 * C / ((N : ℝ) + 1) ≤ 2 * β * D^2 * T / (γ^2 * N) := by
+    refine le_trans (div_le_div_of_nonneg_left (by unfold C; positivity)
+      (by positivity : (0 : ℝ) < N) (by linarith : (N : ℝ) ≤ N + 1)) (le_of_eq ?_)
+    unfold C
+    ring
+  exact sub_le_iff_le_add.mp (hrec.trans he)
 
 /-- Lemma 12.5. The comparison policy can be any finite mixture from
 the convex hull. Normalization is internal to the cascade. -/
@@ -78,20 +102,15 @@ theorem smooth_regret (hw : ∀ i < N, IsWeak (W i) K c H γ R T)
     (∑ t ∈ range T, (F t (cascade W a c γ (L*D) g N t) - F t (h (a t)))) ≤
       2 * β * D^2 * T / (γ^2 * N) + L * D * R / γ := by
   let x := cascade W a c γ (L*D) g
-  let Δ := fun i => (∑ t ∈ range T, (F t (x i t) - F t (h (a t)))) - L * D * R / γ
-  let C := (T : ℝ) * (β / 2 * (D / γ)^2)
-  have hr : ∀ i < N, Δ (i+1) ≤ (1 - fwWeight i) * Δ i + C * fwWeight i ^ 2 := by
-    intro i hi
-    have hs := cascade_step hw hK hc hγ hB hd hb hm a hh hi
-    dsimp only [Δ, C, x] at *
-    linarith only [hs]
-  have hrec := offline_rate (by unfold C; positivity) hr hN
-  have he : 4 * C / ((N : ℝ) + 1) ≤ 2 * β * D^2 * T / (γ^2 * N) := by
-    refine le_trans (div_le_div_of_nonneg_left (by unfold C; positivity)
-      (by positivity : (0 : ℝ) < N) (by linarith : (N : ℝ) ≤ N + 1)) (le_of_eq ?_)
-    unfold C
-    ring
-  exact sub_le_iff_le_add.mp (hrec.trans he)
+  let gap := fun i => ∑ t ∈ range T, (F t (x i t) - F t (h (a t)))
+  refine gap_rate (γ := γ) (D := D) (T := T) hb hN gap (L * D * R / γ) ?_
+  intro i hi
+  let v t := g t (x i t)
+  have hcomp := (hw i hi).scaled hγ hB hd a v (fun t ht => hm.bound t ht _) hh
+  have hs := cascade_gap (W := W) (N := N) (T := T) (fun j hj => (hw j hj).feasible)
+    hK hc hγ hd hb hm a h hi
+  exact hs.trans (add_le_add (add_le_add le_rfl
+    (mul_le_mul_of_nonneg_left hcomp (fwWeight_pos i).le)) le_rfl)
 
 /-- Algorithm 36 projects just the final state. -/
 noncomputable def predict (proj : E → E) (W : ℕ → Learner A E) (a : ℕ → A) (c : E)
