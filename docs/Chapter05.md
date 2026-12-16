@@ -85,7 +85,7 @@ The proof in arXiv v3 uses $B_R(y_{t+1},x_t)$ in a cancellation, whereas §5.1 s
 
 ## Exponentiated gradient
 
-[Entropy.lean](../LeanOCO/Chapter05/Entropy.lean) proves that normalizing positive weights is the unique entropy projection onto the closed simplex. Negative entropy lies between $-\log n$ and zero, including boundary points. Lazy and agile updates give identical plays for the same gradients, even if the update convention changes between rounds.
+[Entropy.lean](../LeanOCO/Chapter05/Entropy.lean) proves that normalizing positive weights is the unique entropy projection onto the closed simplex. On the simplex this divergence is relative entropy. Negative entropy attains $-\log n$ at the uniform distribution and zero at every vertex. Thus $D_R^2=\log n$. Lazy and agile updates give identical plays for the same gradients, even if the update convention changes between rounds.
 
 [Algorithm 15 and Corollary 5.7](../LeanOCO/Chapter05/Exponentiated.lean) use a direct log-potential proof. For signed gradients bounded coordinatewise by $G_\infty$, every simplex comparator satisfies
 

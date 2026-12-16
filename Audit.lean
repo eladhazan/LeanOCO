@@ -73,6 +73,8 @@ run_cmd do
 #print axioms LeanOCO.Chapter05.eg_regret_le_tuned
 #print axioms LeanOCO.Chapter05.IsAgileOMDRun.regret_le_simple
 #print axioms LeanOCO.Chapter05.eg_regret_le_simple
+#print axioms LeanOCO.Chapter05.entropyDiv_eq_relativeEntropy
+#print axioms LeanOCO.Chapter05.negEntropy_diameter_attained
 #print axioms LeanOCO.Chapter05.FPL.gaussian_moment_lt
 #print axioms LeanOCO.Chapter05.FPL.gaussian_translation
 #print axioms LeanOCO.Chapter05.FPL.gaussian_stable
