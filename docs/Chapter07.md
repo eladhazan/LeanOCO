@@ -27,12 +27,12 @@ The proof uses Lemmata's `fwIterates` with the book's schedule. `conditionalGrad
 The [oracle module](../LeanOCO/Chapter07/MatrixOracle.lean) takes the square feasible set
 
 $$
-K=\operatorname{conv}\{k vv^\top:\lVert v\rVert_2=1\},\qquad k\ge 0.
+K=\mathrm{conv}\{k vv^\top:\lVert v\rVert_2=1\},\qquad k\ge 0.
 $$
 
 Every member is symmetric and positive semidefinite with trace $k$. A unit maximizer of the Rayleigh form for the negative gradient gives an exact linear oracle. The proof establishes existence in positive dimension. It leaves eigenvector computation and the converse spectral characterization of the hull open.
 
-**Why fixed trace matters.** For $k>0$ the identity direction has cost $k$ at every point of the hull, while zero has cost zero. Lean proves this in `traceHull_zero_beats_atoms`. A PSD trace budget $\operatorname{tr}(X)\le k$ permits zero. For general symmetric matrices the nuclear norm sums absolute eigenvalues, so the trace constraint alone also loses information about signs.
+**Why fixed trace matters.** For $k>0$ the identity direction has cost $k$ at every point of the hull, while zero has cost zero. Lean proves this in `traceHull_zero_beats_atoms`. A PSD trace budget $\mathrm{tr}(X)\le k$ permits zero. For general symmetric matrices the nuclear norm sums absolute eigenvalues, so the trace constraint alone also loses information about signs.
 
 `matrix_step` checks the update for arbitrary step sizes. For the rate we use Algorithm 25's schedule, allowing full steps at the beginning. The bound $D^2\le 2k^2$ then yields $f(X_{T+1})-f(U)\le 4k^2/(T+1)$ for every $U\in K$.
 

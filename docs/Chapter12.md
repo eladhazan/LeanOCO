@@ -4,7 +4,7 @@
 
 ## From a weak learner to a mixture of policies
 
-In Definition 12.1, a weak learner compares its cumulative linear loss with a weighted combination of the loss of any policy in $H$ and the loss of a baseline $c\in K$, with weights $\gamma$ and $1-\gamma$ and additive regret $R$. The book takes $0<\gamma<1$ and uses the center of mass. The analysis below only requires $\gamma>0$. `IsWeak` permits any common baseline and expresses the unit range condition via pairwise differences on $K$. `IsWeak.compete_hull` extends the guarantee to every $h\in\operatorname{conv}(H)$, with the same mixture weights across contexts. This formulation also covers classes without an attaining minimizer.
+In Definition 12.1, a weak learner compares its cumulative linear loss with a weighted combination of the loss of any policy in $H$ and the loss of a baseline $c\in K$, with weights $\gamma$ and $1-\gamma$ and additive regret $R$. The book takes $0<\gamma<1$ and uses the center of mass. The analysis below only requires $\gamma>0$. `IsWeak` permits any common baseline and expresses the unit range condition via pairwise differences on $K$. `IsWeak.compete_hull` extends the guarantee to every $h\in\mathrm{conv}(H)$, with the same mixture weights across contexts. This formulation also covers classes without an attaining minimizer.
 
 The cascade in Algorithm 36 starts at $c$ and uses the update
 

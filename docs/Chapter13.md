@@ -31,7 +31,7 @@ The row can depend on $w$. Requiring a single row to hit the target for every co
 In **Algorithm 37**, choose $w_t$ from past losses, play $O(w_t)$, observe $y_t$, and then form the current loss $h_S(w)-\langle w,U_t\rangle$ using $U_t=U(O(w_t),y_t)$. This order resolves the lag in the pseudocode. Theorem 13.7 gives
 
 $$
-\operatorname{dist}(\bar U_T,S)\le \frac{R_T}{T}.
+\mathrm{dist}(\bar U_T,S)\le \frac{R_T}{T}.
 $$
 
 The theorem `oco_to_approach` constructs a causal strategy from a separating oracle and any causal OCO policy that stays in the unit ball and meets its regret guarantee on feasible reward streams. The theorem `ogd_strategy` uses Chapter 3 projected gradient descent. If $G>0$ bounds $\lVert s-U(x,y)\rVert$ over all feasible triples, a maximizing support point $s_t$ gives the subgradient $s_t-U_t$. One causal strategy for all horizons attains $3G/\sqrt T$. Compactness and continuity provide such a $G$. This proves sufficiency, and also the converse of Lemma 13.6 via necessity.

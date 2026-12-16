@@ -43,7 +43,7 @@ $$
 [**Lemma 4.7**](../LeanOCO/Chapter04/LogDet.lean) holds for every pair of positive definite matrices, even without the order assumption in the statement. A change of basis and the scalar inequality $\log z\le z-1$ give
 
 $$
-\operatorname{tr}(A^{-1}(A-B))\le\log(\det A/\det B).
+\mathrm{tr}(A^{-1}(A-B))\le\log(\det A/\det B).
 $$
 
 [Determinant.lean](../LeanOCO/Chapter04/Determinant.lean) applies this twice. Consecutive matrices give a telescoping bound on the leverage sum. Comparing the final matrix with a scalar matrix of equal trace then gives a result in terms of the actual gradients.

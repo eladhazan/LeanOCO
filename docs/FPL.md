@@ -7,14 +7,14 @@
 **The smallest uniform coefficient of $DG\sqrt{L\sigma T}$ is one.** With the book's definition of translation sensitivity, the checked guarantee for every fixed $\eta>0$ is
 
 $$
-R_T(u)\le \frac{\eta LD}{4}\sum_{t=1}^T \lVert g_t\rVert_*^2+\frac{\sigma D}{\eta}.
+R_T(u)\le \frac{\eta LD}{4}\sum_{t=1}^T \lVert g_t\rVert_{\ast}^2+\frac{\sigma D}{\eta}.
 $$
 
 Here $D$ bounds the primal diameter of the decision set, $G$ bounds the dual norm of each gradient, and the noise $Z$ has density $p$ satisfying
 
 $$
-\mathbb E\lVert Z\rVert_*\le\sigma,\qquad
-\int |p(z)-p(z-v)|\,dz\le L\lVert v\rVert_*.
+\mathbb E\lVert Z\rVert_{\ast}\le\sigma,\qquad
+\int |p(z)-p(z-v)|\,dz\le L\lVert v\rVert_{\ast}.
 $$
 
 For positive parameters choose $\eta=2\sigma/(G\sqrt{L\sigma T})$. This gives $R_T(u)\le DG\sqrt{L\sigma T}$. A single sequence at each square horizon attains equality and rules out any smaller coefficient, even if the learner changes its choice of fixed step size.
@@ -43,11 +43,11 @@ $$
 
 Two estimates give the improved constant.
 
-1. The scalar loss on the domain has range at most $D\lVert g\rVert_*$. Subtracting the midpoint of the range leaves its expectation difference unchanged. The translation bound gives $A(0)-A(s)\le sLD\lVert g\rVert_*^2/2$ for $s\ge0$.
+1. The scalar loss on the domain has range at most $D\lVert g\rVert_{\ast}$. Subtracting the midpoint of the range leaves its expectation difference unchanged. The translation bound gives $A(0)-A(s)\le sLD\lVert g\rVert_{\ast}^2/2$ for $s\ge0$.
 2. Optimality at $s$ gives $P(s)-P(r)\ge(s-r)A(s)$. Sum over $N$ equal subintervals of $[0,\eta]$, using the first estimate at each right endpoint. The result is
 
 $$
-\eta A(0)\le P(\eta)-P(0)+\frac{\eta^2 LD}{4}\left(1+\frac1N\right)\lVert g\rVert_*^2.
+\eta A(0)\le P(\eta)-P(0)+\frac{\eta^2 LD}{4}\left(1+\frac1N\right)\lVert g\rVert_{\ast}^2.
 $$
 
 This holds for every positive integer $N$, so the $1/N$ term can be removed. The potential increments telescope over rounds. The final potential is nonpositive and the initial potential is at least $-\sigma D$. This proves the claimed bound without differentiating the oracle or the noise density.
