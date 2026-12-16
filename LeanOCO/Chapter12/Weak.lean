@@ -40,22 +40,20 @@ structure IsWeak (W : Learner A E) (K : Set E) (c : E) (H : Set (A → E))
       γ * (∑ t ∈ range T, inner ℝ (g t) (h (a t))) +
         (1 - γ) * (∑ t ∈ range T, inner ℝ (g t) c) + R
 
-/-- Linear scores extend the weak guarantee to mixtures of policies.
-The same mixture weights must be used at every context. -/
-theorem IsWeak.compete_hull {W : Learner A E} (hw : IsWeak W K c H γ R T)
-    (a : ℕ → A) (g : ℕ → E)
-    (hr : ∀ t < T, ∀ x ∈ K, ∀ y ∈ K, inner ℝ (g t) (x-y) ≤ 1)
+/-- The left side can be a realized loss or its expectation.
+The comparator uses one fixed mixture over all contexts. -/
+theorem linear_hull {z : ℝ} (a : ℕ → A) (g : ℕ → E)
+    (hcand : ∀ u ∈ H, z ≤ γ * (∑ t ∈ range T, inner ℝ (g t) (u (a t))) +
+      (1 - γ) * (∑ t ∈ range T, inner ℝ (g t) c) + R)
     (hh : h ∈ convexHull ℝ H) :
-    (∑ t ∈ range T, inner ℝ (g t) (response W a g t)) ≤
-      γ * (∑ t ∈ range T, inner ℝ (g t) (h (a t))) +
-        (1 - γ) * (∑ t ∈ range T, inner ℝ (g t) c) + R := by
+    z ≤ γ * (∑ t ∈ range T, inner ℝ (g t) (h (a t))) +
+      (1 - γ) * (∑ t ∈ range T, inner ℝ (g t) c) + R := by
   let score := fun p : A → E => ∑ t ∈ range T, inner ℝ (g t) (p (a t))
   let C := (1 - γ) * (∑ t ∈ range T, inner ℝ (g t) c) + R
-  let z := ∑ t ∈ range T, inner ℝ (g t) (response W a g t)
   let S := {p : A → E | z ≤ γ * score p + C}
   have hsub : H ⊆ S := by
     intro p hp
-    simpa only [S, Set.mem_ofPred, score, z, C, add_assoc] using hw.compete a g hr p hp
+    simpa only [S, Set.mem_ofPred, score, C, add_assoc] using hcand p hp
   have hc : Convex ℝ S := by
     intro p hp q hq s r hs hr' hsr
     change z ≤ γ * score (s • p + r • q) + C
@@ -71,7 +69,18 @@ theorem IsWeak.compete_hull {W : Learner A E} (hw : IsWeak W K c H γ R T)
         add_le_add (mul_le_mul_of_nonneg_left hp hs) (mul_le_mul_of_nonneg_left hq hr')
       _ = _ := by linear_combination C * hsr
   have hm := convexHull_min hsub hc hh
-  simpa only [S, Set.mem_ofPred, score, z, C, add_assoc] using hm
+  simpa only [S, Set.mem_ofPred, score, C, add_assoc] using hm
+
+/-- Linear scores extend the weak guarantee to mixtures of policies.
+The same mixture weights must be used at every context. -/
+theorem IsWeak.compete_hull {W : Learner A E} (hw : IsWeak W K c H γ R T)
+    (a : ℕ → A) (g : ℕ → E)
+    (hr : ∀ t < T, ∀ x ∈ K, ∀ y ∈ K, inner ℝ (g t) (x-y) ≤ 1)
+    (hh : h ∈ convexHull ℝ H) :
+    (∑ t ∈ range T, inner ℝ (g t) (response W a g t)) ≤
+      γ * (∑ t ∈ range T, inner ℝ (g t) (h (a t))) +
+        (1 - γ) * (∑ t ∈ range T, inner ℝ (g t) c) + R := by
+  exact linear_hull a g (hw.compete a g hr) hh
 
 theorem hull_mem (hc : Convex ℝ K) (hH : ∀ p ∈ H, ∀ x, p x ∈ K)
     (hh : h ∈ convexHull ℝ H) (x : A) : h x ∈ K := by

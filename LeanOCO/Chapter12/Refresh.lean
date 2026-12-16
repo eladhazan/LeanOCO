@@ -37,7 +37,7 @@ theorem update_preserving (i : Fin N) :
   apply Measure.pi_eq
   intro b hb
   have he : (fun z : (Fin N → S) × S => Function.update z.1 i z.2) ⁻¹' Set.univ.pi b =
-      Set.prod (((univ.erase i : Finset (Fin N)) : Set (Fin N)).pi b) (b i) := by
+      (((univ.erase i : Finset (Fin N)) : Set (Fin N)).pi b) ×ˢ (b i) := by
     ext z
     change (∀ j ∈ (Set.univ : Set (Fin N)), Function.update z.1 i z.2 j ∈ b j) ↔
       (∀ j ∈ (univ.erase i : Finset (Fin N)), z.1 j ∈ b j) ∧ z.2 ∈ b i

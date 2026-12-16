@@ -41,29 +41,7 @@ theorem IsWeakInMean.compete_hull (hw : IsWeakInMean V ν K c H γ R T)
     (∫ s, ∑ t ∈ range T, inner ℝ (g t) (response (V s) a g t) ∂ν) ≤
       γ * (∑ t ∈ range T, inner ℝ (g t) (h (a t))) +
         (1 - γ) * (∑ t ∈ range T, inner ℝ (g t) c) + R := by
-  let score := fun p : A → E => ∑ t ∈ range T, inner ℝ (g t) (p (a t))
-  let C := (1 - γ) * (∑ t ∈ range T, inner ℝ (g t) c) + R
-  let z := ∫ s, ∑ t ∈ range T, inner ℝ (g t) (response (V s) a g t) ∂ν
-  let U := {p : A → E | z ≤ γ * score p + C}
-  have hsub : H ⊆ U := by
-    intro p hp
-    simpa only [U, Set.mem_ofPred, score, z, C, add_assoc] using hw.compete a g hr p hp
-  have hc : Convex ℝ U := by
-    intro p hp q hq s r hs hr' hsr
-    change z ≤ γ * score (s • p + r • q) + C
-    change z ≤ γ * score p + C at hp
-    change z ≤ γ * score q + C at hq
-    have he : score (s • p + r • q) = s * score p + r * score q := by
-      simp only [score, Pi.add_apply, Pi.smul_apply, inner_add_right, real_inner_smul_right,
-        sum_add_distrib, mul_sum]
-    rw [he]
-    calc
-      z = s * z + r * z := by rw [← add_mul, hsr, one_mul]
-      _ ≤ s * (γ * score p + C) + r * (γ * score q + C) :=
-        add_le_add (mul_le_mul_of_nonneg_left hp hs) (mul_le_mul_of_nonneg_left hq hr')
-      _ = _ := by linear_combination C * hsr
-  have hm := convexHull_min hsub hc hh
-  simpa only [U, Set.mem_ofPred, score, z, C, add_assoc] using hm
+  exact linear_hull a g (hw.compete a g hr) hh
 
 private theorem amplified_gap {B : ℝ} (hγ : 0 < γ) (hB : 0 < B) (v w c u : E) :
     inner ℝ v (amplify c γ w - u) =

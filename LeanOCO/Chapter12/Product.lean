@@ -83,8 +83,11 @@ private theorem local_step (hw : ∀ i < N, IsWeakInMean (W i) ν K c H γ R T)
   have hlin : Integrable lin ν ∧ (∫ s, lin s ∂ν) ≤ L * D * R / γ :=
     (hw i.val i.isLt).scaled hγ hB hd a v (fun t ht => hm.bound t ht _) hh
   have hi := hlin.1.const_mul (fwWeight i.val)
-  have hr := (integrable_const (μ := ν) b).add hi
-  have hu' := integral_mono hint (hr.add (integrable_const C)) hu
+  have hr : Integrable (fun s => b + fwWeight i.val * lin s) ν :=
+    (integrable_const b).add hi
+  have hr' : Integrable (fun s => b + fwWeight i.val * lin s + C) ν :=
+    hr.add (integrable_const C)
+  have hu' := integral_mono hint hr' hu
   rw [integral_add hr (integrable_const C), integral_add (integrable_const b) hi,
     integral_const_mul] at hu'
   simp only [integral_const, probReal_univ, one_smul] at hu'
@@ -111,8 +114,11 @@ theorem smooth_regret_mean (hw : ∀ i < N, IsWeakInMean (W i) ν K c H γ R T)
   obtain ⟨hsec, hiter, he⟩ := refresh (ν := ν) (f := gap (i+1)) (⟨i,hi⟩ : Fin N)
     (hint (i+1) hi)
   have h₁ := (hint i hi.le).const_mul (1 - fwWeight i)
-  have h₂ := h₁.add (integrable_const b)
-  refine he.le.trans ((integral_mono_ae hiter (h₂.add (integrable_const C)) ?_).trans_eq ?_)
+  have h₂ : Integrable (fun ω => (1 - fwWeight i) * gap i ω + b) P :=
+    h₁.add (integrable_const b)
+  have h₃ : Integrable (fun ω => (1 - fwWeight i) * gap i ω + b + C) P :=
+    h₂.add (integrable_const C)
+  refine he.le.trans ((integral_mono_ae hiter h₃ ?_).trans_eq ?_)
   · filter_upwards [hsec] with ω hω
     exact local_step hw hK hc hγ hB hd hb hm a hh ⟨i,hi⟩ ω hω
   · rw [integral_add h₂ (integrable_const C), integral_add h₁ (integrable_const b),
@@ -159,7 +165,9 @@ theorem boost_book_mean (hw : ∀ i < N, IsWeakInMean (W i) ν K c H γ R T)
   have hs := smooth_regret_mean hw hK hc hγ (by positivity : 0 < 2 * (G : ℝ) * D)
     hd (by positivity) (extension_models μ hproj hK hδ hf hl) a hN hh hint
   have hg : Integrable gap P := hint N le_rfl
-  have hb := integral_mono ha (hg.add (integrable_const ((T : ℝ) * (2 * G * δ)))) hcomp
+  have hg' : Integrable (fun ω => gap ω + (T : ℝ) * (2 * G * δ)) P :=
+    hg.add (integrable_const _)
+  have hb := integral_mono ha hg' hcomp
   rw [integral_add hg (integrable_const _), integral_const, probReal_univ, one_smul] at hb
   refine hb.trans ?_
   have hdim : 1 ≤ d := by exact_mod_cast (Module.finrank_pos (R := ℝ) (M := E))
