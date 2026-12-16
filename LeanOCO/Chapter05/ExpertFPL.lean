@@ -144,23 +144,23 @@ theorem IsExponential.integrable (h : IsExponential μ η) (hη : 0 < η) :
 noncomputable abbrev noise (ι : Type*) [Fintype ι] (μ : Measure ℝ) : Measure (ι → ℝ) :=
   Measure.pi (fun _ : ι => μ)
 
-private def raise (i : ι) (x : ι → ℝ) (j : ι) := if j = i then x j + 1 else x j
+private def raise (i : ι) (q : ℝ) (x : ι → ℝ) (j : ι) := if j = i then x j + q else x j
 
 omit [Fintype ι] [Nonempty ι] in
-private theorem raise_measurable (i : ι) : Measurable (raise i) := by
+private theorem raise_measurable (i : ι) (q : ℝ) : Measurable (raise i q) := by
   refine Measurable.of_eval fun j => ?_
   by_cases h : j = i
-  · simpa only [raise, ite_eq_left h] using (measurable_pi_apply (X := fun _ : ι => ℝ) j).add_const 1
+  · simpa only [raise, ite_eq_left h] using (measurable_pi_apply (X := fun _ : ι => ℝ) j).add_const q
   · simpa only [raise, ite_eq_right h] using (measurable_pi_apply (X := fun _ : ι => ℝ) j)
 
 omit [Nonempty ι] in
-private theorem raise_restrict (h : IsExponential μ η) (i : ι) :
-    (noise ι μ).restrict (Set.univ.pi (fun j => if j = i then Set.Ici 1 else Set.univ)) =
-      ENNReal.ofReal (exp (-η)) • (noise ι μ).map (raise i) := by
-  let k (j : ι) (x : ℝ) := if j = i then x + 1 else x
+private theorem raise_restrict (h : IsExponential μ η) (i : ι) {q : ℝ} (hq : 0 ≤ q) :
+    (noise ι μ).restrict (Set.univ.pi (fun j => if j = i then Set.Ici q else Set.univ)) =
+      ENNReal.ofReal (exp (-η * q)) • (noise ι μ).map (raise i q) := by
+  let k (j : ι) (x : ℝ) := if j = i then x + q else x
   have mk (j : ι) : AEMeasurable (k j) μ := by
     by_cases hj : j = i
-    · simpa only [k, ite_eq_left hj] using (measurable_id'.add_const (1 : ℝ)).aemeasurable (μ := μ)
+    · simpa only [k, ite_eq_left hj] using (measurable_id'.add_const q).aemeasurable (μ := μ)
     · simpa only [k, ite_eq_right hj] using (measurable_id' (α := ℝ)).aemeasurable (μ := μ)
   unfold noise
   change _ = _ • (Measure.pi (fun _ : ι => μ)).map (fun x j => k j (x j))
@@ -169,27 +169,27 @@ private theorem raise_restrict (h : IsExponential μ η) (i : ι) :
   intro s _
   rw [Measure.smul_apply, smul_eq_mul, Measure.pi_pi,
     ← prod_erase_mul _ _ (mem_univ i), ← prod_erase_mul _
-      (fun j => (μ.restrict (if j = i then Set.Ici 1 else Set.univ)) (s j)) (mem_univ i)]
+      (fun j => (μ.restrict (if j = i then Set.Ici q else Set.univ)) (s j)) (mem_univ i)]
   have he : (∏ j ∈ univ.erase i, μ.map (k j) (s j)) =
-      ∏ j ∈ univ.erase i, (μ.restrict (if j = i then Set.Ici 1 else Set.univ)) (s j) := by
+      ∏ j ∈ univ.erase i, (μ.restrict (if j = i then Set.Ici q else Set.univ)) (s j) := by
     apply prod_congr rfl
     intro j hj
     have hj' := ne_of_mem_erase hj
     have hk : k j = id := by ext x; simp [k, hj']
     rw [hk, Measure.map_id, ite_eq_right hj', Measure.restrict_univ]
-  have hk : k i = fun x => x + 1 := by ext x; simp [k]
-  rw [he, ite_eq_left rfl, hk, h.restrict_eq zero_le_one, mul_one, Measure.smul_apply, smul_eq_mul]
+  have hk : k i = fun x => x + q := by ext x; simp [k]
+  rw [he, ite_eq_left rfl, hk, h.restrict_eq hq, Measure.smul_apply, smul_eq_mul]
   ac_rfl
 
 omit [Nonempty ι] in
-private theorem raise_mass (h : IsExponential μ η) (i : ι)
-    {A B : Set (ι → ℝ)} (hb : MeasurableSet B) (hsub : A ⊆ raise i ⁻¹' B) :
-    exp (-η) * (noise ι μ).real A ≤ (noise ι μ).real B := by
+private theorem raise_mass (h : IsExponential μ η) (i : ι) {q : ℝ} (hq : 0 ≤ q)
+    {A B : Set (ι → ℝ)} (hb : MeasurableSet B) (hsub : A ⊆ raise i q ⁻¹' B) :
+    exp (-η * q) * (noise ι μ).real A ≤ (noise ι μ).real B := by
   have hm := measure_mono (μ := noise ι μ) hsub
-  rw [← Measure.map_apply (raise_measurable i) hb] at hm
-  have hs := mul_le_mul_right hm (ENNReal.ofReal (exp (-η)))
-  change _ ≤ (ENNReal.ofReal (exp (-η)) • (noise ι μ).map (raise i)) B at hs
-  rw [← raise_restrict h] at hs
+  rw [← Measure.map_apply (raise_measurable i q) hb] at hm
+  have hs := mul_le_mul_right hm (ENNReal.ofReal (exp (-η * q)))
+  change _ ≤ (ENNReal.ofReal (exp (-η * q)) • (noise ι μ).map (raise i q)) B at hs
+  rw [← raise_restrict h i hq] at hs
   have hh := hs.trans (Measure.restrict_le_self (μ := noise ι μ) (s := _) B)
   have ht := ENNReal.toReal_mono (measure_ne_top _ _) hh
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (exp_pos _).le] at ht
@@ -253,7 +253,7 @@ theorem leader_measurableSet (w : ι → ℝ) (i : ι) :
     exact measurableSet_le (hm i) (hm j)
 
 private theorem leader_raise {w g x : ι → ℝ} (hg : ∀ i, g i ∈ Set.Icc (0 : ℝ) 1) {i : ι}
-    (hi : leader w x = i) : leader (w + g) (raise i x) = i := by
+    {q : ℝ} (hq : g i ≤ q) (hi : leader w x = i) : leader (w + g) (raise i q x) = i := by
   rw [leader_iff] at hi ⊢
   intro j
   by_cases hj : j = i
@@ -261,15 +261,51 @@ private theorem leader_raise {w g x : ι → ℝ} (hg : ∀ i, g i ∈ Set.Icc (
     simp
   specialize hi j
   simp only [Pi.add_apply, raise, ite_true, ite_eq_right hj]
-  split <;> split at hi <;> first | contradiction | linarith [(hg i).2, (hg j).1]
+  split <;> split at hi <;> first | contradiction | linarith [hq, (hg j).1]
 
 /-- Every expert retains at least an exp(-η) fraction of its winning
 probability after a loss vector in the unit cube. -/
 theorem probability_stable (h : IsExponential μ η) (w g : ι → ℝ)
     (hg : ∀ i, g i ∈ Set.Icc (0 : ℝ) 1) (i : ι) :
     exp (-η) * (noise ι μ).real {x | leader w x = i} ≤
-      (noise ι μ).real {x | leader (w + g) x = i} :=
-  raise_mass h i (leader_measurableSet _ _) (fun _ hx => leader_raise hg hx)
+      (noise ι μ).real {x | leader (w + g) x = i} := by
+  rw [← mul_one (-η)]
+  exact raise_mass h i zero_le_one (leader_measurableSet _ _)
+    (fun _ hx => leader_raise hg (hg i).2 hx)
+
+/-- The switching estimate in the proof of Theorem 5.10, multiplied by the
+probability that expert i leads. Raising i's perturbation by its own loss
+sends every win into the event that i wins both rounds. -/
+theorem switch_probability_le_exp (h : IsExponential μ η) (w g : ι → ℝ)
+    (hg : ∀ i, g i ∈ Set.Icc (0 : ℝ) 1) (i : ι) :
+    (noise ι μ).real {x | leader w x = i ∧ leader (w + g) x ≠ i} ≤
+      (1 - exp (-η * g i)) * (noise ι μ).real {x | leader w x = i} := by
+  let A := {x | leader w x = i}
+  let B := {x | leader (w + g) x = i}
+  have keep : exp (-η * g i) * (noise ι μ).real A ≤ (noise ι μ).real (A ∩ B) := by
+    refine raise_mass h i (hg i).1 ((leader_measurableSet w i).inter
+      (leader_measurableSet (w + g) i)) ?_
+    intro x hx
+    change leader w x = i at hx
+    change leader w (raise i (g i) x) = i ∧ leader (w + g) (raise i (g i) x) = i
+    refine ⟨?_, leader_raise hg le_rfl hx⟩
+    have hz : ∀ j : ι, (0 : ι → ℝ) j ∈ Set.Icc (0 : ℝ) 1 := fun _ => ⟨le_rfl, zero_le_one⟩
+    simpa only [add_zero] using
+      (leader_raise (g := 0) (w := w) (x := x) (i := i) (q := g i) hz (hg i).1 hx)
+  change (noise ι μ).real (A \ B) ≤ (1 - exp (-η * g i)) * (noise ι μ).real A
+  have split_mass : (noise ι μ).real (A ∩ B) + (noise ι μ).real (A \ B) =
+      (noise ι μ).real A :=
+    measureReal_inter_add_sdiff (leader_measurableSet (w + g) i) (measure_ne_top _ _)
+  linarith only [keep, split_mass]
+
+/-- The linear upper bound on switching away from expert i. -/
+theorem switch_probability_le (h : IsExponential μ η) (w g : ι → ℝ)
+    (hg : ∀ i, g i ∈ Set.Icc (0 : ℝ) 1) (i : ι) :
+    (noise ι μ).real {x | leader w x = i ∧ leader (w + g) x ≠ i} ≤
+      η * g i * (noise ι μ).real {x | leader w x = i} := by
+  refine (switch_probability_le_exp h w g hg i).trans
+    (mul_le_mul_of_nonneg_right ?_ measureReal_nonneg)
+  linarith only [add_one_le_exp (-η * g i)]
 
 private theorem loss_eq (w g : ι → ℝ) :
     (fun x => g (leader w x)) =

@@ -17,6 +17,8 @@ public import LeanOCO.Chapter05.ExpertFPL
 public import LeanOCO.Chapter05.Exponentiated
 public import LeanOCO.Chapter05.FPLExample
 public import LeanOCO.Chapter05.FullSharp
+public import LeanOCO.Chapter05.GaussianMoment
+public import LeanOCO.Chapter05.GaussianShift
 public import LeanOCO.Chapter05.LocalNorm
 public import LeanOCO.Chapter06.Exp3
 public import LeanOCO.Chapter06.Explore
