@@ -2,7 +2,7 @@
 
 This guide follows the [second edition, arXiv v3](https://arxiv.org/pdf/1909.05207v3). Each chapter begins with a link to its proof notes. Each row points to a Lean declaration, sometimes one of several needed for the result. For alternatives and the exact hypotheses see the notes and the [statement checks](Corrections.md).
 
-The tables cover 82 numbered results, 16 definitions, one numbered example and 38 algorithms. The chapter notes give the assumptions and describe any revisions to the statements in arXiv v3. An algorithm may appear as a recursion, a specification of legal runs or a reduction with an oracle. The index excludes exercises.
+The tables cover 82 numbered results, 16 definitions, one numbered example and 38 numbered algorithms. Two further entries cover the one-call theorem and the two-expert example in the revised manuscript. The chapter notes give the assumptions and describe any revisions to the statements in arXiv v3. An algorithm may appear as a recursion, a specification of legal runs or a reduction with an oracle. The index excludes exercises.
 
 [Proof dependencies and related projects](Index.md) · [Axiom audit](../Audit.lean)
 
@@ -212,10 +212,12 @@ The tables cover 82 numbered results, 16 definitions, one numbered example and 3
 | Book item | Lean declaration | What it covers |
 | --- | --- | --- |
 | Definition 12.1 | [`IsWeak`](../LeanOCO/Chapter12/Weak.lean#L35) | Weak online learner |
-| Definition 12.2 | [`extension`](../LeanOCO/Chapter12/Extension.lean#L84) | Distance penalty and ball smoothing |
+| §12.2.1 | [`OneCall.regret`](../LeanOCO/Chapter12/OneCall.lean#L153), [`scaled_causal`](../LeanOCO/Chapter12/OneCall.lean#L59) | One-call boosting with feedback chosen after observing the current prediction |
+| §12.2.2 | [`fixed_sequence`](../LeanOCO/Chapter12/SampledHedge.lean#L86), [`absolute_regret`](../LeanOCO/Chapter12/TwoExperts.lean#L64), [`linear_regret`](../LeanOCO/Chapter12/TwoExperts.lean#L85) | Sampled Hedge on fixed losses and the two-expert example |
+| Definition 12.2 | [`extension`](../LeanOCO/Chapter12/Extension.lean#L84) | Ball smoothing of the penalized loss |
 | Lemma 12.3 | [`extension_error_book`](../LeanOCO/Chapter12/Extension.lean#L264), [`projection_le_extension`](../LeanOCO/Chapter12/Extension.lean#L117) | Approximation on the decision set and comparison after projection |
-| Theorem 12.4 | [`boost_book`](../LeanOCO/Chapter12/Boost.lean#L121) | Online boosting with the revised smoothing radius and leading constant 6 |
-| Lemma 12.5 | [`smooth_regret`](../LeanOCO/Chapter12/Regret.lean#L74) | Regret on smooth proxy losses |
+| Theorem 12.4 | [`boost_book`](../LeanOCO/Chapter12/Boost.lean#L121), [`boost_book_mean`](../LeanOCO/Chapter12/Product.lean#L133) | Online boosting with constant 6, including the expected bound for independent copies |
+| Lemma 12.5 | [`smooth_regret`](../LeanOCO/Chapter12/Regret.lean#L97), [`smooth_regret_mean`](../LeanOCO/Chapter12/Product.lean#L98) | Regret on smooth proxy losses and its expectation |
 | Algorithm 36 | [`boost`](../LeanOCO/Chapter12/Boost.lean#L60) | Cascade of weak learners followed by projection |
 
 ## Chapter 13

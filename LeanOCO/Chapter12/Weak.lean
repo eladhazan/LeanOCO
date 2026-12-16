@@ -40,22 +40,20 @@ structure IsWeak (W : Learner A E) (K : Set E) (c : E) (H : Set (A → E))
       γ * (∑ t ∈ range T, inner ℝ (g t) (h (a t))) +
         (1 - γ) * (∑ t ∈ range T, inner ℝ (g t) c) + R
 
-/-- Linear scores extend the weak guarantee to mixtures of policies.
-The same mixture weights must be used at every context. -/
-theorem IsWeak.compete_hull {W : Learner A E} (hw : IsWeak W K c H γ R T)
-    (a : ℕ → A) (g : ℕ → E)
-    (hr : ∀ t < T, ∀ x ∈ K, ∀ y ∈ K, inner ℝ (g t) (x-y) ≤ 1)
+/-- The left side can be a realized loss or its expectation.
+The comparator uses one fixed mixture over all contexts. -/
+theorem linear_hull {z : ℝ} (a : ℕ → A) (g : ℕ → E)
+    (hcand : ∀ u ∈ H, z ≤ γ * (∑ t ∈ range T, inner ℝ (g t) (u (a t))) +
+      (1 - γ) * (∑ t ∈ range T, inner ℝ (g t) c) + R)
     (hh : h ∈ convexHull ℝ H) :
-    (∑ t ∈ range T, inner ℝ (g t) (response W a g t)) ≤
-      γ * (∑ t ∈ range T, inner ℝ (g t) (h (a t))) +
-        (1 - γ) * (∑ t ∈ range T, inner ℝ (g t) c) + R := by
+    z ≤ γ * (∑ t ∈ range T, inner ℝ (g t) (h (a t))) +
+      (1 - γ) * (∑ t ∈ range T, inner ℝ (g t) c) + R := by
   let score := fun p : A → E => ∑ t ∈ range T, inner ℝ (g t) (p (a t))
   let C := (1 - γ) * (∑ t ∈ range T, inner ℝ (g t) c) + R
-  let z := ∑ t ∈ range T, inner ℝ (g t) (response W a g t)
   let S := {p : A → E | z ≤ γ * score p + C}
   have hsub : H ⊆ S := by
     intro p hp
-    simpa only [S, Set.mem_ofPred, score, z, C, add_assoc] using hw.compete a g hr p hp
+    simpa only [S, Set.mem_ofPred, score, C, add_assoc] using hcand p hp
   have hc : Convex ℝ S := by
     intro p hp q hq s r hs hr' hsr
     change z ≤ γ * score (s • p + r • q) + C
@@ -71,7 +69,18 @@ theorem IsWeak.compete_hull {W : Learner A E} (hw : IsWeak W K c H γ R T)
         add_le_add (mul_le_mul_of_nonneg_left hp hs) (mul_le_mul_of_nonneg_left hq hr')
       _ = _ := by linear_combination C * hsr
   have hm := convexHull_min hsub hc hh
-  simpa only [S, Set.mem_ofPred, score, z, C, add_assoc] using hm
+  simpa only [S, Set.mem_ofPred, score, C, add_assoc] using hm
+
+/-- Linear scores extend the weak guarantee to mixtures of policies.
+The same mixture weights must be used at every context. -/
+theorem IsWeak.compete_hull {W : Learner A E} (hw : IsWeak W K c H γ R T)
+    (a : ℕ → A) (g : ℕ → E)
+    (hr : ∀ t < T, ∀ x ∈ K, ∀ y ∈ K, inner ℝ (g t) (x-y) ≤ 1)
+    (hh : h ∈ convexHull ℝ H) :
+    (∑ t ∈ range T, inner ℝ (g t) (response W a g t)) ≤
+      γ * (∑ t ∈ range T, inner ℝ (g t) (h (a t))) +
+        (1 - γ) * (∑ t ∈ range T, inner ℝ (g t) c) + R := by
+  exact linear_hull a g (hw.compete a g hr) hh
 
 theorem hull_mem (hc : Convex ℝ K) (hH : ∀ p ∈ H, ∀ x, p x ∈ K)
     (hh : h ∈ convexHull ℝ H) (x : A) : h x ∈ K := by
@@ -142,7 +151,8 @@ theorem cascade_causal (W : ℕ → Learner A E) (c : E) (γ B : ℝ)
 
 /-- At every stage the state belongs to the domain dilated by 1/γ
 around c. This is the diameter estimate needed for Lemma 12.5. -/
-theorem cascade_mem {W : ℕ → Learner A E} (hw : ∀ i < N, IsWeak (W i) K c H γ R T)
+theorem cascade_mem_of_feasible {W : ℕ → Learner A E}
+    (hw : ∀ i < N, ∀ a g, ∀ t < T, response (W i) a g t ∈ K)
     (hK : Convex ℝ K) (hc : c ∈ K)
     (a : ℕ → A) (B : ℝ) (g : ℕ → E → E) {t : ℕ} (ht : t < T) {i : ℕ} (hi : i ≤ N) :
     ∃ z ∈ K, cascade W a c γ B g i t = amplify c γ z := by
@@ -151,12 +161,18 @@ theorem cascade_mem {W : ℕ → Learner A E} (hw : ∀ i < N, IsWeak (W i) K c 
   | succ i ih =>
     obtain ⟨z,hz,he⟩ := ih (Nat.le_of_succ_le hi)
     let w := response (W i) a (normalize B (fun s => g s (cascade W a c γ B g i s))) t
-    have hm : w ∈ K := (hw i hi).feasible _ _ _ ht
+    have hm : w ∈ K := hw i hi _ _ _ ht
     refine ⟨_, hK hz hm (sub_nonneg.mpr (fwWeight_le_one i)) (fwWeight_pos i).le
       (by ring), ?_⟩
     change cascade W a c γ B g i t + fwWeight i • (amplify c γ w - cascade W a c γ B g i t) = _
     rw [he]
     unfold amplify
     module
+
+theorem cascade_mem {W : ℕ → Learner A E} (hw : ∀ i < N, IsWeak (W i) K c H γ R T)
+    (hK : Convex ℝ K) (hc : c ∈ K)
+    (a : ℕ → A) (B : ℝ) (g : ℕ → E → E) {t : ℕ} (ht : t < T) {i : ℕ} (hi : i ≤ N) :
+    ∃ z ∈ K, cascade W a c γ B g i t = amplify c γ z := by
+  exact cascade_mem_of_feasible (N := N) (W := W) (T := T) (γ := γ) (fun i hi => (hw i hi).feasible) hK hc a B g ht hi
 
 end LeanOCO.Chapter12

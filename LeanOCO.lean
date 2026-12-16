@@ -68,5 +68,9 @@ public import LeanOCO.Chapter11.Gradient
 public import LeanOCO.Chapter11.Strong
 public import LeanOCO.Chapter12.Boost
 public import LeanOCO.Chapter12.Moreau
+public import LeanOCO.Chapter12.OneCall
+public import LeanOCO.Chapter12.SampledHedge
+public import LeanOCO.Chapter12.TwoExperts
+public import LeanOCO.Chapter12.Product
 public import LeanOCO.Chapter13.Polar
 public import LeanOCO.Chapter13.VectorGame
