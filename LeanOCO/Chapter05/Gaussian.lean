@@ -45,9 +45,11 @@ theorem Oracle.gaussian_regret (hm : Oracle K m)
     (geo : Geometry K (fun z => ‖z‖) D)
     (hG : 0 < G) (hT : 0 < T) (hu : u ∈ K) (hg : ∀ t < T, ‖g t‖ ≤ G)
     {f : ℕ → E → ℝ}
-    (hsub : ∀ t < T, let x := mean volume gaussianDensity m g
-        (Real.sqrt (Real.sqrt (finrank ℝ E)) / (G * Real.sqrt T)) t;
-      f t x + inner ℝ (g t) (u - x) ≤ f t u) :
+    (hsub : ∀ t < T,
+      f t (mean volume gaussianDensity m g
+        (Real.sqrt (Real.sqrt (finrank ℝ E)) / (G * Real.sqrt T)) t) +
+      inner ℝ (g t) (u - mean volume gaussianDensity m g
+        (Real.sqrt (Real.sqrt (finrank ℝ E)) / (G * Real.sqrt T)) t) ≤ f t u) :
     ∑ t ∈ range T, (f t (mean volume gaussianDensity m g
         (Real.sqrt (Real.sqrt (finrank ℝ E)) / (G * Real.sqrt T)) t) - f t u) ≤
       2 * D * G * Real.sqrt (Real.sqrt (finrank ℝ E)) * Real.sqrt T := by
@@ -57,16 +59,17 @@ theorem Oracle.gaussian_regret (hm : Oracle K m)
   have hr : 0 < r := by unfold r; positivity
   have hη : 0 < η := by unfold η; positivity
   have hD := geo.nonneg
-  refine (hm.regret_le (gaussian_stable E) geo hη hu hg hsub).trans ?_
+  refine (hm.regret_le (g := g) (f := f) (gaussian_stable E) geo hη hu hg hsub).trans ?_
   have hs : r ^ 2 = Real.sqrt (finrank ℝ E) := Real.sq_sqrt (by positivity)
   have ht : 0 < Real.sqrt T := by positivity
   refine (add_le_add (half_le_self (by positivity : 0 ≤ η * 1 * D * G ^ 2 * T)) le_rfl).trans ?_
   apply le_of_eq
   change η * 1 * D * G ^ 2 * T + Real.sqrt (finrank ℝ E) * D / η = 2 * D * G * r * Real.sqrt T
-  have hs' : Real.sqrt (finrank ℝ E) = r ^ 2 := hs.symm
-  conv_lhs => rw [hs']
+  have aux : η * 1 * D * G ^ 2 * (T : ℝ) = η * 1 * D * G ^ 2 * (Real.sqrt T) ^ 2 := by
+    rw [Real.sq_sqrt (by positivity)]
+  rw [aux, ← hs]
   unfold η
   field_simp
-  nlinarith only [Real.sq_sqrt (Nat.cast_nonneg (α := ℝ) T)]
+  ring
 
 end LeanOCO.Chapter05.FPL

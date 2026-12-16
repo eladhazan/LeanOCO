@@ -32,6 +32,12 @@ The fixed-step estimate in Theorem 5.8 is valid. Optimizing its printed right-ha
 
 The unit-cube example on pp. 84 and 87 needs a different sensitivity estimate. In one dimension, translating a uniform density of width $b$ by $v$ gives L¹ distance $2\min\{1,|v|/b\}$. Already for $b=1$ the minimum $L$ is two. See `box_translate`, `unit_interval_sensitivity` and `tuned_counterexample`.
 
+## Gaussian perturbations
+
+For $Z\sim N(0,I_n)$, the [second moment](../LeanOCO/Chapter05/GaussianMoment.lean) is $n$, so $\mathbb E\lVert Z\rVert_2\le\sqrt n$ with strict inequality for $n>0$. The proof identifies the density with Mathlib's `stdGaussian` and uses its covariance formula.
+
+Completing the square at $v/2$ gives $\int\sqrt{p(z)p(z-v)}\,dz=\exp(-\lVert v\rVert_2^2/8)$. The [translation proof](../LeanOCO/Chapter05/GaussianShift.lean) uses this identity to bound the $L^1$ distance by $\lVert v\rVert_2$. Thus $L=1$ and $\sigma=\sqrt n$ are valid upper bounds. With $\eta=n^{1/4}/(G\sqrt T)$, the [Gaussian specialization](../LeanOCO/Chapter05/Gaussian.lean) gives $2DGn^{1/4}\sqrt T$ for the mean leader.
+
 ## Why the factor is one quarter
 
 Fix a comparator $u$ and a round with gradient $g$ and current cumulative cost $w$. Define
@@ -77,3 +83,5 @@ $$
 Increasing the winning coordinate's perturbation by one keeps that expert in the lead after adding the next loss. Exponential memorylessness gives the multiplier. For the penalty, take $q=\log(n)/\eta$. The maximum perturbation is at most $q+\sum_i(Z_i-q)_+$. The expected excesses sum to $1/\eta$, exactly canceling the expected perturbation of the comparator.
 
 The theorem for simplex comparators follows by averaging and using $1-\eta\le e^{-\eta}$. This reduces the coefficient of $\log(n)/\eta$ in the book from four to one. The proof includes an inverse-transform construction of the exponential distribution and yields regret at most $2\sqrt{T\log n}$ at the book's tuned rate for $T>0$ and $n>1$.
+
+The [switching estimate](../LeanOCO/Chapter05/ExpertFPL.lean#L281) raises coordinate $i$ by its own loss $g_t(i)$. This maps a win at time $t$ to wins at both $t$ and $t+1$. Given that $i$ wins at $t$, the probability of switching is at most $1-e^{-\eta g_t(i)}\le\eta g_t(i)$. Lean proves the inequality after multiplying both sides by the probability of winning at $t$, so it also covers zero-probability events.

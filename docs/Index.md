@@ -43,7 +43,8 @@ The [Chapter 2 notes](Chapter02.md) describe the deterministic optimization resu
 | Definition 5.1, §5.1 | [Bregman divergence and projection](../LeanOCO/Chapter05/Bregman.lean), [intermediate Hessian and dual pairing](../LeanOCO/Chapter05/LocalNorm.lean) |
 | Algorithm 13, Theorem 5.2, Lemmas 5.3–5.4 | [Regularized leaders, stability, regret and tuning](../LeanOCO/Chapter05/RFTL.lean) |
 | Lazy Algorithm 14, Lemma 5.5 | [Run equivalence, transfer of regret and quadratic case](../LeanOCO/Chapter05/Equivalence.lean) |
-| Agile Algorithm 14, Theorem 5.6 | [Mirror descent bounds](../LeanOCO/Chapter05/MirrorDescent.lean) for both orders of the Bregman divergence |
+| Agile Algorithm 14, Theorem 5.6 | [Mirror descent bounds](../LeanOCO/Chapter05/MirrorDescent.lean) for both orders of the Bregman divergence and [rates with coefficient four](../LeanOCO/Chapter05/SimpleRates.lean) |
+| Exercise 8 | [When the gauge is a norm](../LeanOCO/Chapter05/Gauge.lean) |
 | §5.4.1 | [Quadratic mirror descent and projected OGD](../LeanOCO/Chapter05/Euclidean.lean) |
 | Algorithm 15, Corollary 5.7 | [Entropy projection](../LeanOCO/Chapter05/Entropy.lean) and [exponentiated gradient](../LeanOCO/Chapter05/Exponentiated.lean) |
 
@@ -54,7 +55,8 @@ The [Chapter 2 notes](Chapter02.md) describe the deterministic optimization resu
 | Book item | LeanOCO proof components in `LeanOCO.Chapter05` |
 | --- | --- |
 | Algorithms 16–17, Theorem 5.8 and Corollary 5.9 | [Density translations and oracle](../LeanOCO/Chapter05/FPL.lean), [interpolation](../LeanOCO/Chapter05/FPLSharp.lean), [matching lower bound](../LeanOCO/Chapter05/FPLExample.lean) |
-| Algorithm 18, Theorem 5.10 | [Expert advice with a single exponential product draw](../LeanOCO/Chapter05/ExpertFPL.lean) |
+| §5.5, Exercise 6 | [Gaussian moments](../LeanOCO/Chapter05/GaussianMoment.lean), [translation sensitivity](../LeanOCO/Chapter05/GaussianShift.lean) and [regret](../LeanOCO/Chapter05/Gaussian.lean) |
+| Algorithm 18, Theorem 5.10, Exercise 7 | [Expert advice with one exponential draw per expert, switching and the expected maximum](../LeanOCO/Chapter05/ExpertFPL.lean) |
 
 ### AdaGrad
 
@@ -62,6 +64,7 @@ The [Chapter 2 notes](Chapter02.md) describe the deterministic optimization resu
 
 | Book item | LeanOCO proof components in `LeanOCO.Chapter05` |
 | --- | --- |
+| §5.6 | [OGD with a step size based on past and current gradients](../LeanOCO/Chapter05/ScaleOGD.lean) |
 | Algorithm 19, Theorem 5.12, Lemmas 5.13–5.15 | [Diagonal update](../LeanOCO/Chapter05/Diagonal.lean), [full update](../LeanOCO/Chapter05/Full.lean) and [matrix drift](../LeanOCO/Chapter05/FullDrift.lean) |
 | Lemma 5.11, Proposition 5.16, Corollary 5.17 | Fixed comparator optimization with the gradient range condition, [diagonal](../LeanOCO/Chapter05/DiagonalOpt.lean) and [full](../LeanOCO/Chapter05/FullOpt.lean) |
 | Theorem 5.12, printed learning rate | [649-round counterexample](../LeanOCO/Chapter05/DiagonalExample.lean) and [transfer to full matrices](../LeanOCO/Chapter05/FullExample.lean) |

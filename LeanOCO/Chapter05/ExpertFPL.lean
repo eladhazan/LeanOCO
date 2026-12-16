@@ -409,7 +409,8 @@ theorem IsExponential.mean (h : IsExponential μ η) (hη : 0 < η) :
       have ht' : 0 < t := ht
       have hs : {z : ℝ | t ≤ max z 0} = Set.Ici t := by
         ext z
-        simp only [Set.mem_setOf_eq, Set.mem_Ici, le_max_iff, not_le.mpr ht', or_false]
+        simp only [Set.mem_ofPred_eq, Set.mem_Ici, le_max_iff, not_le.mpr ht', or_false]
+      change μ.real {z : ℝ | t ≤ max z 0} = exp (-η * t)
       rw [hs, measureReal_def, h t, max_eq_left ht'.le, ENNReal.toReal_ofReal (exp_pos _).le]
     _ = 1 / η := by
       rw [integral_exp_mul_Ioi (neg_lt_zero.mpr hη), mul_zero, exp_zero, neg_div_neg_eq]

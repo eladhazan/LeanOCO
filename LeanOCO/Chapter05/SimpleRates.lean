@@ -21,7 +21,7 @@ private theorem simple_bound {D G : ℝ} {T : ℕ} (hd : 0 < D) (hg : 0 < G)
     D ^ 2 / (D / (2 * G * Real.sqrt T)) +
       2 * (D / (2 * G * Real.sqrt T)) * (T * G ^ 2) ≤ 4 * D * G * Real.sqrt T := by
   have hr : 0 < Real.sqrt T := by positivity
-  refine le_trans (b := 3 * D * G * Real.sqrt T) (le_of_eq ?_) (by gcongr <;> norm_num)
+  refine le_trans (b := 3 * D * G * Real.sqrt T) (le_of_eq ?_) (by gcongr; norm_num)
   field_simp
   nlinarith only [Real.sq_sqrt (Nat.cast_nonneg (α := ℝ) T)]
 
@@ -64,6 +64,6 @@ theorem eg_regret_le_simple {ι : Type*} [Fintype ι] [Nonempty ι]
   refine (eg_regret_le he hp ha hs).trans ?_
   have h := simple_bound hd zero_lt_one ht
   rw [Real.sqrt_mul (Nat.cast_nonneg T)]
-  simpa only [Real.sq_sqrt hl.le, mul_one, one_pow, mul_assoc, mul_left_comm, mul_comm] using h
+  simpa only [Real.sq_sqrt hl.le, one_mul, mul_one, one_pow, mul_assoc, mul_left_comm, mul_comm] using h
 
 end LeanOCO.Chapter05
