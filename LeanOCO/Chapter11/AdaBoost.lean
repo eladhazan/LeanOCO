@@ -7,8 +7,8 @@ public import LeanOCO.Chapter11.EG
 
 Hazan, *Introduction to Online Convex Optimization*, Algorithm 35.
 The adaptive coefficient depends only on the current weighted error.
-A perfect hypothesis is returned immediately, avoiding the singular
-logarithm in the displayed formula at error zero.
+At the first error of zero or one, return the hypothesis or its negation,
+respectively. Only interior errors require a logarithm.
 -/
 
 @[expose] public section
@@ -23,7 +23,10 @@ variable {X : Type*} {m k T : ℕ} [NeZero m] {γ β : ℝ}
 /-- The weighted error for a correctness vector r. -/
 noncomputable def error (p : Positive m) (r : Fin m → ℝ) : ℝ := 1 - p.toLaw.avg r
 
-noncomputable def coefficient (e : ℝ) : ℝ := log ((1 - e) / e) / 2
+/-- The full sampling tree pads stopped runs. No coefficient is needed
+at a stopping round, so we use zero there. -/
+noncomputable def coefficient (e : ℝ) : ℝ :=
+  if 0 < e ∧ e < 1 then log ((1 - e) / e) / 2 else 0
 
 /-- The probability update of Algorithm 35. -/
 noncomputable def policy (m : ℕ) [NeZero m] : Policy m (Positive m) where
@@ -46,6 +49,31 @@ theorem error_pos {h : X → Bool} (he : ∃ i, h (x i) ≠ y (x i)) :
   simpa [ind, hi] using p.pos i
 
 omit [NeZero m] in
+theorem error_eq_zero_iff (h : X → Bool) :
+    error p (correct x y h) = 0 ↔ ∀ i, h (x i) = y (x i) := by
+  constructor
+  · intro he i
+    by_contra hi
+    exact (error_pos x y p (h := h) ⟨i, hi⟩).ne' he
+  · intro hi
+    simp [error, Law.avg, correct, hi, p.total]
+
+omit [NeZero m] in
+theorem error_eq_one_iff (h : X → Bool) :
+    error p (correct x y h) = 1 ↔ ∀ i, h (x i) ≠ y (x i) := by
+  constructor
+  · intro he i hi
+    have hnn : ∀ j ∈ (univ : Finset (Fin m)), 0 ≤ p.mass j * correct x y h j :=
+      fun j _ => mul_nonneg (p.nonneg j) (by unfold correct; split <;> norm_num)
+    have ha : 0 < p.toLaw.avg (correct x y h) := by
+      refine lt_of_lt_of_le ?_ (single_le_sum hnn (mem_univ i))
+      simpa [correct, hi] using p.pos i
+    unfold error at he
+    linarith
+  · intro hi
+    simp [error, Law.avg, correct, hi]
+
+omit [NeZero m] in
 theorem mass_factor (hr : ∀ i, r i = 0 ∨ r i = 1) (a : ℝ) :
     ∑ i, multUpdate a p.mass (signed r) i =
       (1 - error p r) * exp (-a) + error p r * exp a := by
@@ -60,7 +88,8 @@ squared normalizer 4ε(1−ε). -/
 theorem normalizer_sq {e : ℝ} (he : 0 < e) (he' : e < 1) :
     ((1-e) * exp (-coefficient e) + e * exp (coefficient e))^2 = 4*e*(1-e) := by
   have ha : exp (coefficient e) ^ 2 = (1-e) / e := by
-    rw [sq, ← exp_add, coefficient, add_halves, exp_log (div_pos (by linarith) he)]
+    rw [sq, ← exp_add, coefficient, if_pos (And.intro he he'), add_halves,
+      exp_log (div_pos (by linarith) he)]
   have heq : (1-e) * exp (-coefficient e) = e * exp (coefficient e) := by
     rw [exp_neg, ← div_eq_mul_inv, div_eq_iff (exp_pos _).ne', mul_assoc, ← sq, ha]
     field_simp
@@ -128,10 +157,37 @@ theorem potential {h : Fin T → X → Bool} (hg : 0 < γ)
     exact (mul_le_mul_of_nonneg_left (ih p' (h := tail) (fun t => he t.succ) ha.2) hz.le).trans
       (mul_le_mul_of_nonneg_right hZ (exp_pos _).le)
 
-/-- Perfect rounds can stop training. Since weights have full support,
-zero weighted error means all examples are correct. -/
+/-- Full support makes the stopping test independent of the current weights. -/
+noncomputable def endpoints (h : Fin T → X → Bool) : Finset (Fin T) :=
+  univ.filter fun t => (∀ i, h t (x i) = y (x i)) ∨ (∀ i, h t (x i) ≠ y (x i))
+
+omit [NeZero m] in
+theorem mem_endpoints_iff (h : Fin T → X → Bool) (t : Fin T) :
+    t ∈ endpoints x y h ↔
+      error p (correct x y (h t)) = 0 ∨ error p (correct x y (h t)) = 1 := by
+  simp only [endpoints, mem_filter, mem_univ, true_and, error_eq_zero_iff, error_eq_one_iff]
+
+noncomputable def endpointOutput (h : X → Bool) : X → Bool :=
+  if ∀ i, h (x i) = y (x i) then h else fun z => !(h z)
+
+omit [NeZero m] in
+theorem endpoint_correct {h : Fin T → X → Bool} {t : Fin T} (ht : t ∈ endpoints x y h) :
+    ∀ i, endpointOutput x y (h t) (x i) = y (x i) := by
+  simp only [endpoints, mem_filter, mem_univ, true_and] at ht
+  unfold endpointOutput
+  split
+  · next hp => exact hp
+  · next hp =>
+      intro i
+      have hi := (ht.resolve_left hp) i
+      exact (show ∀ a b : Bool, a ≠ b → (!a) = b by
+        intro a b; cases a <;> cases b <;> simp) _ _ hi
+
+/-- Return the first stopping round's classifier, flipped at error one.
+The weighted score is needed only if all errors are interior. -/
 noncomputable def ensemble (h : Fin T → X → Bool) : X → Bool :=
-  if hp : ∃ t, ∀ i, h t (x i) = y (x i) then h hp.choose
+  if hp : (endpoints x y h).Nonempty then
+    endpointOutput x y (h ((endpoints x y h).min' hp))
   else fun z => predict (score x y T (uniform m) h z)
 
 theorem ensemble_correct {h : Fin T → X → Bool}
@@ -140,10 +196,13 @@ theorem ensemble_correct {h : Fin T → X → Bool}
     ∀ i, ensemble x y h (x i) = y (x i) := by
   unfold ensemble
   split
-  · next hp => exact hp.choose_spec
+  · next hp => exact endpoint_correct x y (min'_mem _ hp)
   · next hp =>
-      push Not at hp
-      have hpot := potential x y (uniform m) hg hp ha
+      have hnp : ¬ ∃ t, ∀ i, h t (x i) = y (x i) := by
+        rintro ⟨t, ht⟩
+        exact hp ⟨t, mem_filter.mpr ⟨mem_univ _, Or.inl ht⟩⟩
+      push Not at hnp
+      have hpot := potential x y (uniform m) hg hnp ha
       intro i
       apply predict_of_margin
       by_contra! hbad

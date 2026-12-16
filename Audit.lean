@@ -248,6 +248,14 @@ run_cmd do
 #print axioms LeanOCO.Chapter11.AdaBoost.potential
 #print axioms LeanOCO.Chapter11.AdaBoost.algorithm35
 #print axioms LeanOCO.Chapter11.eg_generalization
+#print axioms LeanOCO.Chapter11.Gradient.training
+#print axioms LeanOCO.Chapter11.AdaBoost.endpoint_correct
+#print axioms LeanOCO.Chapter11.bestLaw_failure
+#print axioms LeanOCO.Chapter11.sample_generalization
+#print axioms LeanOCO.Chapter11.rounds_spec
+#print axioms LeanOCO.Chapter11.compression_rate_or_trivial
+#print axioms LeanOCO.Chapter11.amplified_generalization
+#print axioms LeanOCO.Chapter11.eg_amplified
 #print axioms LeanOCO.Chapter11.weak_to_strong
 #print axioms LeanOCO.Chapter11.weak_pac_to_strong
 

@@ -63,6 +63,8 @@ public import LeanOCO.Chapter10.NewtonHistory
 public import LeanOCO.Chapter10.Switching
 public import LeanOCO.Chapter10.Tracking
 public import LeanOCO.Chapter11.AdaBoost
+public import LeanOCO.Chapter11.Amplified
+public import LeanOCO.Chapter11.Gradient
 public import LeanOCO.Chapter11.Strong
 public import LeanOCO.Chapter12.Boost
 public import LeanOCO.Chapter12.Moreau
