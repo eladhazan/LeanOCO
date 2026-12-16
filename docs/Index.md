@@ -1,6 +1,6 @@
 # Proof guide and related work
 
-Numbering follows Elad Hazan, [*Introduction to Online Convex Optimization*, second edition, arXiv:1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=5). See the [complete numbered index](Book.md) for all 13 chapters. This guide gives additional proof components for Chapters 2–9 and pointers to related work. A link to an external module identifies a candidate for reuse. Its hypotheses, constants and quantifiers still need comparison with the book before it can count toward LeanOCO coverage.
+Numbering follows Elad Hazan, [*Introduction to Online Convex Optimization*, second edition, arXiv:1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=5). See the [complete numbered index](Book.md) for all 13 chapters. This guide gives additional proof components for Chapters 2–10 and pointers to related work. A link to an external module identifies a candidate for reuse. Its hypotheses, constants and quantifiers still need comparison with the book before it can count toward LeanOCO coverage.
 
 The [verification notes](Corrections.md) separate [resolved changes](Corrections.md#resolved-in-the-revised-manuscript) from [outstanding issues](Corrections.md#outstanding-issues). Numbering follows arXiv v3.
 
@@ -114,6 +114,10 @@ The [Chapter 8 notes](Chapter08.md) give the proof of LP duality, the minimax ar
 ## Learning theory and generalization · Chapter 9
 
 The [Chapter 9 notes](Chapter09.md) cover all seven exercises and four proofs on general probability spaces. [Empirical risk minimization](Chapter09.md#finite-classes-and-pac-learning) uses a uniform bound over a finite class. [Online-to-batch conversion](Chapter09.md#online-to-batch) applies [Azuma’s inequality](Chapter09.md#martingales) separately to the learner and the comparator. For [sample compression](Chapter09.md#compression), fixing $k$ positions leaves $T-k$ independent tests.
+
+## Learning in changing environments · Chapter 10
+
+The [Chapter 10 notes](Chapter10.md) cover dynamic regret and interval guarantees. [Dyadic pruning](Chapter10.md#interval-and-resource-bounds) bounds the number of simultaneous restarts and the regret of FLH2. The [exercises](Chapter10.md#exercises) include tracking with Fixed Share, an update that needs no horizon, and lower bounds for two OGD variants.
 
 ## Chapter map
 

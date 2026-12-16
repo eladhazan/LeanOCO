@@ -59,12 +59,28 @@ $$
 
 [Dyadic pruning](../LeanOCO/Chapter10/Pruning.lean) keeps a positive start date $i$ at time $t$ precisely when $i\le t$ and $t-i\le4\cdot2^k+1$ for some $k$ with $2^k\mid i$. The largest such power gives the book's lifetime. Each level inspects at most six recent multiples. The only possible new start at the next round is $t+1$, which always enters.
 
-Every interval ending at $s$ contains a surviving start in its first half. Remove the suffix beginning at that start. The remaining prefix has length at most half the original length. Iterating this argument proves [Lemma 10.10 and Theorem 10.7](../LeanOCO/Chapter10/History.lean). For $m=s-r+1$ and $B\ge0$,
+For [Lemma 10.10](../LeanOCO/Chapter10/History.lean#L236), take any integer $q\ge1$. Every interval of length strictly less than $2^{q+1}$ has regret at most $q(B+\log(s)/\alpha)$ for $B\ge0$. At $q=1$ the interval has at most three rounds, so the first restart survives. For the induction step, a surviving restart in the first half covers the suffix. The remaining prefix has length less than $2^q$.
+
+For $T>2$, take $q=\lfloor\log_2 T\rfloor$. [Theorem 10.7](../LeanOCO/Chapter10/History.lean#L293) then gives
 
 $$
-R_{[r,s]}\le(1+\lfloor\log_2 m\rfloor)\left(B+\frac{\log s}{\alpha}\right),
-\qquad
-|S_t|\le6(1+\lfloor\log_2 t\rfloor).
+R_T^{\mathrm{adaptive}}(\mathrm{FLH2})\le\log_2 T\left(B+\frac{\log T}{\alpha}\right).
 $$
 
-The [per-round work bound](../LeanOCO/Chapter10/Pruning.lean) charges at most $V$ for each active learner's update and its weight arithmetic. Their total cost in any single round $t\le T$ is at most $6(1+\lfloor\log_2 T\rfloor)V$. This cost model excludes the implementation details of set maintenance. The proofs take the restarted predictions and their prefix guarantees as inputs, so the base learner is interchangeable.
+The dyadic count uses base two. The log weights use natural logarithms. [Online Newton Step](../LeanOCO/Chapter10/NewtonHistory.lean#L69) gives $B=3(1/\alpha+GD)n\log T$ for both FLH and FLH2. The proof applies the Chapter 4 leverage estimate to each prefix, including restarts lasting just one round.
+
+The [per-round work bound](../LeanOCO/Chapter10/Pruning.lean#L97) charges at most $V$ for each active learner's update and its weight arithmetic. At most $6(1+\lfloor\log_2 T\rfloor)$ copies are active at once, so their total cost is at most $6(1+\lfloor\log_2 T\rfloor)V$ per round. This cost model excludes set maintenance.
+
+## Exercises
+
+| Exercise | Verified result |
+| --- | --- |
+| 1 | [Tracking](../LeanOCO/Chapter10/Tracking.lean#L52) a comparator with at most $k-1$ changes costs at most $k$ times the adaptive regret bound. |
+| 2 | [Projected OGD](../LeanOCO/Chapter10/IntervalOGD.lean#L42) with $\eta_t=D/(G\sqrt t)$ has adaptive regret at most $3GD\sqrt T/2$. The [one-dimensional lower bound](../LeanOCO/Chapter10/IntervalOGD.lean#L115) gives the same order. [Lazy OGD](../LeanOCO/Chapter10/Switching.lean#L161) can lose $T/2$ on the second half of an even horizon. |
+| 3 | [Switching quadratic losses](../LeanOCO/Chapter10/Switching.lean#L94) give regret at least $T/24$ on the final third for the $1/t$ schedule and $T=3n$. |
+| 4 | [Fixed Share](../LeanOCO/Chapter10/Tracking.lean#L70) with $\delta=k/(2T)$ costs at most $(k/\alpha)(\log(2NT/k)+1)$ against any sequence of $k$ segments. |
+| 5 | [Horizon-free Fixed Share](../LeanOCO/Chapter10/Anytime.lean#L80) uses $\delta_t=1/(t+1)$ after round $t$. The interval cost is at most $\log(Ns)/\alpha$. |
+| 6 | [Unpruned FLH](../LeanOCO/Chapter10/History.lean#L224) gives adaptive regret at most $B+\log(T)/\alpha$. |
+| 7 | [Surviving experts](../LeanOCO/Chapter10/History.lean#L60) keep at least $t/(t+1)$ of their posterior weight. The [new expert](../LeanOCO/Chapter10/History.lean#L117) on round $t$ starts with mass at least $1/t$. |
+
+Exercise 8 asks for an empirical portfolio benchmark. The proof for ONS restarts establishes the regret guarantees. It does not measure portfolio performance.

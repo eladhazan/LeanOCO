@@ -232,8 +232,25 @@ theorem flh_regret (hα : 0 < α)
     hf ha hbase hu).trans (add_le_add le_rfl (div_le_div_of_nonneg_right
       (log_le_log (by positivity) (by exact_mod_cast hs)) hα.le))
 
-/-- Lemma 10.10, applied to Algorithm 33 with dyadic pruning.
-The multiplier depends on the interval's length, even for singletons. -/
+/-- Lemma 10.10 at any positive dyadic level q. -/
+theorem flh2_level {q : ℕ} (hq : 1 ≤ q) (hlen : s+1-r < 2^(q+1)) (hα : 0 < α) (hB : 0 ≤ B)
+    (hr : 1 ≤ r) (hrs : r ≤ s) (hs : s ≤ T)
+    (hf : ∀ t, 1 ≤ t → t ≤ T → ExpConcaveOn K α (f t))
+    (ha : ∀ t, 1 ≤ t → t ≤ T → ∀ i ∈ alive t, a t i ∈ K)
+    (hbase : RestartBound K f a T B) {u : E} (hu : u ∈ K) :
+    ∑ t ∈ Ico r (s+1), (f t (historyPlay alive α f a t) - f t u) ≤
+      q * (B + log s / α) := by
+  have hs' : 1 ≤ (s : ℝ) := by exact_mod_cast hr.trans hrs
+  have hpos := log_nonneg hs'
+  refine cover_level (by positivity) hr hrs hq hlen ?_
+  intro i j hri hij hjs hi
+  have hj : 0 < j := (hr.trans hri).trans hij
+  refine (alive_schedule.restart_interval hα (hr.trans hri) hij (hjs.trans hs) hi
+    hf ha hbase hu).trans ?_
+  exact add_le_add le_rfl (div_le_div_of_nonneg_right
+    (log_le_log (by positivity) (by exact_mod_cast hjs)) hα.le)
+
+/-- The interval-only version including singletons. -/
 theorem flh2_interval (hα : 0 < α) (hB : 0 ≤ B)
     (hr : 1 ≤ r) (hrs : r ≤ s) (hs : s ≤ T)
     (hf : ∀ t, 1 ≤ t → t ≤ T → ExpConcaveOn K α (f t))
@@ -241,15 +258,12 @@ theorem flh2_interval (hα : 0 < α) (hB : 0 ≤ B)
     (hbase : RestartBound K f a T B) {u : E} (hu : u ∈ K) :
     ∑ t ∈ Ico r (s+1), (f t (historyPlay alive α f a t) - f t u) ≤
       ((Nat.log 2 (s+1-r) : ℝ) + 1) * (B + log s / α) := by
-  have hs' : 1 ≤ (s : ℝ) := by exact_mod_cast hr.trans hrs
-  have hpos := log_nonneg hs'
-  refine cover_bound (by positivity) hr hrs ?_
-  intro i j hri hij hjs hi
-  have hj : 0 < j := (hr.trans hri).trans hij
-  refine (alive_schedule.restart_interval hα (hr.trans hri) hij (hjs.trans hs) hi
-    hf ha hbase hu).trans ?_
-  exact add_le_add le_rfl (div_le_div_of_nonneg_right
-    (log_le_log (by positivity) (by exact_mod_cast hjs)) hα.le)
+  have hlen : s+1-r < 2^(Nat.log 2 (s+1-r)+1+1) := by
+    have ht := Nat.lt_pow_succ_log_self (by decide : 1 < 2) (s+1-r)
+    rw [pow_succ]
+    omega
+  simpa only [Nat.cast_succ] using
+    flh2_level (Nat.succ_pos _) hlen hα hB hr hrs hs hf ha hbase hu
 
 /-- Theorem 10.7. The first conjunct counts simultaneous base learners.
 The second is a regret guarantee uniform over all nonempty intervals. -/
@@ -272,5 +286,33 @@ theorem flh2_regret (hα : 0 < α) (hB : 0 ≤ B)
   exact mul_le_mul (add_le_add (by exact_mod_cast hlen) le_rfl)
     (add_le_add le_rfl (div_le_div_of_nonneg_right (log_le_log (by linarith)
       (by exact_mod_cast hs)) hα.le)) (by positivity) (by positivity)
+
+/-- Theorem 10.7, with the single logarithmic factor of the revised
+statement. The dyadic count is at most log T / log 2. The weight
+potential uses the natural logarithm. -/
+theorem flh2_regret_log (hT : 2 < T) (hα : 0 < α) (hB : 0 ≤ B)
+    (hf : ∀ t, 1 ≤ t → t ≤ T → ExpConcaveOn K α (f t))
+    (ha : ∀ t, 1 ≤ t → t ≤ T → ∀ i ∈ alive t, a t i ∈ K)
+    (hbase : RestartBound K f a T B) :
+    AdaptiveLE K f (historyPlay alive α f a) T
+      ((log T / log 2) * (B + log T / α)) := by
+  have hpos : 0 < T := by omega
+  have hq : 1 ≤ Nat.log 2 T :=
+    Nat.le_log_of_pow_le (by decide) (by simpa using hT.le)
+  have hlog : (Nat.log 2 T : ℝ) ≤ log T / log 2 := by
+    have he : (2 : ℝ)^(Nat.log 2 T) ≤ T := by
+      exact_mod_cast Nat.pow_log_le_self 2 hpos.ne'
+    rw [le_div_iff₀ (log_pos (by norm_num)), ← log_pow]
+    exact log_le_log (by positivity) he
+  intro r s hr hrs hs u hu
+  have hlen : s+1-r < 2^(Nat.log 2 T + 1) :=
+    lt_of_le_of_lt (by omega : s+1-r ≤ T) (Nat.lt_pow_succ_log_self (by decide) T)
+  refine (flh2_level hq hlen hα hB hr hrs hs hf ha hbase hu).trans ?_
+  have hs' : 1 ≤ (s : ℝ) := by exact_mod_cast hr.trans hrs
+  have hls := log_nonneg hs'
+  exact mul_le_mul hlog
+    (add_le_add le_rfl (div_le_div_of_nonneg_right
+      (log_le_log (by linarith) (by exact_mod_cast hs)) hα.le))
+    (by positivity) ((Nat.cast_nonneg _).trans hlog)
 
 end LeanOCO.Chapter10

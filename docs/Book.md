@@ -185,14 +185,14 @@ The tables cover 82 numbered results, 16 definitions, one numbered example and 3
 | Lemma 10.4 | [`fixed_step`](../LeanOCO/Chapter10/FixedShare.lean#L101) | Exp-concave mixture and weight update |
 | Theorem 10.5 | [`flh_regret`](../LeanOCO/Chapter10/History.lean#L224) | Follow the Leading History with restarts |
 | Theorem 10.6 | [`simple_flh_regret`](../LeanOCO/Chapter10/FixedShare.lean#L162) | Fixed Share over all restart times |
-| Theorem 10.7 | [`flh2_regret`](../LeanOCO/Chapter10/History.lean#L256) | Pruned histories and a logarithmic number of active copies |
+| Theorem 10.7 | [`flh2_regret_log`](../LeanOCO/Chapter10/History.lean#L293) | Adaptive regret of FLH2 for T > 2 |
 | Proposition 10.8 | [`Schedule.raw_step`](../LeanOCO/Chapter10/HistoryCheck.lean#L23) | Corrected. The logarithm uses the reciprocal of the printed ratio |
 | Lemma 10.9 | [`Schedule.restart_interval`](../LeanOCO/Chapter10/History.lean#L212) | Comparison over the lifetime of a retained expert |
-| Lemma 10.10 | [`flh2_interval`](../LeanOCO/Chapter10/History.lean#L237) | Dyadic covering of an arbitrary interval |
+| Lemma 10.10 | [`flh2_level`](../LeanOCO/Chapter10/History.lean#L236) | Dyadic covering of an arbitrary interval |
 | Algorithm 30 | [`fixedPlay`](../LeanOCO/Chapter10/FixedShare.lean#L92) | Fixed Share |
 | Algorithm 31 | [`historyPlay`](../LeanOCO/Chapter10/History.lean#L133) | Follow the Leading History |
 | Algorithm 32 | [`simple_flh_regret`](../LeanOCO/Chapter10/FixedShare.lean#L162) | Simple-FLH with feasible predictions for future experts |
-| Algorithm 33 | [`flh2_regret`](../LeanOCO/Chapter10/History.lean#L256) | FLH2 with dyadic pruning |
+| Algorithm 33 | [`flh2_regret_log`](../LeanOCO/Chapter10/History.lean#L293) | FLH2 with dyadic pruning |
 
 ## Chapter 11
 

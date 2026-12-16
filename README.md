@@ -21,7 +21,7 @@ LeanOCO connects Elad Hazan’s *Introduction to Online Convex Optimization* to 
 
 The numbering follows the [second edition, arXiv v3](https://arxiv.org/abs/1909.05207v3). The [chapter notes](docs/Book.md) give the precise hypotheses, the model for each algorithm and any changes to the published statements. The index excludes exercises.
 
-**Recent proofs** in [Chapter 9](docs/Chapter09.md) cover [empirical risk minimization](LeanOCO/Chapter09/MeasureERM.lean#L84), [online-to-batch conversion](LeanOCO/Chapter09/MeasureBatch.lean#L96) and [sample compression](LeanOCO/Chapter09/MeasureCompression.lean#L135) on general probability spaces.
+**Recent proofs** in [Chapter 10](docs/Chapter10.md) cover [pruned histories](LeanOCO/Chapter10/History.lean#L293), [tracking with Fixed Share](LeanOCO/Chapter10/Tracking.lean#L70) and [adaptive regret of OGD](LeanOCO/Chapter10/IntervalOGD.lean#L42).
 
 ## Check the proofs
 

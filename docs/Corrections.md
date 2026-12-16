@@ -1,6 +1,6 @@
 # Lean verification notes
 
-**The manuscript review is complete through Chapter 9.** All issues tracked here for Chapters 1–9 have been resolved. The remaining items concern Chapters 10–13.
+**The manuscript review is complete through Chapter 10.** All issues tracked here for Chapters 1–10 have been resolved. The remaining items concern Chapters 11–13.
 
 [Resolved in the revised manuscript](#resolved-in-the-revised-manuscript) · [Outstanding issues](#outstanding-issues) · [Proof index](Book.md)
 
@@ -73,6 +73,17 @@ Numbering follows the [public PDF, arXiv v3](https://arxiv.org/pdf/1909.05207v3)
 | [Theorem 9.7 and Equation (9.2)](Chapter09.md#martingales) | Include the first increment. The two tails can have different probabilities, so apply the upper bound to each sign separately. |
 | [Definition 9.8 and Theorem 9.9](Chapter09.md#compression) | A fixed subset of $k$ positions leaves $T-k$ independent checks. The bound applies to every consistent decoding from such a subset. |
 
+### Chapter 10 · Learning in changing environments
+
+| Reference | What changed |
+| --- | --- |
+| [Theorem 10.1](Chapter10.md#dynamic-regret) | A change of comparator contributes at most $2D\lVert u_{t+1}-u_t\rVert$ to the squared-distance estimate. The initial term is $D^2$. |
+| [Definition 10.2 and Exercises 1–4](Chapter10.md#exercises) | Compare losses on each interval. A comparator on $k$ segments can change at most $k-1$ times. |
+| [Theorem 10.3 and Lemma 10.4](Chapter10.md#adaptive-regret-and-fixed-share) | The weight floor $\delta/N$ holds after mixing. The raw posterior can be arbitrarily small. |
+| [Theorems 10.5 and 10.6](Chapter10.md#follow-the-leading-history) | Each active copy predicts from its own restart. Use feasible predictions for future copies and a regret bound valid on every prefix. |
+| [Proposition 10.8 and Lemma 10.9](Chapter10.md#correction-to-proposition-108) | For a continuing expert add $\log(t/(t-1))$ to the change in log posterior. The sum telescopes to the cost $\log(s)/\alpha$ for restart $r$. |
+| [Theorem 10.7 and Lemma 10.10](Chapter10.md#interval-and-resource-bounds) | Induction starts with intervals of up to three rounds. For $T>2$ the regret multiplier is $\log_2 T$. |
+
 ## Outstanding issues
 
 ### Statements and algorithms
@@ -85,12 +96,6 @@ These three examples affect an algorithm, a bound or a reduction. Each link lead
 | [Theorem 13.4 and Lemma 13.6](Chapter13.md#the-characterization-and-its-hypotheses) · Approachability | For $U(x,y)=(x-y)^2$ on $[0,1]$, each $y$ admits a zero payoff at $x=y$. Yet choosing the farther endpoint against a causal strategy forces payoff at least $1/4$ every round. | State the payoff assumptions for the generalized game. Continuous, separately affine payoffs suffice on compact convex action sets. |
 | [Lemma 13.8 and the proof of Theorem 13.9](Chapter13.md#the-reverse-reduction) · Reduction to OCO | On $K=[2,3]$, the uncentered construction gives regret 1 where the diameter estimate gives at most 0.9. | Center the construction at a feasible point or use a radius bound. |
 
-### Local correction
-
-| Reference | Example and proposed revision |
-| --- | --- |
-| [Proposition 10.8](Chapter10.md#correction-to-proposition-108) | With zero losses, the printed right side is negative on round two. For a continuing expert add $\log(t/(t-1))$ to the change in log posterior. |
-
 ### Open question
 
 **[Theorem 12.4](Chapter12.md#theorem-124-with-a-revised-radius).** Does the printed radius $\delta=D/\sqrt{\gamma N}$ give the claimed regret bound? The current proof loses a factor $1/\sqrt{\gamma}$ in the smoothness term. Lean verifies the desired dependence on $\gamma$ with $\delta=2D/(\gamma\sqrt N)$. The counterexample to Lemma 12.3 does not settle Theorem 12.4.
@@ -99,6 +104,5 @@ These three examples affect an algorithm, a bound or a reduction. Each link lead
 
 | Reference | Point to check during revision |
 | --- | --- |
-| [Theorem 10.3](Chapter10.md#adaptive-regret-and-fixed-share) | Apply the probability floor after mixing. The raw posterior can be arbitrarily small. |
 | [Algorithms 34–35](Chapter11.md) | Accept weak error equal to $1/2-\gamma$. If AdaBoost obtains zero error, return the classifier before taking a logarithm. |
 | [Algorithm 37](Chapter13.md#the-forward-reduction) | Choose the direction from past losses, play its response, then form the current loss from the observed payoff. |

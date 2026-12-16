@@ -221,6 +221,11 @@ run_cmd do
 #print axioms LeanOCO.Chapter10.flh_regret
 #print axioms LeanOCO.Chapter10.simple_flh_regret
 #print axioms LeanOCO.Chapter10.flh2_regret
+#print axioms LeanOCO.Chapter10.cover_level
+#print axioms LeanOCO.Chapter10.flh2_level
+#print axioms LeanOCO.Chapter10.flh2_regret_log
+#print axioms LeanOCO.Chapter10.ons_prefix
+#print axioms LeanOCO.Chapter10.ons_histories
 #print axioms LeanOCO.Chapter10.Schedule.raw_step
 #print axioms LeanOCO.Chapter10.printed_ratio_counterexample
 #print axioms LeanOCO.Chapter10.Schedule.restart_interval
@@ -228,6 +233,14 @@ run_cmd do
 #print axioms LeanOCO.Chapter10.alive_card
 #print axioms LeanOCO.Chapter10.alive_cover
 #print axioms LeanOCO.Chapter10.flh2_work
+#print axioms LeanOCO.Chapter10.AdaptiveLE.tracking
+#print axioms LeanOCO.Chapter10.fixed_tracking
+#print axioms LeanOCO.Chapter10.anytime_interval
+#print axioms LeanOCO.Chapter10.ogd_adaptive
+#print axioms LeanOCO.Chapter10.adaptive_sign_lower_bound
+#print axioms LeanOCO.Chapter10.Switching.strong_support
+#print axioms LeanOCO.Chapter10.Switching.strong_ogd_lower
+#print axioms LeanOCO.Chapter10.Switching.lazy_ogd_lower
 
 #print axioms LeanOCO.Chapter11.Policy.algorithm34
 #print axioms LeanOCO.Chapter11.Policy.margin
