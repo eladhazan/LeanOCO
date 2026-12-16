@@ -12,7 +12,7 @@ $$
 v^\top H(x)v\ge \alpha\langle g(x),v\rangle^2
 $$
 
-for every $x$ and $v$. The regret proof uses a separate result on the feasible chord. It applies even at a boundary point $x_t$ if the directional derivative is represented by $g_t$. Given $2\gamma\le\alpha$ and $2\gamma GD\le1$, Lemma 4.3 yields
+for every $x$ and $v$. The regret proof uses a separate result on the feasible chord. It suffices that $g_t$ be a subgradient on $K$, including at a boundary point. The proof of `ExpConcaveOn.tangent_of_subgradient` bounds the chord of the exponential transform by the exponential of the supporting affine function. They agree at the current play, so comparison of their slopes gives the tangent bound. The derivative version remains available. Given $2\gamma\le\alpha$ and $2\gamma GD\le1$, Lemma 4.3 yields
 
 $$
 f_t(x_t)-f_t(u)\le \langle g_t,x_t-u\rangle
@@ -33,7 +33,7 @@ $$
 
 [WeightedProjection.lean](../LeanOCO/Chapter04/WeightedProjection.lean) proves the Pythagorean inequality directly from the constrained minimum, including for singular positive semidefinite forms. This also supplies the one-step estimate for full-matrix AdaGrad.
 
-**Lemma 4.6.** The rank-one change in squared distance is exactly $\langle g_t,x_t-u\rangle^2$. The curvature term in Lemma 4.3 cancels it, leaving
+**Lemma 4.6.** The bounds for online Newton step have versions with suffix `_of_subgradient` that need only the supporting inequality at each play. The rank-one change in squared distance is exactly $\langle g_t,x_t-u\rangle^2$. The curvature term in Lemma 4.3 cancels it, leaving
 
 $$
 2\gamma R_T(u)\le \gamma^2\varepsilon\lVert x_1-u\rVert^2

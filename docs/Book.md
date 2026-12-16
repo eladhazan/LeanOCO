@@ -65,11 +65,11 @@ The tables cover 82 numbered mathematical results, 16 definitions, one numbered 
 | Book item | Lean declaration | What it covers |
 | --- | --- | --- |
 | Definition 4.1 | [`ExpConcaveOn`](../LeanOCO/Chapter04/ExpConcave.lean#L58) | Exponential concavity |
-| Lemma 4.2 | [`expConcave_iff_hessian`](../LeanOCO/Chapter04/ExpConcave.lean#L152) | Directional Hessian characterization |
-| Lemma 4.3 | [`expConcave_lower`](../LeanOCO/Chapter04/ExpConcave.lean#L81) | Quadratic lower bound |
+| Lemma 4.2 | [`expConcave_iff_hessian`](../LeanOCO/Chapter04/ExpConcave.lean#L225) | Directional Hessian characterization |
+| Lemma 4.3 | [`expConcave_lower_of_subgradient`](../LeanOCO/Chapter04/ExpConcave.lean#L167) | Quadratic lower bound for a chosen subgradient |
 | Theorem 4.4 | [`ewoo_regret_best`](../LeanOCO/Chapter04/EWOO.lean#L130) | Positive-volume convex body, at least two rounds |
-| Theorem 4.5 | [`IsONSRun.regret_le_best`](../LeanOCO/Chapter04/NewtonBound.lean#L137) | Online Newton step, at least four rounds for this coefficient |
-| Lemma 4.6 | [`IsONSRun.regret_le_leverage`](../LeanOCO/Chapter04/NewtonBound.lean#L87) | Regret in terms of leverage scores |
+| Theorem 4.5 | [`IsONSRun.regret_le_best_of_subgradient`](../LeanOCO/Chapter04/NewtonBound.lean#L139) | Online Newton step, at least four rounds for this coefficient |
+| Lemma 4.6 | [`IsONSRun.regret_le_leverage_of_subgradient`](../LeanOCO/Chapter04/NewtonBound.lean#L89) | Regret in terms of leverage scores |
 | Lemma 4.7 | [`trace_sub_le_logdet`](../LeanOCO/Chapter04/LogDet.lean#L50) | Matrix log-determinant inequality |
 | Algorithm 11 | [`ewoo`](../LeanOCO/Chapter04/EWOO.lean#L80) | Exponentially weighted online optimization |
 | Algorithm 12 | [`ons`](../LeanOCO/Chapter04/Newton.lean#L26) | Online Newton step |

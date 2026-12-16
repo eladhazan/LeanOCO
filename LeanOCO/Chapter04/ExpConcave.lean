@@ -13,8 +13,8 @@ public import Mathlib.Data.Matrix.Mul
 # Exp-concavity and curvature along the gradient
 
 Definition 4.1 and Lemmas 4.2–4.3 of Hazan, *Introduction to Online Convex
-Optimization*, §4.2 (arXiv:1909.05207v3). Only the directional derivative
-from the current play towards a comparator is used in the regret estimate.
+Optimization*, §4.2 (arXiv:1909.05207v3). The lower bound holds both for a supporting
+subgradient on the domain and for a derivative along a comparison chord.
 -/
 
 @[expose] public section
@@ -76,10 +76,66 @@ theorem ExpConcaveOn.tangent (hc : ExpConcaveOn K α f) (hy : y ∈ K) (hx : x �
   simp only [dotProduct_sub, neg_mul]
   linarith only [hs]
 
-/-- Lemma 4.3. Convexity of exp between zero and the tangent bound
-rescales the curvature parameter from α to 2γ. -/
-theorem expConcave_lower (hc : ExpConcaveOn K α f) (hy : y ∈ K) (hx : x ∈ K)
-    (hd : HasDerivAt (fun t : ℝ => f (y + t • (x - y))) (g ⬝ᵥ (x - y)) 0)
+open Filter Topology
+
+/-- A supporting subgradient of the loss gives a supporting plane from above
+for its exponential transform. This includes nonsmooth boundary points. -/
+theorem ExpConcaveOn.tangent_of_subgradient (hc : ExpConcaveOn K α f)
+    (hy : y ∈ K) (hx : x ∈ K) (ha : 0 < α)
+    (hs : ∀ z ∈ K, f y + g ⬝ᵥ (z - y) ≤ f z) :
+    Real.exp (α * (f y - f x)) ≤ 1 - α * (g ⬝ᵥ (x - y)) := by
+  let w := Real.exp (α * (f y - f x))
+  let q := α * (g ⬝ᵥ (x - y))
+  have hw : 0 < w := Real.exp_pos _
+  -- The chord lies below the exponential of the supporting affine function.
+  have chord (t : ℝ) (ht : t ∈ Set.Ioo (0 : ℝ) 1) :
+      (1 - t) + t * w ≤ Real.exp (-(t * q)) := by
+    have hz := hc.1 hy hx (sub_nonneg.mpr ht.2.le) ht.1.le (by ring)
+    have hlo := hc.2 hy hx (sub_nonneg.mpr ht.2.le) ht.1.le (by ring)
+    have hsup := hs _ hz
+    rw [show (1 - t) • y + t • x - y = t • (x - y) by
+      rw [sub_smul, one_smul, smul_sub]
+      abel, dotProduct_smul, smul_eq_mul] at hsup
+    simp only [smul_eq_mul] at hlo
+    have he : Real.exp (-α * f y) * w = Real.exp (-α * f x) := by
+      unfold w
+      rw [← Real.exp_add]
+      congr 1
+      ring
+    apply le_of_mul_le_mul_left _ (Real.exp_pos (-α * f y))
+    rw [mul_add, mul_left_comm _ t w, he, mul_comm _ (1 - t), ← Real.exp_add]
+    refine hlo.trans (Real.exp_le_exp.mpr ?_)
+    unfold q
+    linarith only [mul_le_mul_of_nonneg_left hsup ha.le]
+  -- Compare slopes at zero using 1 + tq ≤ exp (tq).
+  have hlim : Tendsto (fun t : ℝ => t * ((1 - w) * q)) (𝓝[>] 0) (𝓝 0) := by
+    have h : Tendsto (fun t : ℝ => t) (𝓝[>] 0) (𝓝 0) := nhdsWithin_le_nhds
+    simpa using h.mul_const ((1 - w) * q)
+  change w ≤ 1 - q
+  suffices w - 1 + q ≤ 0 by linarith only [this]
+  apply ge_of_tendsto hlim
+  filter_upwards [Ioo_mem_nhdsGT (zero_lt_one : (0 : ℝ) < 1)] with t ht
+  have hnon : 0 ≤ (1 - t) + t * w :=
+    add_nonneg (sub_nonneg.mpr ht.2.le) (mul_nonneg ht.1.le hw.le)
+  have hprod : ((1 - t) + t * w) * (t * q + 1) ≤ 1 := by
+    refine (mul_le_mul_of_nonneg_left (Real.add_one_le_exp (t * q)) hnon).trans ?_
+    refine (mul_le_mul_of_nonneg_right (chord t ht) (Real.exp_pos _).le).trans_eq ?_
+    rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
+  apply le_of_mul_le_mul_left _ ht.1
+  linarith only [hprod]
+
+/-- A derivative along a feasible chord supplies the supporting inequality. -/
+theorem ExpConcaveOn.support_of_deriv (hc : ExpConcaveOn K α f)
+    (hy : y ∈ K) (hx : x ∈ K) (ha : 0 < α)
+    (hd : HasDerivAt (fun t : ℝ => f (y + t • (x - y))) (g ⬝ᵥ (x - y)) 0) :
+    f y + g ⬝ᵥ (x - y) ≤ f x := by
+  have h := (Real.add_one_le_exp _).trans (hc.tangent hy hx hd)
+  apply le_of_mul_le_mul_left _ ha
+  linarith only [h]
+
+/-- Rescale the exponential bound to 2γ and apply the logarithm estimate. -/
+private theorem lower_of_tangent
+    (htan : Real.exp (α * (f y - f x)) ≤ 1 - α * (g ⬝ᵥ (x - y)))
     (hb : |g ⬝ᵥ (x - y)| ≤ G * D) (hγ : 0 < γ) (ha : 2 * γ ≤ α)
     (hscale : 2 * γ * (G * D) ≤ 1) :
     f y - f x ≤ g ⬝ᵥ (y - x) - γ / 2 * (g ⬝ᵥ (y - x)) ^ 2 := by
@@ -94,7 +150,7 @@ theorem expConcave_lower (hc : ExpConcaveOn K α f) (hy : y ∈ K) (hx : x ∈ K
     rw [smul_eq_mul, smul_eq_mul, mul_zero, add_zero, ← mul_assoc,
       show r * α = 2 * γ from div_mul_cancel₀ _ hα.ne', smul_eq_mul, smul_eq_mul,
       Real.exp_zero, mul_one] at hv
-    refine hv.trans ((add_le_add (mul_le_mul_of_nonneg_left (hc.tangent hy hx hd) hr) le_rfl).trans_eq ?_)
+    refine hv.trans ((add_le_add (mul_le_mul_of_nonneg_left htan hr) le_rfl).trans_eq ?_)
     unfold r
     field_simp
     ring
@@ -106,6 +162,23 @@ theorem expConcave_lower (hc : ExpConcaveOn K α f) (hy : y ∈ K) (hx : x ∈ K
   rw [← neg_sub x y, dotProduct_neg]
   apply le_of_mul_le_mul_left _ hp
   linarith only [hlog]
+
+/-- Lemma 4.3 for any chosen subgradient on the feasible set. -/
+theorem expConcave_lower_of_subgradient (hc : ExpConcaveOn K α f) (hy : y ∈ K) (hx : x ∈ K)
+    (hs : ∀ z ∈ K, f y + g ⬝ᵥ (z - y) ≤ f z)
+    (hb : |g ⬝ᵥ (x - y)| ≤ G * D) (hγ : 0 < γ) (ha : 2 * γ ≤ α)
+    (hscale : 2 * γ * (G * D) ≤ 1) :
+    f y - f x ≤ g ⬝ᵥ (y - x) - γ / 2 * (g ⬝ᵥ (y - x)) ^ 2 :=
+  lower_of_tangent (hc.tangent_of_subgradient hy hx
+    (lt_of_lt_of_le (by positivity : 0 < 2 * γ) ha) hs) hb hγ ha hscale
+
+/-- Lemma 4.3 when only the derivative toward the comparator is known. -/
+theorem expConcave_lower (hc : ExpConcaveOn K α f) (hy : y ∈ K) (hx : x ∈ K)
+    (hd : HasDerivAt (fun t : ℝ => f (y + t • (x - y))) (g ⬝ᵥ (x - y)) 0)
+    (hb : |g ⬝ᵥ (x - y)| ≤ G * D) (hγ : 0 < γ) (ha : 2 * γ ≤ α)
+    (hscale : 2 * γ * (G * D) ≤ 1) :
+    f y - f x ≤ g ⬝ᵥ (y - x) - γ / 2 * (g ⬝ᵥ (y - x)) ^ 2 :=
+  lower_of_tangent (hc.tangent hy hx hd) hb hγ ha hscale
 
 /-- On an open interval the sign of the second derivative of the transformed
 function is exactly the required scalar curvature condition. -/

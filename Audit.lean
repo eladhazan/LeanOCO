@@ -50,10 +50,14 @@ run_cmd do
 #print axioms LeanOCO.Chapter03.SVM.expected_bound
 
 #print axioms LeanOCO.Chapter04.expConcave_iff_hessian
+#print axioms LeanOCO.Chapter04.ExpConcaveOn.tangent_of_subgradient
 #print axioms LeanOCO.Chapter04.expConcave_lower
+#print axioms LeanOCO.Chapter04.expConcave_lower_of_subgradient
 #print axioms LeanOCO.Chapter04.trace_sub_le_logdet
 #print axioms LeanOCO.Chapter04.IsONSRun.regret_le_data
+#print axioms LeanOCO.Chapter04.IsONSRun.regret_le_data_of_subgradient
 #print axioms LeanOCO.Chapter04.IsONSRun.regret_le_best
+#print axioms LeanOCO.Chapter04.IsONSRun.regret_le_best_of_subgradient
 #print axioms LeanOCO.Chapter04.ewoo_regret_best
 
 #print axioms LeanOCO.Chapter05.IsRFTLRun.regret_le_hessian
