@@ -126,25 +126,31 @@ theorem alive_cover {r t : ℕ} (hr : 1 ≤ r) (hrt : r ≤ t) :
   have hage : t ≤ i + 4*d + 1 := by omega
   exact ⟨i, mem_alive.mpr ⟨by omega,by omega,k,dvd_mul_left _ _,hage⟩, hi, by omega⟩
 
-/-- Lemma 10.10. A suffix bound for each surviving expert gives a
-logarithmic interval bound. The proof splits off a nonempty suffix and
-recurs on the shorter prefix, allowing that prefix to be empty. -/
-theorem cover_bound {s r : ℕ} {a : ℕ → ℝ} {M : ℝ} (hM : 0 ≤ M)
-    (hr : 1 ≤ r) (hrs : r ≤ s)
+/-- Lemma 10.10. All intervals shorter than 2^(q+1) have the
+same bound qM. The initial level q = 1 covers up to three rounds
+because even the shortest lifetime exceeds two. -/
+theorem cover_level {s r q : ℕ} {a : ℕ → ℝ} {M : ℝ} (hM : 0 ≤ M)
+    (hr : 1 ≤ r) (hrs : r ≤ s) (hq : 1 ≤ q) (hlen : s+1-r < 2^(q+1))
     (h : ∀ i j, r ≤ i → i ≤ j → j ≤ s → i ∈ alive j →
       ∑ t ∈ Ico i (j+1), a t ≤ M) :
-    ∑ t ∈ Ico r (s+1), a t ≤ ((Nat.log 2 (s+1-r) : ℝ) + 1) * M := by
-  suffices hh : ∀ k j : ℕ, j ≤ s+1 → r ≤ j → j-r < 2^k →
-      ∑ t ∈ Ico r j, a t ≤ k*M by
-    simpa only [Nat.cast_add, Nat.cast_one] using
-      hh (Nat.log 2 (s+1-r) + 1) (s+1) le_rfl (by omega)
-        (Nat.lt_pow_succ_log_self (by decide) _)
+    ∑ t ∈ Ico r (s+1), a t ≤ q*M := by
+  suffices hh : ∀ k j : ℕ, j ≤ s+1 → r ≤ j → j-r < 2^(k+1+1) →
+      ∑ t ∈ Ico r j, a t ≤ ((k+1 : ℕ) : ℝ)*M by
+    obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show q ≠ 0 by omega)
+    exact hh k (s+1) le_rfl (by omega) hlen
   intro k
   induction k with
   | zero =>
-    intro j _ hj hk
-    have : j = r := by rw [pow_zero] at hk; omega
-    simp [this]
+    intro j hj hrj hk
+    norm_num at hk
+    by_cases he : j = r
+    · rw [he, Ico_self, sum_empty]
+      positivity
+    have hi : r ∈ alive (j-1) :=
+      mem_alive.mpr ⟨hr,by omega,0,by simp,by norm_num; omega⟩
+    have hb := h r (j-1) le_rfl (by omega) (by omega) hi
+    rw [Nat.sub_add_cancel (by omega : 1 ≤ j)] at hb
+    simpa using hb
   | succ k ih =>
     intro j hj hrj hk
     by_cases he : j = r
@@ -158,5 +164,19 @@ theorem cover_bound {s r : ℕ} {a : ℕ → ℝ} {M : ℝ} (hM : 0 ≤ M)
     rw [Nat.sub_add_cancel (by omega : 1 ≤ j)] at hq
     rw [← sum_Ico_consecutive a hri (by omega : i ≤ j), Nat.cast_succ, add_mul, one_mul]
     exact add_le_add hp hq
+
+/-- A bound stated just in terms of the interval length, including
+a singleton. The level bound is sharper for lengths of at least two. -/
+theorem cover_bound {s r : ℕ} {a : ℕ → ℝ} {M : ℝ} (hM : 0 ≤ M)
+    (hr : 1 ≤ r) (hrs : r ≤ s)
+    (h : ∀ i j, r ≤ i → i ≤ j → j ≤ s → i ∈ alive j →
+      ∑ t ∈ Ico i (j+1), a t ≤ M) :
+    ∑ t ∈ Ico r (s+1), a t ≤ ((Nat.log 2 (s+1-r) : ℝ) + 1) * M := by
+  have hlen : s+1-r < 2^(Nat.log 2 (s+1-r)+1+1) := by
+    have ht := Nat.lt_pow_succ_log_self (by decide : 1 < 2) (s+1-r)
+    rw [pow_succ]
+    omega
+  simpa only [Nat.cast_add, Nat.cast_one] using
+    cover_level hM hr hrs (Nat.succ_pos _) hlen h
 
 end LeanOCO.Chapter10

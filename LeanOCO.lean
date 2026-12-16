@@ -57,6 +57,10 @@ public import LeanOCO.Chapter09.Rectangle
 public import LeanOCO.Chapter10.Dynamic
 public import LeanOCO.Chapter10.FixedShare
 public import LeanOCO.Chapter10.HistoryCheck
+public import LeanOCO.Chapter10.Anytime
+public import LeanOCO.Chapter10.IntervalOGD
+public import LeanOCO.Chapter10.Switching
+public import LeanOCO.Chapter10.Tracking
 public import LeanOCO.Chapter11.AdaBoost
 public import LeanOCO.Chapter11.Strong
 public import LeanOCO.Chapter12.Boost
