@@ -1,6 +1,6 @@
 # Proof guide and related work
 
-Numbering follows Elad Hazan, [*Introduction to Online Convex Optimization*, second edition, arXiv:1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=5). See the [complete numbered index](Book.md) for all 13 chapters. This guide gives additional proof components for Chapters 2–8 and pointers to related work. A link to an external module identifies a candidate for reuse. Its hypotheses, constants and quantifiers still need comparison with the book before it can count toward LeanOCO coverage.
+Numbering follows Elad Hazan, [*Introduction to Online Convex Optimization*, second edition, arXiv:1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=5). See the [complete numbered index](Book.md) for all 13 chapters. This guide gives additional proof components for Chapters 2–9 and pointers to related work. A link to an external module identifies a candidate for reuse. Its hypotheses, constants and quantifiers still need comparison with the book before it can count toward LeanOCO coverage.
 
 The [verification notes](Corrections.md) separate [resolved changes](Corrections.md#resolved-in-the-revised-manuscript) from [outstanding issues](Corrections.md#outstanding-issues). Numbering follows arXiv v3.
 
@@ -110,6 +110,10 @@ The objective uses the full squared norm. Its quadratic remainder is $\sigma_t^2
 ## Games, duality and regret · Chapter 8
 
 The [Chapter 8 notes](Chapter08.md) give the proof of LP duality, the minimax argument, and all five exercises. The [revised Algorithm 28](../LeanOCO/Chapter08/Algorithm.lean#L81) uses the learning rate of Corollary 5.7 with arbitrary mixed best responses. The [alternative analysis](../LeanOCO/Chapter08/Game.lean#L206) gives a sharper bound with a different learning rate.
+
+## Learning theory and generalization · Chapter 9
+
+The [Chapter 9 notes](Chapter09.md) cover all seven exercises and four proofs on general probability spaces. [Empirical risk minimization](Chapter09.md#finite-classes-and-pac-learning) uses a uniform bound over a finite class. [Online-to-batch conversion](Chapter09.md#online-to-batch) applies [Azuma’s inequality](Chapter09.md#martingales) separately to the learner and the comparator. For [sample compression](Chapter09.md#compression), fixing $k$ positions leaves $T-k$ independent tests.
 
 ## Chapter map
 

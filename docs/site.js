@@ -63,7 +63,11 @@
     "Theorem 5.12": "adagrad adaptive gradient sharp coefficient",
     "Theorem 6.9": "flaxman kalai mcmahan",
     "Theorem 7.3": "frank wolfe online ocg ocg_regret",
-    "Algorithm 27": "frank wolfe online ocg"
+    "Algorithm 27": "frank wolfe online ocg",
+    "Theorem 9.4": "empirical risk minimization agnostic pac sample complexity",
+    "Theorem 9.5": "online to batch conversion martingale regret",
+    "Theorem 9.7": "azuma hoeffding inequality martingale concentration",
+    "Theorem 9.9": "sample compression generalization bound"
   };
   function makeChapter(chapter) {
     const group = element("details");

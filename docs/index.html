@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="site.css?v=72cad6af">
   <link rel="stylesheet" href="adagrad.css">
   <script defer src="catalog.js"></script>
-  <script defer src="site.js?v=86fe33c"></script>
+  <script defer src="site.js?v=ef60d3a3"></script>
   <script defer src="adagrad.js?v=86fe33c"></script>
 </head>
 <body id="top">
@@ -120,18 +120,18 @@
           </div>
         </article>
         <div class="recent">
-          <h3 class="kicker">Recent proofs</h3>
+          <h3 class="kicker">Recent proofs · Chapter 9</h3>
           <div>
-            <a href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter02/Descent.lean#L311">Regularized descent</a>
-            <p>Lemma 2.7 uses contraction to bound the error for <i>T</i> ≥ 2.</p>
+            <a href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter09/MeasureERM.lean#L84">Empirical risk minimization</a>
+            <p>Theorem 9.4 bounds the excess risk of any empirical minimizer over a finite class.</p>
           </div>
           <div>
-            <a href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter03/MeasureSGD.lean#L95">Stochastic gradient descent</a>
-            <p>Theorem 3.4 allows general probability spaces under the stated integrability conditions.</p>
+            <a href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter09/MeasureBatch.lean#L96">Online-to-batch conversion</a>
+            <p>Theorem 9.5 uses two martingales to turn a regret guarantee into a bound on population risk.</p>
           </div>
           <div>
-            <a href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter04/NewtonBound.lean#L139">Online Newton step</a>
-            <p>Theorem 4.5 uses bounded subgradients, including at the boundary.</p>
+            <a href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter09/MeasureCompression.lean#L135">Sample compression</a>
+            <p>In Theorem 9.9, fixing <i>k</i> sample positions leaves <i>T</i> − <i>k</i> independent examples to test the predictor.</p>
           </div>
         </div>
       </div>
@@ -142,7 +142,7 @@
         <h2 id="proof-title">Proof index</h2>
         <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/docs/Corrections.md">Verification notes</a>
       </div>
-      <p>Numbering follows <a href="https://arxiv.org/abs/1909.05207v3">arXiv v3</a>. Select a chapter to see the Lean declarations and proof notes. The verification notes distinguish changes in the revised manuscript from outstanding issues.</p>
+      <p>Numbering follows <a href="https://arxiv.org/abs/1909.05207v3">arXiv v3</a>. Select a chapter to see the Lean declarations and proof notes. The revised manuscript resolves all tracked issues through Chapter 9. See <a href="https://github.com/eladhazan/LeanOCO/blob/main/docs/Corrections.md#outstanding-issues">outstanding issues in Chapters 10–13</a>.</p>
       <div class="search" hidden>
         <label for="search" class="sr">Search by topic, number or Lean declaration</label>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -162,7 +162,7 @@
       <div class="wrap split">
         <div>
           <h2>Check the proofs</h2>
-          <p>The <a href="https://github.com/eladhazan/LeanOCO/actions/runs/49831590834/job/153540736408">December 16, 2026 build</a> used <a href="https://github.com/eladhazan/LeanOCO/blob/main/lean-toolchain">Lean 4.35.0</a> and audited <strong>1,316 public theorems</strong>, including the lemmas used to prove the book’s results.</p>
+          <p>The <a href="https://github.com/eladhazan/LeanOCO/actions/runs/49889202757/job/153745295383">December 16, 2026 build</a> used <a href="https://github.com/eladhazan/LeanOCO/blob/main/lean-toolchain">Lean 4.35.0</a> and audited <strong>1,360 public theorems</strong>, including the lemmas used to prove the book’s results.</p>
           <p>Install <a href="https://lean-lang.org/install/">Lean via elan</a>, Git and Bash. The script builds the project, audits the axioms of every public LeanOCO theorem and replays the modules in Lean’s kernel.</p>
           <div class="links">
             <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/Audit.lean">Axiom audit</a>

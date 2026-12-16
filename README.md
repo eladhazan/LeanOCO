@@ -21,7 +21,7 @@ LeanOCO connects Elad Hazan’s *Introduction to Online Convex Optimization* to 
 
 The numbering follows the [second edition, arXiv v3](https://arxiv.org/abs/1909.05207v3). The [chapter notes](docs/Book.md) give the precise hypotheses, the model for each algorithm and any changes to the published statements. The index excludes exercises.
 
-**Recent proofs** include [regularized descent by contraction](LeanOCO/Chapter02/Descent.lean#L311), a [lower bound for randomized learners](LeanOCO/Chapter03/MeasureLowerBound.lean#L61), [SGD on general probability spaces](LeanOCO/Chapter03/MeasureSGD.lean#L95) and [online Newton step with subgradients](LeanOCO/Chapter04/NewtonBound.lean#L139).
+**Recent proofs** in [Chapter 9](docs/Chapter09.md) cover [empirical risk minimization](LeanOCO/Chapter09/MeasureERM.lean#L84), [online-to-batch conversion](LeanOCO/Chapter09/MeasureBatch.lean#L96) and [sample compression](LeanOCO/Chapter09/MeasureCompression.lean#L135) on general probability spaces.
 
 ## Check the proofs
 
