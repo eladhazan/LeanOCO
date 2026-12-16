@@ -48,6 +48,10 @@ public import LeanOCO.Chapter09.Compression
 public import LeanOCO.Chapter09.Exercises
 public import LeanOCO.Chapter09.MeasureAzuma
 public import LeanOCO.Chapter09.Hinge
+public import LeanOCO.Chapter09.Hyperplane
+public import LeanOCO.Chapter09.MeasureBatch
+public import LeanOCO.Chapter09.MeasureCompression
+public import LeanOCO.Chapter09.MeasureERM
 public import LeanOCO.Chapter09.RandomIterate
 public import LeanOCO.Chapter09.Rectangle
 public import LeanOCO.Chapter10.Dynamic
