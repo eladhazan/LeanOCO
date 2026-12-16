@@ -98,7 +98,7 @@ Numbering follows the [public PDF, arXiv v3](https://arxiv.org/pdf/1909.05207v3)
 | --- | --- |
 | [Definition 12.1 and Algorithm 36](Chapter12.md#from-a-weak-learner-to-a-mixture-of-policies) | The binary loss is negative correlation. The weak guarantee includes $\gamma=1$, and the algorithm divides linear feedback by $2GD$ to give it range at most one. |
 | [Lemma 12.3](Chapter12.md#ball-smoothing-and-the-projection-step) | The penalized loss introduced in §12.2.1 is $2G$-Lipschitz. Smoothing changes its value on $K$ by at most $2G\delta$, and the smoothed value at any point bounds the original loss of its projection. |
-| [Theorem 12.4](Chapter12.md#theorem-124-with-a-revised-radius) | Taking $\delta=D/(\gamma\sqrt N)$ gives regret at most $6dGDT/(\gamma\sqrt N)+2GD R/\gamma$. |
+| [Theorem 12.4](Chapter12.md#theorem-124-with-a-revised-radius) | The revised radius $\delta=D/(\gamma\sqrt N)$ gives regret at most $6dGDT/(\gamma\sqrt N)+2GD R/\gamma$. For fixed contexts and losses, the [expected regret bound](../LeanOCO/Chapter12/Product.lean#L133) uses independent copies, each with a guarantee for fixed sequences of linear losses. |
 
 ## Outstanding issues
 

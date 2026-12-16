@@ -79,7 +79,12 @@
     "Definition 11.1": "weak learner weak learning realizable classification",
     "Theorem 11.2": "strict majority vote margin weak learner",
     "Algorithm 34": "oco eg exponential weights sample compression confidence amplification unweighted majority vote",
-    "Algorithm 35": "ada boost weighted majority vote exponential reweighting"
+    "Algorithm 35": "ada boost weighted majority vote exponential reweighting",
+    "§12.2.1": "single weak learner one call per round adaptive linear feedback subgradient projection",
+    "§12.2.2": "two experts sampled hedge randomized fixed sequence feedback absolute loss",
+    "Lemma 12.3": "ball smoothing error distance penalty projection",
+    "Theorem 12.4": "smoothing radius randomized expected regret independent copies",
+    "Algorithm 36": "frank wolfe independent copies weak online learners"
   };
   function makeChapter(chapter) {
     const group = element("details");

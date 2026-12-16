@@ -2,6 +2,8 @@
 
 [Chapter 12, pp. 195–205](https://arxiv.org/pdf/1909.05207v3#page=217) · [Weak learners](../LeanOCO/Chapter12/Weak.lean) · [Smooth regret](../LeanOCO/Chapter12/Regret.lean) · [Extension](../LeanOCO/Chapter12/Extension.lean) · [Algorithm 36](../LeanOCO/Chapter12/Boost.lean) · [Moreau smoothing](../LeanOCO/Chapter12/Moreau.lean)
 
+The revised manuscript adds [one-call boosting](#boosting-with-a-single-weak-learner) and a [two-expert example](#two-experts-and-independent-copies) in §§12.2.1–12.2.2. Theorem and algorithm numbers follow arXiv v3.
+
 ## From a weak learner to a mixture of policies
 
 For binary predictions the loss is $-y_t h(a_t)$, so minimizing loss maximizes correlation. Allowing $y_t\in[-1,1]$ accommodates linear feedback of varying magnitude.
@@ -17,13 +19,15 @@ f_t(\Pi_K z_t)-f_t(h(a_t))\le \frac{2GD}{\gamma}
   \big(\ell_t(w_t)-\gamma\ell_t(h(a_t))\big).
 $$
 
-**The timing matters.** We choose $\ell_t$ after seeing $w_t$. The [one-call theorem](../LeanOCO/Chapter12/OneCall.lean) applies the weak guarantee to this realized sequence, giving regret at most $2GDR/\gamma$. A deterministic learner with the guarantee for every sequence suffices. The Lean proof permits an arbitrary baseline, proves causality and allows any valid subgradient. It also constructs a subgradient using the Moreau results from Exercise 3. The algorithm itself needs no smoothing.
+**The timing matters.** We choose $\ell_t$ after seeing $w_t$. The [one-call theorem](../LeanOCO/Chapter12/OneCall.lean#L153) applies the weak guarantee to this realized sequence, giving regret at most $2GDR/\gamma$. A deterministic learner with the guarantee for every sequence suffices. The Lean proof permits an arbitrary baseline, proves causality and allows any valid subgradient. It also constructs a subgradient using the Moreau results from Exercise 3. The algorithm itself needs no smoothing.
 
 ## Two experts and independent copies
 
-For §12.2.2, [sampled Hedge](../LeanOCO/Chapter12/SampledHedge.lean) draws one of the two signs and updates both experts' weights. For each fixed sequence of unit-range linear losses the Chapter 1 bound gives expected regret at most $2\sqrt T$. Shifting both costs by $1/2$ preserves the weights after normalization.
+For §12.2.2, [sampled Hedge](../LeanOCO/Chapter12/SampledHedge.lean#L86) draws one of the two signs and updates both experts' weights. For each fixed sequence of unit-range linear losses the Chapter 1 bound gives expected regret at most $2\sqrt T$. Shifting both costs by $1/2$ preserves the weights after normalization.
 
-Take $\gamma=1$ and $f_t(x)=|x|$. The [two-expert example](../LeanOCO/Chapter12/TwoExperts.lean) proves regret $T$ on every sequence of sampled signs against the equal mixture. The feedback $\ell_t(x)=w_t x/4$ charges the sampled sign $1/4$ on every round and at least one expert has nonpositive total loss. Returning the mean instead allows the weights to remain equal with zero loss and zero feedback.
+Take $\gamma=1$ and $f_t(x)=|x|$. Each sampled prediction $w_t\in\{-1,1\}$ costs one. The equal mixture predicts zero, so the [regret](../LeanOCO/Chapter12/TwoExperts.lean#L64) is exactly $T$ on every sample path.
+
+**Why doesn’t the one-call theorem apply?** The convex losses $f_t$ are fixed in advance, but the linear feedback $\ell_t(x)=w_t x/4$ depends on the sign just drawn. The learner pays $1/4$ each round while at least one expert has nonpositive total loss. Thus the [linear regret](../LeanOCO/Chapter12/TwoExperts.lean#L85) is at least $T/4$. The fixed-sequence guarantee cannot be applied to this feedback. If Hedge returns its mean prediction, choosing the zero subgradient keeps the weights equal and the loss zero.
 
 ## Algorithm 36 and the expected regret bound
 
@@ -45,13 +49,13 @@ $$
 
 The proof subtracts $LDR/\gamma$ from the cumulative gap and applies [Lemma 7.2](../LeanOCO/Chapter07/OfflineRate.lean) over the $N$ stages.
 
-For fixed contexts and convex losses, [the expected version](../LeanOCO/Chapter12/Product.lean) draws independent copies with an arbitrary common probability law. The entire feedback stream for copy $i$ depends only on previous copies. [Replacing its random tape with a fresh draw](../LeanOCO/Chapter12/Refresh.lean) preserves the joint law. Integrating over this draw lets us apply the [fixed-sequence weak guarantee](../LeanOCO/Chapter12/WeakMean.lean) and then the same recurrence. Theorem 12.4 follows in expectation under the usual integrability assumptions.
+For fixed contexts and convex losses, [the expected version](../LeanOCO/Chapter12/Product.lean#L133) draws independent copies with an arbitrary common probability law. The entire feedback stream for copy $i$ depends only on previous copies. [Replacing its random tape with a fresh draw](../LeanOCO/Chapter12/Refresh.lean) preserves the joint law. Integrating over this draw lets us apply the [fixed-sequence weak guarantee](../LeanOCO/Chapter12/WeakMean.lean) and then the same recurrence. Theorem 12.4 follows in expectation under the usual integrability assumptions.
 
 ## Ball smoothing and the projection step
 
 Definition 12.2 smooths the penalized function from §12.2.1 over a ball of radius $\delta$, giving $\hat f_t=S_\delta[F_t]$. We assume a globally convex $G$-Lipschitz loss and a nonempty closed convex decision set in dimension $d\ge 1$.
 
-**Lemma 12.3.** Applying the [Chapter 2](Chapter02.md) smoothing bound to the $2G$-Lipschitz function $F_t$ gives `extension_error_book`. The projection inequality followed by Jensen's inequality gives `projection_le_extension`. Together they yield
+**Lemma 12.3.** Applying the [Chapter 2](Chapter02.md) smoothing bound to the $2G$-Lipschitz function $F_t$ gives [`extension_error_book`](../LeanOCO/Chapter12/Extension.lean#L264). The projection inequality followed by Jensen's inequality gives [`projection_le_extension`](../LeanOCO/Chapter12/Extension.lean#L117). Together they yield
 
 $$
 |\hat f_t(u)-f_t(u)|\le 2G\delta\quad (u\in K),\qquad f_t(\Pi_K x)\le \hat f_t(x)\quad(x\in\mathbb R^d).
@@ -67,7 +71,7 @@ The separate inequality $\hat f(\Pi_K x)\le \hat f(x)+\delta G$ in the public PD
 
 ## Theorem 12.4 with a revised radius
 
-For the projected predictions $x_t=\Pi_K x_t^N$, use the two parts of Lemma 12.3 in Lemma 12.5 with $L=2G$ and $\beta=2dG/\delta$. Projection adds no error and the comparator costs at most $2G\delta$ per round. Taking $\delta=D/(\gamma\sqrt N)$, `boost_book` gives
+For the projected predictions $x_t=\Pi_K x_t^N$, use the two parts of Lemma 12.3 in Lemma 12.5 with $L=2G$ and $\beta=2dG/\delta$. Projection adds no error and the comparator costs at most $2G\delta$ per round. Taking $\delta=D/(\gamma\sqrt N)$, [`boost_book`](../LeanOCO/Chapter12/Boost.lean#L121) gives
 
 $$
 \begin{aligned}
@@ -83,9 +87,9 @@ The sharper bound in `boost_regret` replaces $2GT\delta$ by $2GTd\delta/(d+1)$. 
 
 ## Moreau smoothing
 
-For Exercise 3, `moreau_smooth`, `moreau_lipschitz` and `moreau_error` prove that the Moreau envelope of a convex $G$-Lipschitz loss has a $1/\tau$-Lipschitz gradient, is $G$-Lipschitz, and satisfies $0\le f-M_\tau f\le \tau G^2/2$. Convexity matters here. For example, $f(x)=-|x|$ gives $M_\tau f(x)=-|x|-\tau/2$, which is not differentiable at zero.
+For Exercise 3, [`moreau_smooth`](../LeanOCO/Chapter12/Moreau.lean#L226), [`moreau_lipschitz`](../LeanOCO/Chapter12/Moreau.lean#L255) and [`moreau_error`](../LeanOCO/Chapter12/Moreau.lean#L126) prove that the Moreau envelope of a convex $G$-Lipschitz loss has a $1/\tau$-Lipschitz gradient, is $G$-Lipschitz, and satisfies $0\le f-M_\tau f\le \tau G^2/2$. Convexity matters here. For example, $f(x)=-|x|$ gives $M_\tau f(x)=-|x|-\tau/2$, which is not differentiable at zero.
 
-For Exercise 4, `moreau_boost` only requires convexity and the Lipschitz property on compact $K$. It first extends $f$ by $q(x)=\min_{u\in K}(f(u)+G\lVert x-u\rVert)$. Projection gives $f(\Pi_K x)\le q(x)$, and $q=f$ on $K$. Taking $F=M_\tau q$ and $\tau=2D/(G\gamma\sqrt N)$ gives
+For Exercise 4, [`moreau_boost`](../LeanOCO/Chapter12/Moreau.lean#L276) only requires convexity and the Lipschitz property on compact $K$. It first extends $f$ by $q(x)=\min_{u\in K}(f(u)+G\lVert x-u\rVert)$. Projection gives $f(\Pi_K x)\le q(x)$, and $q=f$ on $K$. Taking $F=M_\tau q$ and $\tau=2D/(G\gamma\sqrt N)$ gives
 
 $$
 \sum_{t=1}^T\big(f_t(x_t)-f_t(h(a_t))\big)

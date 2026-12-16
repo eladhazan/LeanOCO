@@ -6,7 +6,7 @@
 
 **Can one Frank–Wolfe step per round guarantee sublinear regret?** Yes. [Theorem 7.3](LeanOCO/Chapter07/OnlineConditionalGradient.lean#L113) gives a regret bound of $8DGT^{3/4}$ using only one call to a linear minimization oracle per round.
 
-LeanOCO connects Elad Hazan’s *Introduction to Online Convex Optimization* to Lean 4 proofs across **13 chapters**. The [index](docs/Book.md) maps **82 numbered results** and **38 algorithms** to Lean, along with 16 definitions and one example.
+LeanOCO connects Elad Hazan’s *Introduction to Online Convex Optimization* to Lean 4 proofs across **13 chapters**. The [index](docs/Book.md) maps **82 numbered results** and **38 numbered algorithms** to Lean, along with 16 definitions and one numbered example.
 
 <br clear="right">
 
@@ -21,7 +21,7 @@ LeanOCO connects Elad Hazan’s *Introduction to Online Convex Optimization* to 
 
 The numbering follows the [second edition, arXiv v3](https://arxiv.org/abs/1909.05207v3). The [chapter notes](docs/Book.md) give the precise hypotheses, the model for each algorithm and any changes to the published statements. The index excludes exercises.
 
-**Recent proofs** in [Chapter 11](docs/Chapter11.md) cover [boosting by regret minimization](LeanOCO/Chapter11/Reduction.lean#L245), [AdaBoost](LeanOCO/Chapter11/AdaBoost.lean#L223) and [generalization of the majority vote](LeanOCO/Chapter11/Amplified.lean#L63).
+**Recent proofs** in [Chapter 12](docs/Chapter12.md) show when [one call per round](LeanOCO/Chapter12/OneCall.lean#L153) suffices for online boosting. A [two-expert example](docs/Chapter12.md#two-experts-and-independent-copies) illustrates why the timing of the feedback matters. For fixed contexts and losses, [independent copies](LeanOCO/Chapter12/Product.lean#L133) give Theorem 12.4 in expectation.
 
 ## Check the proofs
 

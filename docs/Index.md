@@ -1,6 +1,6 @@
 # Proof guide and related work
 
-Numbering follows Elad Hazan, [*Introduction to Online Convex Optimization*, second edition, arXiv:1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=5). See the [complete numbered index](Book.md) for all 13 chapters. This guide gives additional proof components for Chapters 2–11 and pointers to related work. A link to an external module identifies a candidate for reuse. Its hypotheses, constants and quantifiers still need comparison with the book before it can count toward LeanOCO coverage.
+Numbering follows Elad Hazan, [*Introduction to Online Convex Optimization*, second edition, arXiv:1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=5). See the [complete numbered index](Book.md) for all 13 chapters. This guide gives additional proof components for Chapters 2–12 and pointers to related work. A link to an external module identifies a candidate for reuse. Its hypotheses, constants and quantifiers still need comparison with the book before it can count toward LeanOCO coverage.
 
 The [verification notes](Corrections.md) separate [resolved changes](Corrections.md#resolved-in-the-revised-manuscript) from [outstanding issues](Corrections.md#outstanding-issues). Numbering follows arXiv v3.
 
@@ -122,6 +122,10 @@ The [Chapter 10 notes](Chapter10.md) cover dynamic regret and interval guarantee
 ## Boosting and regret · Chapter 11
 
 The [Chapter 11 notes](Chapter11.md) derive a strict majority from regret and prove both stopping cases for AdaBoost. The [generalization proof](Chapter11.md#generalization-of-the-unweighted-vote) counts the examples needed to reconstruct the vote after confidence amplification. The [exercises](Chapter11.md#exercises) give an OGD round bound and an explicit sample size.
+
+## Online boosting · Chapter 12
+
+[One call per round](Chapter12.md#boosting-with-a-single-weak-learner) suffices when the weak learner’s guarantee covers feedback chosen after its current prediction. The [two-expert example](Chapter12.md#two-experts-and-independent-copies) shows why an expected guarantee for fixed linear losses alone is insufficient. [Algorithm 36](Chapter12.md#algorithm-36-and-the-expected-regret-bound) uses independent copies to recover the expected bound in [Theorem 12.4](Chapter12.md#theorem-124-with-a-revised-radius).
 
 ## Chapter map
 
