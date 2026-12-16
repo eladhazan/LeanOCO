@@ -272,9 +272,9 @@ run_cmd do
 #print axioms LeanOCO.Chapter12.TwoExperts.supporting_slope
 #print axioms LeanOCO.Chapter12.TwoExperts.absolute_regret
 #print axioms LeanOCO.Chapter12.TwoExperts.linear_regret
-#print axioms LeanOCO.Chapter12.Randomized.iid_independent
-#print axioms LeanOCO.Chapter12.Randomized.stage_linear
-#print axioms LeanOCO.Chapter12.Randomized.boost_book_mean
+#print axioms LeanOCO.Chapter12.ProductLaw.refresh
+#print axioms LeanOCO.Chapter12.ProductLaw.unchanged
+#print axioms LeanOCO.Chapter12.ProductLaw.boost_book_mean
 #print axioms LeanOCO.Chapter12.extension_counterexample
 #print axioms LeanOCO.Chapter12.extension_ball_counterexample
 #print axioms LeanOCO.Chapter12.smooth_regret

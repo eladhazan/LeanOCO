@@ -53,8 +53,8 @@ theorem scaled_eq (W : Learner A E) (a : ℕ → A) (c : E) (γ B : ℝ)
     (q : ℕ → E → E) (t : ℕ) :
     scaled W a c γ B q t =
       amplify c γ (response W a (normalize B (fun s => q s (scaled W a c γ B q s))) t) := by
+  unfold response normalize
   rw [scaled]
-  <;> rfl
 
 theorem scaled_causal (W : Learner A E) (c : E) (γ B : ℝ)
     {a b : ℕ → A} {q r : ℕ → E → E} {t : ℕ}
@@ -145,7 +145,7 @@ noncomputable def subgrad (F : E → ℝ) (x : E) : E := by
 omit [FiniteDimensional ℝ E] in
 private theorem subgrad_spec {F : E → ℝ} {x : E}
     (he : ∃ g, Supports F x g) : Supports F x (subgrad F x) := by
-  rw [subgrad, dif_pos he]
+  rw [subgrad, dite_eq_left he]
   exact he.choose_spec
 
 /-- Theorem of §12.2.1, with a concrete projection and subgradient

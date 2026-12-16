@@ -71,6 +71,6 @@ public import LeanOCO.Chapter12.Moreau
 public import LeanOCO.Chapter12.OneCall
 public import LeanOCO.Chapter12.SampledHedge
 public import LeanOCO.Chapter12.TwoExperts
-public import LeanOCO.Chapter12.Expected
+public import LeanOCO.Chapter12.Product
 public import LeanOCO.Chapter13.Polar
 public import LeanOCO.Chapter13.VectorGame

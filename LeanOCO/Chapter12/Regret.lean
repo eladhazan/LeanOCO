@@ -73,7 +73,6 @@ theorem cascade_gap (hw : ∀ i < N, ∀ a g, ∀ t < T, response (W i) a g t �
   · apply le_of_eq
     rw [sum_add_distrib, sum_add_distrib, ← mul_sum, ← mul_sum, sum_const, card_range, nsmul_eq_mul]
 
-
 /-- The same scalar recurrence controls a deterministic gap and its expectation. -/
 theorem gap_rate (hb : 0 ≤ β) (hN : 0 < N) (gap : ℕ → ℝ) (r : ℝ)
     (hs : ∀ i < N, gap (i+1) ≤ (1 - fwWeight i) * gap i + fwWeight i * r +

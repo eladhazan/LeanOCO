@@ -30,7 +30,7 @@ theorem best_mixture (T : ℕ) :
       subset_convexHull ℝ _ (by simp)
     have h := convex_convexHull ℝ ({-1, 1} : Set ℝ) ha hb (show (0 : ℝ) ≤ 1/2 by norm_num)
       (show (0 : ℝ) ≤ 1/2 by norm_num) (by norm_num)
-    norm_num [smul_eq_mul] at h
+    rw [show (1/2 : ℝ) • (-1 : ℝ) + (1/2 : ℝ) • (1 : ℝ) = 0 by norm_num [smul_eq_mul]] at h
     exact h
   · intro x
     exact sum_le_sum fun _ _ => by rw [abs_zero]; exact abs_nonneg _
