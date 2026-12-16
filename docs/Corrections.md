@@ -88,9 +88,9 @@ Numbering follows the [public PDF, arXiv v3](https://arxiv.org/pdf/1909.05207v3)
 
 | Reference | What changed |
 | --- | --- |
-| [Definition 11.1 and Theorem 11.2](Chapter11.md#algorithm-34-and-theorem-112) | Weak error equal to $1/2-\gamma$ is allowed. Algorithm 34 uses weighted accuracy as its linear cost. A conditional failure bound of $\delta/T$ per round gives a strict majority on every training example with probability at least $1-\delta$. |
+| [Definition 11.1 and Theorem 11.2](Chapter11.md#algorithm-34-and-theorem-112) | Weak error may equal $1/2-\gamma$. Algorithm 34 uses weighted accuracy as its linear cost. With regret at most $T\gamma/2$ and conditional failure probability at most $\delta/T$ per round, a strict majority classifies every training example correctly with probability at least $1-\delta$. |
 | [Algorithm 35](Chapter11.md#algorithm-35) | At weighted error zero return the classifier. At error one return its negation. Both tests precede the logarithm. |
-| [§11.2.4 and Exercise 4](Chapter11.md#generalization-of-the-unweighted-vote) | Repeating weak calls at fixed confidence keeps $k$ independent of $T$. The retained $Tk$ examples determine the vote, even with repetitions. The population guarantee holds with probability at least $1-2\delta$. |
+| [§11.2.4 and Exercise 4](Chapter11.md#generalization-of-the-unweighted-vote) | For Algorithm 34, repeating weak calls at fixed confidence keeps the sample size $k$ per call independent of $T$. The $Tk$ retained examples, in order and with repetitions allowed, determine the unweighted vote. With EG, the population error bound holds with probability at least $1-2\delta$. |
 
 ## Outstanding issues
 

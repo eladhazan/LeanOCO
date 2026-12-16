@@ -75,7 +75,11 @@
     "Theorem 10.6": "adaptive regret simple flh",
     "Theorem 10.7": "follow the leading history pruned histories dyadic pruning",
     "Proposition 10.8": "flh flh2 posterior weights log ratio",
-    "Lemma 10.10": "flh2 pruned histories"
+    "Lemma 10.10": "flh2 pruned histories",
+    "Definition 11.1": "weak learner weak learning realizable classification",
+    "Theorem 11.2": "strict majority vote margin weak learner",
+    "Algorithm 34": "oco eg exponential weights sample compression confidence amplification unweighted majority vote",
+    "Algorithm 35": "ada boost weighted majority vote exponential reweighting"
   };
   function makeChapter(chapter) {
     const group = element("details");
@@ -122,7 +126,8 @@
       for (const { group, rows, total } of groups) {
         let n = 0;
         for (const { row, terms } of rows) {
-          row.hidden = !tokens.every(t => terms.includes(t));
+          // Keep searches for a weighted vote distinct from an unweighted vote.
+          row.hidden = !tokens.every(t => t === "weighted" ? /\bweighted\b/.test(terms) : terms.includes(t));
           if (!row.hidden) n++;
         }
         group.hidden = n === 0;

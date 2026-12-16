@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="site.css?v=72cad6af">
   <link rel="stylesheet" href="adagrad.css">
   <script defer src="catalog.js"></script>
-  <script defer src="site.js?v=75e719fa"></script>
+  <script defer src="site.js?v=5fce8861"></script>
   <script defer src="adagrad.js?v=86fe33c"></script>
 </head>
 <body id="top">
@@ -123,15 +123,15 @@
           <h3 class="kicker">Recent proofs · Chapter 11</h3>
           <div>
             <a href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter11/Reduction.lean#L245">Boosting by regret minimization</a>
-            <p>Theorem 11.2 compares the learner with each example. A positive margin gives zero training error.</p>
+            <p>In Theorem 11.2, low regret and successful weak calls give a strict majority for the correct label on every training example.</p>
           </div>
           <div>
             <a href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter11/AdaBoost.lean#L223">AdaBoost</a>
-            <p>Algorithm 35 stops at weighted error zero or one. In the second case, flipping the classifier gets every example right.</p>
+            <p>Algorithm 35 stops at weighted error zero or one. At error one, flipping the classifier gets every training example right.</p>
           </div>
           <div>
-            <a href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter11/Amplified.lean#L63">Generalization of the vote</a>
-            <p>Each round tries several weak learners. The <i>k</i> examples used by the selected learner suffice to reconstruct its vote.</p>
+            <a href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter11/Amplified.lean#L63">Generalization of the majority vote</a>
+            <p>To reconstruct Algorithm 34’s unweighted vote, keep the <i>k</i> examples that trained each selected classifier.</p>
           </div>
         </div>
       </div>
@@ -162,7 +162,7 @@
       <div class="wrap split">
         <div>
           <h2>Check the proofs</h2>
-          <p>The <a href="https://github.com/eladhazan/LeanOCO/actions/runs/49906137324/job/153806324979">December 16, 2026 build</a> used <a href="https://github.com/eladhazan/LeanOCO/blob/main/lean-toolchain">Lean 4.35.0</a> and audited <strong>1,431 public theorems</strong>, including the lemmas used to prove the book’s results.</p>
+          <p>The <a href="https://github.com/eladhazan/LeanOCO/actions/runs/49907706483/job/153811995570">December 16, 2026 build</a> used <a href="https://github.com/eladhazan/LeanOCO/blob/main/lean-toolchain">Lean 4.35.0</a> and audited <strong>1,431 public theorems</strong>, including the lemmas used to prove the book’s results.</p>
           <p>Install <a href="https://lean-lang.org/install/">Lean via elan</a>, Git and Bash. The script builds the project, audits the axioms of every public LeanOCO theorem and replays the modules in Lean’s kernel.</p>
           <div class="links">
             <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/Audit.lean">Axiom audit</a>
