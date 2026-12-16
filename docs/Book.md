@@ -200,10 +200,10 @@ The tables cover 82 numbered results, 16 definitions, one numbered example and 3
 
 | Book item | Lean declaration | What it covers |
 | --- | --- | --- |
-| Definition 11.1 | [`WeakPAC`](../LeanOCO/Chapter11/Strong.lean#L186) | Weak PAC learning on finite input domains |
-| Theorem 11.2 | [`algorithm34`](../LeanOCO/Chapter11/Reduction.lean#L208) | Unweighted vote via a regret guarantee and conditional weak learning |
-| Algorithm 34 | [`algorithm34`](../LeanOCO/Chapter11/Reduction.lean#L208) | Boosting via online convex optimization |
-| Algorithm 35 | [`algorithm35`](../LeanOCO/Chapter11/AdaBoost.lean#L164) | Exponential reweighting and weighted vote |
+| Definition 11.1 | [`WeakPAC`](../LeanOCO/Chapter11/Strong.lean#L165) | Weak PAC learning on finite input domains |
+| Theorem 11.2 | [`algorithm34`](../LeanOCO/Chapter11/Reduction.lean#L245) | Zero training error with probability at least 1 − δ by comparison with each example |
+| Algorithm 34 | [`algorithm34`](../LeanOCO/Chapter11/Reduction.lean#L245) | Boosting via online convex optimization |
+| Algorithm 35 | [`algorithm35`](../LeanOCO/Chapter11/AdaBoost.lean#L223) | AdaBoost with early stopping at weighted error zero or one |
 
 ## Chapter 12
 

@@ -1,6 +1,7 @@
 module
 
 public import LeanOCO.Chapter11.Generalization
+public import LeanOCO.Chapter11.Selection
 
 /-!
 # From weak to strong learnability
@@ -147,28 +148,6 @@ section Reweighting
 open Finset
 
 variable {Z : Type*} [Fintype Z]
-
-/-- The probability of an input is the sum of the weights at every
-sample index carrying that input. Duplicates are allowed. -/
-noncomputable def push (p : Law Z) (x : Z → X) : Law X where
-  mass a := p.prob (fun i => x i = a)
-  nonneg _ := p.prob_nonneg _
-  total := by
-    simp only [Law.prob, Law.avg]
-    rw [sum_comm]
-    simp [ind, p.total]
-
-theorem push_prob (p : Law Z) (x : Z → X) (P : X → Prop) :
-    (push p x).prob P = p.prob (fun i => P (x i)) := by
-  simp only [Law.prob, Law.avg, push, sum_mul]
-  rw [sum_comm]
-  apply sum_congr rfl
-  intro i _
-  rw [sum_eq_single (x i)]
-  · simp [ind]
-  · intro j _ hj
-    simp [ind, Ne.symm hj]
-  · simp
 
 /-- Drawing k independent indices and reading off their inputs is
 exactly i.i.d. sampling from the induced law on X. -/

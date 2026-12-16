@@ -42,17 +42,19 @@ variable [Fintype X]
 
 /-- Joint probability over the training sample and all resampled
 indices that the returned majority has population error above ε. -/
-noncomputable def populationFailure (p : Law X) (y : X → Bool) (A : Policy m S)
-    (W : Learner X k) (T : ℕ) (ε : ℝ) : ℝ :=
-  (iid p m).avg fun x => A.tree W x y T A.start fun qs =>
+noncomputable def sampleFailure (p : Law X) (y : X → Bool) (A : Policy m S)
+    (W : Learner X k) (draw : (Fin m → X) → Law (Fin m) → Law (Draw m k))
+    (T : ℕ) (ε : ℝ) : ℝ :=
+  (iid p m).avg fun x => A.sampleTree W x y (draw x) T A.start fun qs =>
     ind (ε < p.prob (fun z => majority (fun t => call W x y (qs t)) z ≠ y z))
 
-theorem generalization (p : Law X) (y : X → Bool) (A : Policy m S)
-    (W : Learner X k) (hr : A.Regret T B)
-    (hb : B < T * γ) (hw : ∀ x : Fin m → X, WeakOn W x y γ β)
+theorem sample_generalization (p : Law X) (y : X → Bool) (A : Policy m S)
+    (W : Learner X k) (draw : (Fin m → X) → Law (Fin m) → Law (Draw m k))
+    (hr : A.Regret T B)
+    (hb : B < T * γ) (hw : ∀ x : Fin m → X, WeakUnder W x y (draw x) γ β)
     (hδ : 0 < δ) (he : 0 ≤ ε) (hm : T * k < m)
     (hs : (↑(T*k) : ℝ) * log m + log (1/δ) ≤ ε * (m-T*k : ℕ)) :
-    populationFailure p y A W T ε ≤ T * β + δ := by
+    sampleFailure p y A W draw T ε ≤ T * β + δ := by
   let bad (x : Fin m → X) := ∃ j : Fin (T*k) → Fin m,
     (∀ i, decode W y T (x ∘ j) (x i) = y (x i)) ∧
       ε < p.prob (fun z => decode W y T (x ∘ j) z ≠ y z)
@@ -63,13 +65,13 @@ theorem generalization (p : Law X) (y : X → Bool) (A : Policy m S)
   · have hn := (Law.prob_nonneg _ _).trans (hw x (A.play A.start))
     by_cases h : bad x
     · rw [show ind (bad x) = 1 from ite_eq_left h]
-      refine le_trans (b := A.tree W x y T A.start (fun _ => 1))
-        (A.tree_mono W x y T A.start (fun _ => by unfold ind; split <;> norm_num)) ?_
-      rw [Policy.tree_const]
+      refine le_trans (b := A.sampleTree W x y (draw x) T A.start (fun _ => 1))
+        (A.sampleTree_mono W x y (draw x) T A.start (fun _ => by unfold ind; split <;> norm_num)) ?_
+      rw [Policy.sampleTree_const]
       exact le_add_of_nonneg_left (by positivity)
     rw [show ind (bad x) = 0 from ite_eq_right h, add_zero]
-    refine le_trans (A.tree_mono W x y T A.start ?_)
-      (A.training_error_bound W x y (hw x) majority (fun h => A.majority_correct x y h hr hb))
+    refine le_trans (A.sampleTree_mono W x y (draw x) T A.start ?_)
+      (A.sample_training_error_bound W x y (draw x) (hw x) majority (fun h => A.majority_correct x y h hr hb))
     intro qs
     let hbar := majority (fun t => call W x y (qs t))
     by_cases ht : ∃ i, hbar (x i) ≠ y (x i)
@@ -88,22 +90,33 @@ theorem generalization (p : Law X) (y : X → Bool) (A : Policy m S)
   · rw [Law.avg_add, Law.avg_const]
     exact add_le_add le_rfl hc
 
+/-- Joint probability over the training sample and all resampled
+indices that the returned majority has population error above ε. -/
+noncomputable def populationFailure (p : Law X) (y : X → Bool) (A : Policy m S)
+    (W : Learner X k) (T : ℕ) (ε : ℝ) : ℝ :=
+  sampleFailure p y A W (fun _ p => iid p k) T ε
+
+theorem generalization (p : Law X) (y : X → Bool) (A : Policy m S)
+    (W : Learner X k) (hr : A.Regret T B)
+    (hb : B < T * γ) (hw : ∀ x : Fin m → X, WeakOn W x y γ β)
+    (hδ : 0 < δ) (he : 0 ≤ ε) (hm : T * k < m)
+    (hs : (↑(T*k) : ℝ) * log m + log (1/δ) ≤ ε * (m-T*k : ℕ)) :
+    populationFailure p y A W T ε ≤ T * β + δ :=
+  sample_generalization p y A W (fun _ p => iid p k) hr hb hw hδ he hm hs
+
 /-- A sufficient sample size for the fixed-rate exponential-weights
-booster. Half the failure budget goes to weak calls and half to compression. -/
+booster. The weak calls and compression each cost at most δ. -/
 theorem eg_generalization [NeZero m] (p : Law X) (y : X → Bool) (W : Learner X k)
     (hT : 0 < T) (hg : 0 < γ) (ht : log m < 2 * γ^2 * T)
-    (hw : ∀ x : Fin m → X, WeakOn W x y γ (δ / (2 * T)))
+    (hw : ∀ x : Fin m → X, WeakOn W x y γ (δ / T))
     (hδ : 0 < δ) (he : 0 ≤ ε) (hm : T * k < m)
-    (hs : (↑(T*k) : ℝ) * log m + log (2/δ) ≤ ε * (m-T*k : ℕ)) :
-    populationFailure p y (fixed m (2*γ)) W T ε ≤ δ := by
+    (hs : (↑(T*k) : ℝ) * log m + log (1/δ) ≤ ε * (m-T*k : ℕ)) :
+    populationFailure p y (fixed m (2*γ)) W T ε ≤ 2 * δ := by
   have hB : log m / (2 * (2 * γ)) + T * (2 * γ) / 4 < T * γ := by
     rw [← lt_sub_iff_add_lt, div_lt_iff₀ (by positivity)]
     linarith only [ht]
-  have hs' : (↑(T*k) : ℝ) * log m + log (1 / (δ / 2)) ≤ ε * (m-T*k : ℕ) := by
-    rwa [show 1 / (δ / 2) = 2/δ by ring]
   refine (generalization p y (fixed m (2*γ)) W (fixed_regret (by positivity)) hB
-    hw (by positivity) he hm hs').trans_eq ?_
-  field_simp
-  ring
+    hw hδ he hm hs).trans_eq ?_
+  rw [mul_div_cancel₀ _ (by positivity : (T : ℝ) ≠ 0), two_mul]
 
 end LeanOCO.Chapter11

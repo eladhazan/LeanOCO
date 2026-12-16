@@ -21,7 +21,7 @@ LeanOCO connects Elad Hazan’s *Introduction to Online Convex Optimization* to 
 
 The numbering follows the [second edition, arXiv v3](https://arxiv.org/abs/1909.05207v3). The [chapter notes](docs/Book.md) give the precise hypotheses, the model for each algorithm and any changes to the published statements. The index excludes exercises.
 
-**Recent proofs** in [Chapter 10](docs/Chapter10.md) cover [pruned histories](LeanOCO/Chapter10/History.lean#L293), [tracking with Fixed Share](LeanOCO/Chapter10/Tracking.lean#L70) and [adaptive regret of OGD](LeanOCO/Chapter10/IntervalOGD.lean#L42).
+**Recent proofs** in [Chapter 11](docs/Chapter11.md) cover [boosting by regret minimization](LeanOCO/Chapter11/Reduction.lean#L245), [AdaBoost](LeanOCO/Chapter11/AdaBoost.lean#L223) and [generalization of the majority vote](LeanOCO/Chapter11/Amplified.lean#L63).
 
 ## Check the proofs
 

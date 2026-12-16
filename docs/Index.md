@@ -119,6 +119,10 @@ The [Chapter 9 notes](Chapter09.md) cover all seven exercises and four proofs on
 
 The [Chapter 10 notes](Chapter10.md) cover dynamic regret and interval guarantees. [Dyadic pruning](Chapter10.md#interval-and-resource-bounds) bounds the number of simultaneous restarts and the regret of FLH2. The [exercises](Chapter10.md#exercises) include tracking with Fixed Share, an update that needs no horizon, and lower bounds for two OGD variants.
 
+## Boosting and regret · Chapter 11
+
+The [Chapter 11 notes](Chapter11.md) derive a strict majority from regret and prove both stopping cases for AdaBoost. The [generalization proof](Chapter11.md#generalization-of-the-unweighted-vote) counts the examples needed to reconstruct the vote after confidence amplification. The [exercises](Chapter11.md#exercises) give an OGD round bound and an explicit sample size.
+
 ## Chapter map
 
 The links below point to local proof notes. The [numbered index](Book.md) links individual book items to Lean declarations.
@@ -154,7 +158,7 @@ The links below point to local proof notes. The [numbered index](Book.md) links 
 | Theorem 8.3 | [Zero-sum games][game] | The local minimax proof takes the limit of finite-time regret guarantees. |
 | Theorem 9.5 | [Online-to-batch conversion][batch] | The general proof uses two martingales. The finite i.i.d. proof combines them into one. |
 | Theorem 10.1 | [Dynamic regret][dynamic] | The local proof retains the comparator movement term and the squared diameter separately. |
-| Algorithm 35 | [AdaBoost][boost] | The local proof models weak calls with a finite sampling tree and handles a perfect round. |
+| Algorithm 35 | [AdaBoost][boost] | The local proof models weak calls with a finite sampling tree and handles weighted errors of zero and one. |
 | Theorem 13.4 | [Blackwell approachability][blackwell] | The local proofs include causal strategies for both directions of the reduction. |
 
 [hedge]: https://github.com/facebookresearch/atlas-lean/blob/3a66aaa9acf257341f3bf192c5b9d0417cac2553/CSLibExt/MachineLearning/Hedge.lean

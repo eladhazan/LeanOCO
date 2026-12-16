@@ -67,11 +67,16 @@ abbrev Draw (m k : ℕ) := Fin k → Fin m
 def call (W : Learner X k) (x : Fin m → X) (y : X → Bool) (q : Draw m k) : X → Bool :=
   W (fun j => (x (q j), y (x (q j))))
 
+/-- The output law of a round may also select the best of several draws. -/
+def WeakUnder (W : Learner X k) (x : Fin m → X) (y : X → Bool)
+    (draw : Law (Fin m) → Law (Draw m k)) (γ β : ℝ) : Prop :=
+  ∀ p : Law (Fin m), (draw p).prob (fun q =>
+    1 / 2 - γ < p.prob (fun i => call W x y q (x i) ≠ y (x i))) ≤ β
+
 /-- The weak oracle at a fixed sample size and failure probability. We
 quantify over all reweightings, including distributions with zero masses. -/
 def WeakOn (W : Learner X k) (x : Fin m → X) (y : X → Bool) (γ β : ℝ) : Prop :=
-  ∀ p : Law (Fin m), (iid p k).prob (fun q =>
-    1 / 2 - γ < p.prob (fun i => call W x y q (x i) ≠ y (x i))) ≤ β
+  WeakUnder W x y (fun p => iid p k) γ β
 
 /-- Definition 11.1 on finitely supported distributions of realizable
 examples. The size k may depend on the failure probability. -/
@@ -134,47 +139,51 @@ theorem majority_correct (x : Fin m → X) (y : X → Bool) (h : Fin T → X →
 
 variable (W : Learner X k) (x : Fin m → X) (y : X → Bool)
 
+section Sampling
+
+variable (draw : Law (Fin m) → Law (Draw m k))
+
 /-- Expected value of a functional of the ordered draws. Each weak call
 uses the current policy distribution and updates it with its own output. -/
-noncomputable def tree : (T : ℕ) → S → ((Fin T → Draw m k) → ℝ) → ℝ
+noncomputable def sampleTree : (T : ℕ) → S → ((Fin T → Draw m k) → ℝ) → ℝ
   | 0, _, F => F Fin.elim0
-  | T + 1, s, F => (iid (A.play s) k).avg fun q =>
-      tree T (A.update s (correct x y (call W x y q))) (fun qs => F (Fin.cons q qs))
+  | T + 1, s, F => (draw (A.play s)).avg fun q =>
+      sampleTree T (A.update s (correct x y (call W x y q))) (fun qs => F (Fin.cons q qs))
 
-theorem tree_const (T : ℕ) (s : S) (c : ℝ) :
-    A.tree W x y T s (fun _ => c) = c := by
+theorem sampleTree_const (T : ℕ) (s : S) (c : ℝ) :
+    A.sampleTree W x y draw T s (fun _ => c) = c := by
   induction T generalizing s with
   | zero => rfl
-  | succ T ih => simp only [tree, ih, Law.avg_const]
+  | succ T ih => simp only [sampleTree, ih, Law.avg_const]
 
-theorem tree_mono (T : ℕ) (s : S) {F G : (Fin T → Draw m k) → ℝ}
+theorem sampleTree_mono (T : ℕ) (s : S) {F G : (Fin T → Draw m k) → ℝ}
     (h : ∀ a, F a ≤ G a) :
-    A.tree W x y T s F ≤ A.tree W x y T s G := by
+    A.sampleTree W x y draw T s F ≤ A.sampleTree W x y draw T s G := by
   induction T generalizing s with
   | zero => exact h _
   | succ T ih =>
-    rw [tree, tree]
+    rw [sampleTree, sampleTree]
     exact Law.avg_mono _ (fun q => ih _ (fun qs => h _))
 
 /-- The union bound is applied conditionally at every node. The same
 weak oracle guarantee therefore suffices under adaptive reweighting. -/
-theorem failure_le (hw : WeakOn W x y γ β) (T : ℕ) (s : S) :
-    A.tree W x y T s (fun qs =>
+theorem sample_failure_le (hw : WeakUnder W x y draw γ β) (T : ℕ) (s : S) :
+    A.sampleTree W x y draw T s (fun qs =>
       ind (¬ A.Good γ T s (fun t => correct x y (call W x y (qs t))))) ≤ T * β := by
   induction T generalizing s with
-  | zero => simp [tree, Good, ind]
+  | zero => simp [sampleTree, Good, ind]
   | succ T ih =>
     let p := A.play s
     let bad := fun q : Draw m k => 1 / 2 - γ < p.prob (fun i => call W x y q (x i) ≠ y (x i))
-    rw [tree]
-    refine le_trans (b := (iid p k).avg (fun q => ind (bad q) + T * β))
+    rw [sampleTree]
+    refine le_trans (b := (draw p).avg (fun q => ind (bad q) + T * β))
       (Law.avg_mono _ (fun q => ?_)) ?_
     · let s' := A.update s (correct x y (call W x y q))
       by_cases h : bad q
       · have hb := (Law.prob_nonneg _ _).trans (hw p)
-        refine le_trans (b := A.tree W x y T s' (fun _ => 1))
-          (A.tree_mono W x y T s' (fun _ => by unfold ind; split <;> norm_num)) ?_
-        rw [tree_const, show ind (bad q) = 1 from ite_eq_left h]
+        refine le_trans (b := A.sampleTree W x y draw T s' (fun _ => 1))
+          (A.sampleTree_mono W x y draw T s' (fun _ => by unfold ind; split <;> norm_num)) ?_
+        rw [sampleTree_const, show ind (bad q) = 1 from ite_eq_left h]
         exact le_add_of_nonneg_right (by positivity)
       · have ha : 1 / 2 + γ ≤ (A.play s).avg (correct x y (call W x y q)) := by
           rw [accuracy_eq]
@@ -188,13 +197,13 @@ theorem failure_le (hw : WeakOn W x y γ β) (T : ℕ) (s : S) :
 
 /-- All sample points are classified correctly except with probability
 at most Tβ. This also applies to the weighted output in Algorithm 35. -/
-theorem training_error_bound
-    (hw : WeakOn W x y γ β) (out : (Fin T → X → Bool) → X → Bool)
+theorem sample_training_error_bound
+    (hw : WeakUnder W x y draw γ β) (out : (Fin T → X → Bool) → X → Bool)
     (hs : ∀ h : Fin T → X → Bool, A.Good γ T A.start (fun t => correct x y (h t)) →
       ∀ i, out h (x i) = y (x i)) :
-    A.tree W x y T A.start (fun qs =>
+    A.sampleTree W x y draw T A.start (fun qs =>
       ind (∃ i, out (fun t => call W x y (qs t)) (x i) ≠ y (x i))) ≤ T * β := by
-  refine (A.tree_mono W x y T A.start ?_).trans (A.failure_le W x y hw T A.start)
+  refine (A.sampleTree_mono W x y draw T A.start ?_).trans (A.sample_failure_le W x y draw hw T A.start)
   intro qs
   by_cases hg : A.Good γ T A.start (fun t => correct x y (call W x y (qs t)))
   · have hh := hs (fun t => call W x y (qs t)) hg
@@ -203,16 +212,44 @@ theorem training_error_bound
     unfold ind
     split <;> norm_num
 
-/-- Theorem 11.2 at the confidence and regret budget of Algorithm 34.
-The probability of any training error is at most δ/2. -/
-theorem algorithm34 (hT : 0 < T) (hg : 0 < γ) (hr : A.Regret T B)
-    (hb : B ≤ T * γ / 2) (hw : WeakOn W x y γ (δ / (2 * T))) :
+end Sampling
+
+/-- The original algorithm makes a single independent k-draw at each node. -/
+noncomputable abbrev tree (T : ℕ) (s : S) (F : (Fin T → Draw m k) → ℝ) : ℝ :=
+  A.sampleTree W x y (fun p => iid p k) T s F
+
+theorem tree_const (T : ℕ) (s : S) (c : ℝ) :
+    A.tree W x y T s (fun _ => c) = c :=
+  A.sampleTree_const W x y (fun p => iid p k) T s c
+
+theorem tree_mono (T : ℕ) (s : S) {F G : (Fin T → Draw m k) → ℝ}
+    (h : ∀ a, F a ≤ G a) :
+    A.tree W x y T s F ≤ A.tree W x y T s G :=
+  A.sampleTree_mono W x y (fun p => iid p k) T s h
+
+theorem failure_le (hw : WeakOn W x y γ β) (T : ℕ) (s : S) :
+    A.tree W x y T s (fun qs =>
+      ind (¬ A.Good γ T s (fun t => correct x y (call W x y (qs t))))) ≤ T * β :=
+  A.sample_failure_le W x y (fun p => iid p k) hw T s
+
+theorem training_error_bound
+    (hw : WeakOn W x y γ β) (out : (Fin T → X → Bool) → X → Bool)
+    (hs : ∀ h : Fin T → X → Bool, A.Good γ T A.start (fun t => correct x y (h t)) →
+      ∀ i, out h (x i) = y (x i)) :
     A.tree W x y T A.start (fun qs =>
-      ind (∃ i, majority (fun t => call W x y (qs t)) (x i) ≠ y (x i))) ≤ δ / 2 := by
+      ind (∃ i, out (fun t => call W x y (qs t)) (x i) ≠ y (x i))) ≤ T * β :=
+  A.sample_training_error_bound W x y (fun p => iid p k) hw out hs
+
+/-- Theorem 11.2 at the confidence and regret budget of Algorithm 34.
+The probability of any training error is at most δ. -/
+theorem algorithm34 (hT : 0 < T) (hg : 0 < γ) (hr : A.Regret T B)
+    (hb : B ≤ T * γ / 2) (hw : WeakOn W x y γ (δ / T)) :
+    A.tree W x y T A.start (fun qs =>
+      ind (∃ i, majority (fun t => call W x y (qs t)) (x i) ≠ y (x i))) ≤ δ := by
   have h : B < T * γ := by linarith [show 0 < (T : ℝ) * γ by positivity]
   refine (A.training_error_bound W x y hw majority
     (fun h' hh => A.majority_correct x y h' hr h hh)).trans_eq ?_
-  field_simp
+  exact mul_div_cancel₀ _ (by positivity)
 
 end Policy
 

@@ -1,6 +1,6 @@
 # Lean verification notes
 
-**The manuscript review is complete through Chapter 10.** All issues tracked here for Chapters 1–10 have been resolved. The remaining items concern Chapters 11–13.
+**The manuscript review is complete through Chapter 11.** All issues tracked here for Chapters 1–11 have been resolved. The remaining items concern Chapters 12–13.
 
 [Resolved in the revised manuscript](#resolved-in-the-revised-manuscript) · [Outstanding issues](#outstanding-issues) · [Proof index](Book.md)
 
@@ -84,6 +84,14 @@ Numbering follows the [public PDF, arXiv v3](https://arxiv.org/pdf/1909.05207v3)
 | [Proposition 10.8 and Lemma 10.9](Chapter10.md#correction-to-proposition-108) | The revised bound adds $\log(t/(t-1))$ for a continuing expert. For a restart at $r$ that survives through $s$, these terms sum to $\log(s/r)$. Including the initial $\log r$ gives a regret bound of $\log(s)/\alpha$ against that expert. |
 | [Theorem 10.7 and Lemma 10.10](Chapter10.md#interval-and-resource-bounds) | Induction starts with intervals of up to three rounds. For $T>2$ the regret multiplier is $\log_2 T$. |
 
+### Chapter 11 · Boosting and regret
+
+| Reference | What changed |
+| --- | --- |
+| [Definition 11.1 and Theorem 11.2](Chapter11.md#algorithm-34-and-theorem-112) | Weak error equal to $1/2-\gamma$ is allowed. Algorithm 34 uses weighted accuracy as its linear cost. A conditional failure bound of $\delta/T$ per round gives a strict majority on every training example with probability at least $1-\delta$. |
+| [Algorithm 35](Chapter11.md#algorithm-35) | At weighted error zero return the classifier. At error one return its negation. Both tests precede the logarithm. |
+| [§11.2.4 and Exercise 4](Chapter11.md#generalization-of-the-unweighted-vote) | Repeating weak calls at fixed confidence keeps $k$ independent of $T$. The retained $Tk$ examples determine the vote, even with repetitions. The population guarantee holds with probability at least $1-2\delta$. |
+
 ## Outstanding issues
 
 ### Statements and algorithms
@@ -104,5 +112,4 @@ These three examples affect an algorithm, a bound or a reduction. Each link lead
 
 | Reference | Point to check during revision |
 | --- | --- |
-| [Algorithms 34–35](Chapter11.md) | Accept weak error equal to $1/2-\gamma$. If AdaBoost obtains zero error, return the classifier before taking a logarithm. |
 | [Algorithm 37](Chapter13.md#the-forward-reduction) | Choose the direction from past losses, play its response, then form the current loss from the observed payoff. |
