@@ -69,7 +69,7 @@ noncomputable def augment (b u : E) : Lift E := WithLp.toLp 2 (1, u - b)
 def polar (b : E) (K : Set E) : Set (Lift E) :=
   {z | ∀ u ∈ K, inner ℝ z (augment b u) ≤ 0}
 
-/-- Algorithm 38, with b = 0 in the uncentered formulation. -/
+/-- Algorithm 39, with b = 0 in the uncentered formulation. -/
 noncomputable def reward (b x g : E) : Lift E :=
   WithLp.toLp 2 (inner ℝ g (x - b), -g)
 
@@ -230,7 +230,7 @@ theorem approach_closed [FiniteDimensional ℝ E] {A B : Type*}
   exact squeeze_zero (fun _ => infDist_nonneg)
     (fun _ => infDist_le_infDist_of_subset Set.inter_subset_left hne) (hr' v hv).2
 
-/-- The polar used in Algorithm 38 really is approachable, even though
+/-- The polar used in Algorithm 39 really is approachable, even though
 it is generally unbounded. Here the column plays the linear cost vector. -/
 theorem polar_approachable [FiniteDimensional ℝ E] (b : E)
     (hn : K.Nonempty) (hk : IsCompact K) (hc : Convex ℝ K)
@@ -271,7 +271,7 @@ theorem feedback_approachable {S : Set (Lift E)} (hb : b ∈ K)
   simp only [he]
   exact ht
 
-/-- Algorithm 38 for differentiable or subdifferentiable losses. The
+/-- Algorithm 39 for differentiable or subdifferentiable losses. The
 convergence bound is uniform over all comparators on a fixed path. -/
 theorem approach_to_oco [CompleteSpace E] (hb : b ∈ K)
     (hd : ∀ x ∈ K, ∀ y ∈ K, ‖x - y‖ ≤ D)
@@ -332,7 +332,7 @@ theorem uncentered_example :
   · rw [reward_pair, Real.inner_apply]
     norm_num
 
-/-- Algorithm 38 and Theorem 13.9 with a uniform distance bound.
+/-- Algorithm 39 and Theorem 13.9 with a uniform distance bound.
 The same rate applies to every cost sequence and every comparator,
 so taking the worst case over sequences preserves the bound. -/
 theorem approach_to_oco_uniform [CompleteSpace E] {B : Type*} {Y : Set B}

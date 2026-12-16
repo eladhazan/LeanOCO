@@ -69,7 +69,7 @@ theorem feedback_causal {a : (ℕ → E) → ℕ → E} (ha : Causal a) (d : B �
       ih s hs (fun i hi => he i (lt_trans hi hs))
     rw [feedback_eq ha, feedback_eq ha, he s hs, hh]
 
-/-- Algorithm 37 with an arbitrary causal OCO policy for the dual losses.
+/-- Algorithm 38 with an arbitrary causal OCO policy for the dual losses.
 The regret hypothesis only needs to hold on feasible reward streams.
 A single policy works at every horizon. -/
 theorem oco_to_approach [CompleteSpace E] {X : Set A} {Y : Set B}

@@ -6,10 +6,10 @@ public import LeanOCO.Chapter12.Moreau
 /-!
 # Boosting with a single weak learner
 
-Section 12.2.1. The learner sees the current context and past linear
+Algorithm 36 (§12.2.1). The learner sees the current context and past linear
 feedback. We invoke its pathwise guarantee on the sequence obtained by
 linearizing at its own amplified predictions. The projection and penalty
-are the ones used by Algorithm 36, without ball smoothing.
+are the ones used by Algorithm 37, without ball smoothing.
 -/
 
 @[expose] public section
@@ -40,7 +40,7 @@ theorem Supports.bound {F : E → ℝ} {x g : E} (hs : Supports F x g)
   apply le_of_mul_le_mul_right _ hg
   linarith only [hi, (abs_le.mp hu).2]
 
-/-- Amplified prediction. Only feedback at strictly earlier indices
+/-- Algorithm 36. Only feedback at strictly earlier indices
 enters the call to the learner. The parameter B is the loss scale. -/
 noncomputable def scaled (W : Learner A E) (a : ℕ → A) (c : E) (γ B : ℝ)
     (q : ℕ → E → E) (t : ℕ) : E :=
@@ -148,7 +148,7 @@ private theorem subgrad_spec {F : E → ℝ} {x : E}
   rw [subgrad, dite_eq_left he]
   exact he.choose_spec
 
-/-- Theorem of §12.2.1, with a concrete projection and subgradient
+/-- Theorem 12.2, with a concrete projection and subgradient
 selection. Take c = 0 to obtain the centered algorithm in the text. -/
 theorem regret (hw : IsWeak W K c H γ R T)
     (hK : Convex ℝ K) (hc : c ∈ K) (hcl : IsClosed K)

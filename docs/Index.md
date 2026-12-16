@@ -1,6 +1,6 @@
 # Proof guide and related work
 
-Numbering follows Elad Hazan, [*Introduction to Online Convex Optimization*, second edition, arXiv:1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=5). See the [complete numbered index](Book.md) for all 13 chapters. This guide gives additional proof components for Chapters 2–12 and pointers to related work. A link to an external module identifies a candidate for reuse. Its hypotheses, constants and quantifiers still need comparison with the book before it can count toward LeanOCO coverage.
+Numbering follows the revised manuscript of Elad Hazan’s [*Introduction to Online Convex Optimization*](https://arxiv.org/pdf/1909.05207v3#page=5). See [numbering changes](Book.md#numbering-changes) for the corresponding references in arXiv v3. The [complete numbered index](Book.md) covers all 13 chapters. This guide gives additional proof components for Chapters 2–12 and pointers to related work. A link to an external module identifies a candidate for reuse. Its hypotheses, constants and quantifiers still need comparison with the book before it can count toward LeanOCO coverage.
 
 The [verification notes](Corrections.md) describe all tracked corrections resolved in the revised manuscript, including [Chapter 13](Chapter13.md).
 
@@ -125,7 +125,7 @@ The [Chapter 11 notes](Chapter11.md) derive a strict majority from regret and pr
 
 ## Online boosting · Chapter 12
 
-[One call per round](Chapter12.md#boosting-with-a-single-weak-learner) suffices when the weak learner’s guarantee covers feedback chosen after its current prediction. The [two-expert example](Chapter12.md#two-experts-and-independent-copies) shows why an expected guarantee for fixed linear losses alone is insufficient. [Algorithm 36](Chapter12.md#algorithm-36-and-the-expected-regret-bound) uses independent copies to recover the expected bound in [Theorem 12.4](Chapter12.md#theorem-124-with-a-revised-radius).
+[Theorem 12.2](Chapter12.md#boosting-with-a-single-weak-learner) shows that the single call per round in [Algorithm 36](../LeanOCO/Chapter12/OneCall.lean#L45) suffices when the weak learner’s guarantee covers feedback chosen after its current prediction. The [two-expert example](Chapter12.md#two-experts-and-independent-copies) shows why an expected guarantee for fixed linear losses alone is insufficient. [Algorithm 37](Chapter12.md#algorithm-37-and-the-expected-regret-bound) uses independent copies to recover the expected bound in [Theorem 12.5](Chapter12.md#theorem-125-with-a-revised-radius).
 
 ## Chapter map
 

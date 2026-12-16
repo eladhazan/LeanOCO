@@ -5,7 +5,7 @@ public import LeanOCO.Chapter12.Refresh
 public import LeanOCO.Chapter12.Boost
 
 /-!
-# Algorithm 36 with independent copies
+# Algorithm 37 with independent copies
 
 Section 12.2.2. Each copy draws a whole random tape, with arbitrary
 probability law ν. The contexts, losses and comparator are fixed. We
@@ -94,7 +94,7 @@ private theorem local_step (hw : ∀ i < N, IsWeakInMean (W i) ν K c H γ R T)
   exact hu'.trans (add_le_add (add_le_add le_rfl
     (mul_le_mul_of_nonneg_left hlin.2 (fwWeight_pos i.val).le)) le_rfl)
 
-/-- Lemma 12.5 in expectation for independent copies. -/
+/-- Lemma 12.6 in expectation for independent copies. -/
 theorem smooth_regret_mean (hw : ∀ i < N, IsWeakInMean (W i) ν K c H γ R T)
     (hK : Convex ℝ K) (hc : c ∈ K) (hγ : 0 < γ) (hB : 0 < L*D)
     (hd : ∀ x ∈ K, ∀ y ∈ K, ‖x - y‖ ≤ D) (hb : 0 ≤ β)
@@ -129,7 +129,7 @@ variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [Nontrivia
 variable (μ : Measure E) [μ.IsAddHaarMeasure] {G : ℝ≥0} {f : ℕ → E → ℝ}
 local notation "d" => (Module.finrank ℝ E : ℝ)
 
-/-- Theorem 12.4 in expectation, with the same radius and constants. -/
+/-- Theorem 12.5 in expectation, with the same radius and constants. -/
 theorem boost_book_mean (hw : ∀ i < N, IsWeakInMean (W i) ν K c H γ R T)
     (hK : Convex ℝ K) (hc : c ∈ K) (hcl : IsClosed K) (hγ : 0 < γ)
     (hG : 0 < G) (hD : 0 < D) (hd : ∀ x ∈ K, ∀ y ∈ K, ‖x - y‖ ≤ D)

@@ -80,11 +80,14 @@
     "Theorem 11.2": "strict majority vote margin weak learner",
     "Algorithm 34": "oco eg exponential weights sample compression confidence amplification unweighted majority vote",
     "Algorithm 35": "ada boost weighted majority vote exponential reweighting",
-    "§12.2.1": "single weak learner one call per round adaptive linear feedback subgradient projection",
+    "Algorithm 36": "§12.2.1 single weak learner one call per round subgradient projection",
+    "Theorem 12.2": "§12.2.1 single weak learner one call per round adaptive linear feedback subgradient projection",
     "§12.2.2": "two experts sampled hedge randomized fixed sequence feedback absolute loss",
-    "Lemma 12.3": "ball smoothing error distance penalty projection",
-    "Theorem 12.4": "smoothing radius randomized expected regret independent copies",
-    "Algorithm 36": "frank wolfe independent copies weak online learners"
+    "Lemma 12.4": "ball smoothing error distance penalty projection",
+    "Theorem 12.5": "smoothing radius randomized expected regret independent copies",
+    "Algorithm 37": "frank wolfe independent copies weak online learners",
+    "Algorithm 38": "oco to blackwell approachability",
+    "Algorithm 39": "blackwell approachability to oco"
   };
   function makeChapter(chapter) {
     const group = element("details");
@@ -97,7 +100,7 @@
     refs.append(link("Proof notes", chapter.notes));
     if (chapter.number === 5) refs.append(link("FPL", "FPL.md"), link("AdaGrad", "AdaGrad.md"));
     const pdf = page[chapter.number - 1];
-    if (pdf) refs.append(link("Book PDF", "https://arxiv.org/pdf/1909.05207v3#page=" + pdf));
+    if (pdf) refs.append(link(chapter.number >= 12 ? "PDF (arXiv v3)" : "Book PDF", "https://arxiv.org/pdf/1909.05207v3#page=" + pdf));
     const list = element("ul", "", "chapteritems");
     const rows = chapter.items.map(item => {
       const row = element("li");

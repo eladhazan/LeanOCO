@@ -6,7 +6,7 @@ public import LeanOCO.Chapter02.Descent
 /-!
 # Smooth regret for the contextual cascade
 
-Hazan, *Introduction to Online Convex Optimization*, Lemma 12.5.
+Hazan, *Introduction to Online Convex Optimization*, Lemma 12.6.
 The proof applies unchanged to other smooth upper and lower models.
 -/
 
@@ -92,7 +92,7 @@ theorem gap_rate (hb : 0 ≤ β) (hN : 0 < N) (gap : ℕ → ℝ) (r : ℝ)
     ring
   exact sub_le_iff_le_add.mp (hrec.trans he)
 
-/-- Lemma 12.5. The comparison policy can be any finite mixture from
+/-- Lemma 12.6. The comparison policy can be any finite mixture from
 the convex hull. Normalization is internal to the cascade. -/
 theorem smooth_regret (hw : ∀ i < N, IsWeak (W i) K c H γ R T)
     (hK : Convex ℝ K) (hc : c ∈ K) (hγ : 0 < γ) (hB : 0 < L*D)
@@ -111,7 +111,7 @@ theorem smooth_regret (hw : ∀ i < N, IsWeak (W i) K c H γ R T)
   exact hs.trans (add_le_add (add_le_add le_rfl
     (mul_le_mul_of_nonneg_left hcomp (fwWeight_pos i).le)) le_rfl)
 
-/-- Algorithm 36 projects just the final state. -/
+/-- Algorithm 37 projects just the final state. -/
 noncomputable def predict (proj : E → E) (W : ℕ → Learner A E) (a : ℕ → A) (c : E)
     (γ B : ℝ) (g : ℕ → E → E) (N t : ℕ) : E :=
   proj (cascade W a c γ B g N t)

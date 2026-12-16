@@ -1,12 +1,12 @@
 [![Online Convex Optimization in Lean — LeanOCO, Elad Hazan](docs/assets/banner.svg)](https://www.ehazan.com/LeanOCO/)
 
-[**Explore the proofs →**](https://www.ehazan.com/LeanOCO/#proofs)  ·  [Book PDF](https://arxiv.org/pdf/1909.05207v3)  ·  [Chapter index](docs/Book.md)  ·  [Verification notes](docs/Corrections.md)  ·  [Check the proofs](#check-the-proofs)
+[**Explore the proofs →**](https://www.ehazan.com/LeanOCO/#proofs)  ·  [Book PDF (arXiv v3)](https://arxiv.org/pdf/1909.05207v3)  ·  [Chapter index](docs/Book.md)  ·  [Verification notes](docs/Corrections.md)  ·  [Check the proofs](#check-the-proofs)
 
 <a href="https://mitpress.mit.edu/9780262046985/introduction-to-online-convex-optimization/"><img align="right" width="112" alt="MIT Press second edition" src="https://mit-press-new-us.imgix.net/covers/9780262046985.jpg?auto=format&amp;w=298&amp;dpr=2&amp;q=80"></a>
 
 **Can one Frank–Wolfe step per round guarantee sublinear regret?** Yes. [Theorem 7.3](LeanOCO/Chapter07/OnlineConditionalGradient.lean#L113) gives a regret bound of $8DGT^{3/4}$ using only one call to a linear minimization oracle per round.
 
-LeanOCO connects Elad Hazan’s *Introduction to Online Convex Optimization* to Lean 4 proofs across **13 chapters**. The [index](docs/Book.md) maps **82 numbered results** and **38 numbered algorithms** to Lean, along with 16 definitions and one numbered example.
+LeanOCO connects Elad Hazan’s *Introduction to Online Convex Optimization* to Lean 4 proofs across **13 chapters**. The [index](docs/Book.md) maps **83 numbered results** and **39 numbered algorithms** to Lean, along with 16 definitions and one numbered example.
 
 <br clear="right">
 
@@ -19,9 +19,9 @@ LeanOCO connects Elad Hazan’s *Introduction to Online Convex Optimization* to 
 | [Theorem 5.8](LeanOCO/Chapter05/FPLSharp.lean#L186) | **Follow the perturbed leader.** The tuned bound $DG\sqrt{L\sigma T}$ is tight at every square horizon. | [Lower bound](docs/FPL.md#matching-lower-bound-at-every-square-horizon) |
 | [§5.4.1](LeanOCO/Chapter05/Euclidean.lean#L92) | **Mirror descent.** With a quadratic regularizer centered at the initial play and a fixed step, the agile update recovers projected online gradient descent. | [Equivalence](docs/Chapter05.md#quadratic-mirror-descent) |
 
-The numbering follows the [second edition, arXiv v3](https://arxiv.org/abs/1909.05207v3). The [chapter notes](docs/Book.md) give the precise hypotheses, the model for each algorithm and any changes to the published statements. The index excludes exercises.
+The index follows the revised manuscript. See [numbering changes](docs/Book.md#numbering-changes) for the corresponding references in [arXiv v3](https://arxiv.org/abs/1909.05207v3). The [chapter notes](docs/Book.md) give the precise hypotheses, the model for each algorithm and any changes to the published statements. The index excludes exercises.
 
-**Recent proofs** in [Chapter 12](docs/Chapter12.md) show when [one call per round](LeanOCO/Chapter12/OneCall.lean#L153) suffices for online boosting. A [two-expert example](docs/Chapter12.md#two-experts-and-independent-copies) illustrates why the timing of the feedback matters. For fixed contexts and losses, [independent copies](LeanOCO/Chapter12/Product.lean#L133) give Theorem 12.4 in expectation.
+**Recent proofs** in [Chapter 12](docs/Chapter12.md) include [Algorithm 36](LeanOCO/Chapter12/OneCall.lean#L45) and [Theorem 12.2](LeanOCO/Chapter12/OneCall.lean#L153), which show when one call per round suffices for online boosting. A [two-expert example](docs/Chapter12.md#two-experts-and-independent-copies) illustrates why the timing of the feedback matters. For fixed contexts and losses, [independent copies](LeanOCO/Chapter12/Product.lean#L133) give Theorem 12.5 in expectation.
 
 ## Check the proofs
 

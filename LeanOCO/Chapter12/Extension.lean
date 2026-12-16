@@ -8,8 +8,8 @@ public import Mathlib.Analysis.Normed.Module.Convex
 /-!
 # Ball smoothing of distance-penalized losses
 
-Hazan, *Introduction to Online Convex Optimization*, Definition 12.2
-and Lemma 12.3. We retain the exact average radius of the ball. A loss
+Hazan, *Introduction to Online Convex Optimization*, Definition 12.3
+and Lemma 12.4. We retain the exact average radius of the ball. A loss
 with Lipschitz constant G generally has constant 2G after penalization.
 -/
 
@@ -80,7 +80,7 @@ theorem projection_penalty (p : E → E) (hf : LipschitzWith G f) (x : E) :
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 variable (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- Definition 12.2 for any projection p and nonnegative penalty κ. -/
+/-- Definition 12.3 generalized to any projection p and nonnegative penalty κ. -/
 noncomputable def extension (p : E → E) (κ : ℝ≥0) (δ : ℝ) (f : E → ℝ) :=
   ballSmooth μ δ (penalize p κ f)
 
@@ -130,7 +130,7 @@ private theorem extension_split (hp : ∀ x, IsProjection K x (p x)) (hf : Conti
   rw [integral_add (hi hf) (hi ((distance_lipschitz hp).continuous.const_mul (κ : ℝ))),
     integral_const_mul, add_div, mul_div_assoc]
 
-/-- Lemma 12.3(2). The projection improves the extension up to δG
+/-- Lemma 12.3(2) of arXiv v3. Projection improves the extension up to δG
 by applying Jensen to the distance penalty alone. -/
 theorem projection_extension (hp : ∀ x, IsProjection K x (p x)) (hK : Convex ℝ K)
     (hδ : 0 < δ) (hl : LipschitzWith G f) (x : E) :
@@ -190,7 +190,7 @@ theorem smoothing_error (hδ : 0 < δ) (hl : LipschitzWith G f) (x : E) :
   rw [ballSmooth_center, sub_le_iff_le_add, div_le_iff₀ (ball_volume_pos μ hδ)]
   linarith only [h]
 
-/-- Lemma 12.3(1), corrected for the additional Lipschitz constant of
+/-- A sharper form of Lemma 12.4(1) accounting for the Lipschitz constant of
 the penalty. Convexity controls the sign of the error. -/
 theorem extension_error (hp : ∀ x, IsProjection K x (p x)) (hK : Convex ℝ K)
     (hδ : 0 < δ) (hf : ConvexOn ℝ Set.univ f) (hl : LipschitzWith G f)
@@ -259,7 +259,7 @@ theorem extension_ball_counterexample (hd : 1 < d) (hδ : 0 < δ)
   linarith only [hm,mul_lt_mul_of_pos_left he hv]
 
 omit [Nontrivial E] in
-/-- Lemma 12.3(1) in the revised text. Lemma 2.8 applies directly
+/-- Lemma 12.4(1) in the revised text. Lemma 2.8 applies directly
 to the penalized loss, which agrees with f on K. -/
 theorem extension_error_book (hp : ∀ x, IsProjection K x (p x)) (hδ : 0 < δ)
     (hl : LipschitzWith G f) {x : E} (hx : x ∈ K) :

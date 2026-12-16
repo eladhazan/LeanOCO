@@ -1,6 +1,8 @@
 # Blackwell approachability and online convex optimization
 
-[Hazan, *Introduction to Online Convex Optimization*, Chapter 13, pp. 207–218](https://arxiv.org/pdf/1909.05207v3#page=229) · [Lean sources](../LeanOCO/Chapter13)
+[Hazan, *Introduction to Online Convex Optimization*, Chapter 13, pp. 207–218 (arXiv v3)](https://arxiv.org/pdf/1909.05207v3#page=229) · [Lean sources](../LeanOCO/Chapter13)
+
+Algorithm numbers follow the [revised manuscript](Book.md#numbering-changes).
 
 ## The characterization and its hypotheses
 
@@ -30,7 +32,7 @@ For the converse, fix $y$ and consider the compact convex set $C=\{s-U(x,y):s\in
 
 The row can depend on $w$. Requiring a single row to hit the target for every column would be too strong. In a binary game with $U(x,y)=x_0-y_0$ and $S=\{0\}$, the response condition holds while every fixed mixed row misses by at least $1/2$ against some pure column.
 
-In **Algorithm 37**, choose $w_t$ from past losses, play $O(w_t)$, observe $y_t$, and then form the current loss $h_S(w)-\langle w,U_t\rangle$ using $U_t=U(O(w_t),y_t)$. Minimizing this loss is equivalent to maximizing the concave reward in the book. Theorem 13.7 gives
+In **Algorithm 38**, choose $w_t$ from past losses, play $O(w_t)$, observe $y_t$, and then form the current loss $h_S(w)-\langle w,U_t\rangle$ using $U_t=U(O(w_t),y_t)$. Minimizing this loss is equivalent to maximizing the concave reward in the book. Theorem 13.7 gives
 
 $$
 \mathrm{dist}(\bar U_T,S)\le \frac{R_T}{T}.
@@ -40,7 +42,7 @@ The theorem `oco_to_approach` constructs a causal strategy from a separating ora
 
 ## The reverse reduction
 
-[Polar.lean](../LeanOCO/Chapter13/Polar.lean) formalizes Lemma 13.8, Algorithm 38, Theorem 13.9 and the best response argument of §13.3.3. For any basepoint $b$, use the Euclidean product and define
+[Polar.lean](../LeanOCO/Chapter13/Polar.lean) formalizes Lemma 13.8, Algorithm 39, Theorem 13.9 and the best response argument of §13.3.3. For any basepoint $b$, use the Euclidean product and define
 
 $$
 a_b(u)=(1,u-b),\qquad

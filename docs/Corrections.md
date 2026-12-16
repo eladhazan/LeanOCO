@@ -4,7 +4,7 @@
 
 [Resolved in the revised manuscript](#resolved-in-the-revised-manuscript) · [Outstanding issues](#outstanding-issues) · [Proof index](Book.md)
 
-Numbering follows the [public PDF, arXiv v3](https://arxiv.org/pdf/1909.05207v3). Resolved changes appear in the revised manuscript. The PDF still has the earlier text, so the examples below remain relevant to readers of that edition. An item stays open until the manuscript addresses it, even if Lean already verifies a proposed fix.
+Numbering follows the revised manuscript. The [numbering changes](Book.md#numbering-changes) give the corresponding references in the [public PDF, arXiv v3](https://arxiv.org/pdf/1909.05207v3). Resolved changes appear in the revised manuscript. The PDF still has the earlier text, so the examples below remain relevant to readers of that edition. An item stays open until the manuscript addresses it, even if Lean already verifies a proposed fix.
 
 ## Resolved in the revised manuscript
 
@@ -96,18 +96,18 @@ Numbering follows the [public PDF, arXiv v3](https://arxiv.org/pdf/1909.05207v3)
 
 | Reference | What changed |
 | --- | --- |
-| [Definition 12.1 and Algorithm 36](Chapter12.md#from-a-weak-learner-to-a-mixture-of-policies) | The binary loss is negative correlation. The weak guarantee includes $\gamma=1$, and the algorithm divides linear feedback by $2GD$ to give it range at most one. |
-| [Lemma 12.3](Chapter12.md#ball-smoothing-and-the-projection-step) | The penalized loss introduced in §12.2.1 is $2G$-Lipschitz. Smoothing changes its value on $K$ by at most $2G\delta$, and the smoothed value at any point bounds the original loss of its projection. |
-| [Theorem 12.4](Chapter12.md#theorem-124-with-a-revised-radius) | The revised radius $\delta=D/(\gamma\sqrt N)$ gives regret at most $6dGDT/(\gamma\sqrt N)+2GD R/\gamma$. For fixed contexts and losses, the [expected regret bound](../LeanOCO/Chapter12/Product.lean#L133) uses independent copies, each with a guarantee for fixed sequences of linear losses. |
+| [Definition 12.1](Chapter12.md#from-a-weak-learner-to-a-mixture-of-policies) and [Algorithm 37](Chapter12.md#algorithm-37-and-the-expected-regret-bound) | The binary loss is negative correlation. The weak guarantee includes $\gamma=1$, and the algorithm divides linear feedback by $2GD$ to give it range at most one. |
+| [Lemma 12.4](Chapter12.md#ball-smoothing-and-the-projection-step) | The penalized loss introduced in §12.2.1 is $2G$-Lipschitz. Smoothing changes its value on $K$ by at most $2G\delta$, and the smoothed value at any point bounds the original loss of its projection. |
+| [Theorem 12.5](Chapter12.md#theorem-125-with-a-revised-radius) | The revised radius $\delta=D/(\gamma\sqrt N)$ gives regret at most $6dGDT/(\gamma\sqrt N)+2GD R/\gamma$. For fixed contexts and losses, the [expected regret bound](../LeanOCO/Chapter12/Product.lean#L133) uses independent copies, each with a guarantee for fixed sequences of linear losses. |
 
 ### Chapter 13 · Blackwell approachability
 
 | Reference | What changed |
 | --- | --- |
 | [Theorem 13.4 and Lemma 13.6](Chapter13.md#the-characterization-and-its-hypotheses) | Definition 13.2 allows an arbitrary payoff. The characterization and its minimax proof assume continuity and affinity in each argument separately. For $U(x,y)=(x-y)^2$ on $[0,1]$, every column admits a zero payoff, yet the farther endpoint forces a payoff of at least $1/4$ each round. |
-| [Lemma 13.6 and Algorithm 37](Chapter13.md#the-forward-reduction) | The proof starts with $\max_y\min_x\mathrm{dist}(U(x,y),S)$, allowing the response to depend on the column. The algorithm chooses a direction from past observations, plays its response, observes the payoff and forms the current reward. Given the directional oracle, the payoff need not be affine. |
+| [Lemma 13.6 and Algorithm 38](Chapter13.md#the-forward-reduction) | The proof starts with $\max_y\min_x\mathrm{dist}(U(x,y),S)$, allowing the response to depend on the column. The algorithm chooses a direction from past observations, plays its response, observes the payoff and forms the current reward. Given the directional oracle, the payoff need not be affine. |
 | [Lemma 13.8 and §13.3.3](Chapter13.md#the-reverse-reduction) | Translating the decision set to contain the origin justifies the diameter bound. For Blackwell’s theorem, intersect the polar with a closed ball containing all rewards. |
-| [Algorithm 38 and Theorem 13.9](Chapter13.md#the-reverse-reduction) | The game receives linearized costs. Pairing its average payoff with the lifted comparator and using convexity gives the regret bound for the original costs. The approachability rate holds uniformly over cost sequences. |
+| [Algorithm 39 and Theorem 13.9](Chapter13.md#the-reverse-reduction) | The game receives linearized costs. Pairing its average payoff with the lifted comparator and using convexity gives the regret bound for the original costs. The approachability rate holds uniformly over cost sequences. |
 
 ## Outstanding issues
 

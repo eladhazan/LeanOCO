@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Convex.Combination
 
 Hazan, *Introduction to Online Convex Optimization*, §13.2.
 Projection supplies an explicit maximizing direction for Lemma 13.5.
-For Algorithm 37 the payoff at round t is used in that round's
+For Algorithm 38 the payoff at round t is used in that round's
 objective, after the row player and the opponent have played.
 -/
 

@@ -1,10 +1,24 @@
 # The OCO book in Lean
 
-This guide follows the [second edition, arXiv v3](https://arxiv.org/pdf/1909.05207v3). Each chapter begins with a link to its proof notes. Each row points to a Lean declaration, sometimes one of several needed for the result. For alternatives and the exact hypotheses see the notes and the [statement checks](Corrections.md).
+This guide follows the revised manuscript. See [numbering changes](#numbering-changes) for the corresponding references in the [public PDF, arXiv v3](https://arxiv.org/pdf/1909.05207v3). Each chapter begins with a link to its proof notes. Each row points to a Lean declaration, sometimes one of several needed for the result. For alternatives and the exact hypotheses see the notes and the [statement checks](Corrections.md).
 
-The tables cover 82 numbered results, 16 definitions, one numbered example and 38 numbered algorithms. Two further entries cover the one-call theorem and the two-expert example in the revised manuscript. The chapter notes give the assumptions and describe any revisions to the statements in arXiv v3. An algorithm may appear as a recursion, a specification of legal runs or a reduction with an oracle. The index excludes exercises.
+The tables cover 83 numbered results, 16 definitions, one numbered example and 39 numbered algorithms. A separate entry covers the two-expert example in §12.2.2. The chapter notes give the assumptions and describe any revisions to the statements in arXiv v3. An algorithm may appear as a recursion, a specification of legal runs or a reduction with an oracle. The index excludes exercises.
 
 [Proof dependencies and related projects](Index.md) · [Axiom audit](../Audit.lean)
+
+## Numbering changes
+
+The revised manuscript adds Algorithm 36 and Theorem 12.2 in §12.2.1. All other changes in numbering are listed below.
+
+| Topic | Revised manuscript | arXiv v3 |
+| --- | --- | --- |
+| Extension operator | Definition 12.3 | Definition 12.2 |
+| Extension bounds | Lemma 12.4 | Lemma 12.3 |
+| Online boosting with several learners | Algorithm 37 | Algorithm 36 |
+| Regret bound for online boosting | Theorem 12.5 | Theorem 12.4 |
+| Regret on smooth losses | Lemma 12.6 | Lemma 12.5 |
+| From OCO to approachability | Algorithm 38 | Algorithm 37 |
+| From approachability to OCO | Algorithm 39 | Algorithm 38 |
 
 [Ch. 1](#chapter-1) · [Ch. 2](#chapter-2) · [Ch. 3](#chapter-3) · [Ch. 4](#chapter-4) · [Ch. 5](#chapter-5) · [Ch. 6](#chapter-6) · [Ch. 7](#chapter-7) · [Ch. 8](#chapter-8) · [Ch. 9](#chapter-9) · [Ch. 10](#chapter-10) · [Ch. 11](#chapter-11) · [Ch. 12](#chapter-12) · [Ch. 13](#chapter-13)
 
@@ -212,13 +226,14 @@ The tables cover 82 numbered results, 16 definitions, one numbered example and 3
 | Book item | Lean declaration | What it covers |
 | --- | --- | --- |
 | Definition 12.1 | [`IsWeak`](../LeanOCO/Chapter12/Weak.lean#L35) | Weak online learner |
-| §12.2.1 | [`OneCall.regret`](../LeanOCO/Chapter12/OneCall.lean#L153), [`scaled_causal`](../LeanOCO/Chapter12/OneCall.lean#L59) | One-call boosting with feedback chosen after observing the current prediction |
+| Algorithm 36 | [`OneCall.scaled`](../LeanOCO/Chapter12/OneCall.lean#L45), [`scaled_causal`](../LeanOCO/Chapter12/OneCall.lean#L59) | Boosting with one call to the weak learner per round |
+| Theorem 12.2 | [`OneCall.regret`](../LeanOCO/Chapter12/OneCall.lean#L153), [`regret_of_supports`](../LeanOCO/Chapter12/OneCall.lean#L79) | One-call boosting with feedback chosen after observing the current prediction |
 | §12.2.2 | [`fixed_sequence`](../LeanOCO/Chapter12/SampledHedge.lean#L86), [`absolute_regret`](../LeanOCO/Chapter12/TwoExperts.lean#L64), [`linear_regret`](../LeanOCO/Chapter12/TwoExperts.lean#L85) | Sampled Hedge on fixed losses and the two-expert example |
-| Definition 12.2 | [`extension`](../LeanOCO/Chapter12/Extension.lean#L84) | Ball smoothing of the penalized loss |
-| Lemma 12.3 | [`extension_error_book`](../LeanOCO/Chapter12/Extension.lean#L264), [`projection_le_extension`](../LeanOCO/Chapter12/Extension.lean#L117) | Approximation on the decision set and comparison after projection |
-| Theorem 12.4 | [`boost_book`](../LeanOCO/Chapter12/Boost.lean#L121), [`boost_book_mean`](../LeanOCO/Chapter12/Product.lean#L133) | Online boosting with constant 6, including the expected bound for independent copies |
-| Lemma 12.5 | [`smooth_regret`](../LeanOCO/Chapter12/Regret.lean#L97), [`smooth_regret_mean`](../LeanOCO/Chapter12/Product.lean#L98) | Regret on smooth proxy losses and its expectation |
-| Algorithm 36 | [`boost`](../LeanOCO/Chapter12/Boost.lean#L60) | Cascade of weak learners followed by projection |
+| Definition 12.3 | [`extension`](../LeanOCO/Chapter12/Extension.lean#L84) | Ball smoothing of the penalized loss |
+| Lemma 12.4 | [`extension_error_book`](../LeanOCO/Chapter12/Extension.lean#L264), [`projection_le_extension`](../LeanOCO/Chapter12/Extension.lean#L117) | Approximation on the decision set and comparison after projection |
+| Theorem 12.5 | [`boost_book`](../LeanOCO/Chapter12/Boost.lean#L121), [`boost_book_mean`](../LeanOCO/Chapter12/Product.lean#L133) | Online boosting with constant 6, including the expected bound for independent copies |
+| Lemma 12.6 | [`smooth_regret`](../LeanOCO/Chapter12/Regret.lean#L97), [`smooth_regret_mean`](../LeanOCO/Chapter12/Product.lean#L98) | Regret on smooth proxy losses and its expectation |
+| Algorithm 37 | [`boost`](../LeanOCO/Chapter12/Boost.lean#L60) | Cascade of weak learners followed by projection |
 
 ## Chapter 13
 
@@ -235,5 +250,5 @@ The tables cover 82 numbered results, 16 definitions, one numbered example and 3
 | Theorem 13.7 | [`approach_of_regret`](../LeanOCO/Chapter13/Support.lean#L105) | Regret to distance for average payoff |
 | Lemma 13.8 | [`polar_distance_le`](../LeanOCO/Chapter13/Polar.lean#L122) | Distance to the polar after recentering at a feasible point |
 | Theorem 13.9 | [`approach_to_oco_uniform`](../LeanOCO/Chapter13/Polar.lean#L338) | Regret bound for all cost sequences and comparators |
-| Algorithm 37 | [`oco_to_approach`](../LeanOCO/Chapter13/Approach.lean#L75) | Causal reduction from OCO to approachability |
-| Algorithm 38 | [`approach_to_oco`](../LeanOCO/Chapter13/Polar.lean#L276) | Approachability to online optimization via supporting gradients |
+| Algorithm 38 | [`oco_to_approach`](../LeanOCO/Chapter13/Approach.lean#L75) | Causal reduction from OCO to approachability |
+| Algorithm 39 | [`approach_to_oco`](../LeanOCO/Chapter13/Polar.lean#L276) | Approachability to online optimization via supporting gradients |

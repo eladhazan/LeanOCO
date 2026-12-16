@@ -7,7 +7,7 @@ public import LeanOCO.Chapter02.Reduction
 /-!
 # Online boosting against a convex hull of policies
 
-Hazan, *Introduction to Online Convex Optimization*, Theorem 12.4.
+Hazan, *Introduction to Online Convex Optimization*, Theorem 12.5.
 We apply the cascade to the ball-smoothed penalty with its full 2G
 Lipschitz constant. The book bound uses the maximum radius. A sharper variant uses the mean.
 -/
@@ -54,7 +54,7 @@ theorem extension_models (hp : ∀ x, IsProjection K x (p x)) (hK : Convex ℝ K
       norm_fderiv_le_of_lipschitz (x₀ := x) ℝ
         (ballSmooth_lipschitz μ hδ (penalty_lipschitz hp (hl t ht) G))
 
-/-- Algorithm 36. If the center is zero this uses the book's rescaling.
+/-- Algorithm 37. If the center is zero this uses the book's rescaling.
 The feedback range is at most 2GD, so we divide by 2GD before passing
 the linear functions to the weak learners. -/
 noncomputable def boost (p : E → E) (W : ℕ → Learner A E) (a : ℕ → A) (c : E)
@@ -116,7 +116,7 @@ theorem boost_tuned (hw : ∀ i < N, IsWeak (W i) K c H γ R T)
   rw [Real.sq_sqrt (by positivity)]
   ring
 
-/-- Theorem 12.4 with δ = D/(γ√N) and the leading constant 6.
+/-- Theorem 12.5 with δ = D/(γ√N) and the leading constant 6.
 The projection costs nothing and the comparator costs at most 2Gδ per round. -/
 theorem boost_book (hw : ∀ i < N, IsWeak (W i) K c H γ R T)
     (hK : Convex ℝ K) (hc : c ∈ K) (hcl : IsClosed K) (hγ : 0 < γ)

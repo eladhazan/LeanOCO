@@ -11,7 +11,7 @@ public import Mathlib.Tactic.Module
 Hazan, *Introduction to Online Convex Optimization*, §§12.2–12.4.
 The weak learner sees the current context and past feedback. A shared
 baseline c allows us to work in arbitrary coordinates. Taking c = 0
-recovers the scaling operation in Algorithm 36.
+recovers the scaling operation in Algorithm 37.
 -/
 
 @[expose] public section
@@ -150,7 +150,7 @@ theorem cascade_causal (W : ℕ → Learner A E) (c : E) (γ B : ℝ)
     simp only [cascade, response, normalize, h₁, h₂, ih ha hg]
 
 /-- At every stage the state belongs to the domain dilated by 1/γ
-around c. This is the diameter estimate needed for Lemma 12.5. -/
+around c. This is the diameter estimate needed for Lemma 12.6. -/
 theorem cascade_mem_of_feasible {W : ℕ → Learner A E}
     (hw : ∀ i < N, ∀ a g, ∀ t < T, response (W i) a g t ∈ K)
     (hK : Convex ℝ K) (hc : c ∈ K)
