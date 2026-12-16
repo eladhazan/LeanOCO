@@ -306,6 +306,7 @@ theorem IsGame.responsive_of_separable [CompleteSpace E] (h : IsGame X Y U)
       a • (s - U x y) + b • (t - U z y)
     rw [h.affine_row _ hx _ hz _ hy a b ha hb hab, smul_sub, smul_sub, sub_add_sub_comm]
   obtain ⟨w, hw, he⟩ := (distance_duality hn hck hcc (0 : E)).1
+  change inner ℝ w (0 : E) - support C w = infDist (0 : E) C at he
   obtain ⟨x, hx, hr⟩ := hor w hw
   obtain ⟨s, hs, hm⟩ := support_max hne hk w
   have hmem : s - U x y ∈ C := ⟨(x,s),⟨hx,hs⟩,rfl⟩
