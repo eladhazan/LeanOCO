@@ -59,10 +59,11 @@ theorem uniform_loss_tail (X : H → Fin T → Ω → ℝ) (L : H → ℝ)
     have hc : 0 ≤ T * ε / 2 := by positivity
     have hp := g.measure_ge_le hc
     have hn := g.neg.measure_ge_le hc
-    have hd : -(T * ε / 2)^2 / (2 * (↑((T : ℝ≥0) * ((1 : ℝ≥0) / 2)^2) : ℝ)) =
+    have hd : -(T * ε / 2)^2 / (2 * (↑((T : ℝ≥0) * ((1 : ℝ≥0) / 2)^2 : ℝ≥0) : ℝ)) =
         -(T * ε^2 / 2) := by
       push_cast
-      field_simp <;> ring
+      field_simp
+      <;> ring
     rw [hd] at hp hn
     rw [two_mul]
     refine le_trans (measureReal_mono ?_) ((measureReal_union_le _ _).trans (add_le_add hp hn))

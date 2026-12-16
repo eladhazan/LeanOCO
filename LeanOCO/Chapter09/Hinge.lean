@@ -57,9 +57,10 @@ theorem scaled_convex (hB : 0 < B) (v : Z → E) (z : Z) :
 noncomputable def feature (v : Z → E) (s : Fin T → Z) (t : ℕ) : E :=
   if h : t < T then v (s ⟨t,h⟩) else 0
 
+omit [InnerProductSpace ℝ E] in
 private theorem feature_at (v : Z → E) (s : Fin T → Z) (t : Fin T) :
     feature v s t.val = v (s t) := by
-  rw [feature, dif_pos t.isLt]
+  rw [feature, dite_eq_left t.isLt]
 
 /-- Algorithm 8 with diameter 2B and subgradient norm at most one. -/
 noncomputable def path (B : ℝ) (v : Z → E) (proj : E → E) (s : Fin T → Z) : ℕ → E :=
@@ -77,7 +78,7 @@ theorem predictable (B : ℝ) (v : Z → E) (proj : E → E) :
     | succ n ih =>
       have hn' : n < T := lt_trans (show n < t.val from hn) t.isLt
       have hf : feature v s n = feature v s' n := by
-        simp only [feature, dif_pos hn', h ⟨n,hn'⟩ (show n < t.val from hn)]
+        simp only [feature, dite_eq_left hn', h ⟨n,hn'⟩ (show n < t.val from hn)]
       have hp := ih (Nat.le_of_succ_le hn)
       unfold path at hp ⊢
       simp only [ogd, hp, hf]
@@ -112,7 +113,7 @@ theorem regret (hB : 0 < B) (hv : ∀ z, ‖v z‖ ≤ 1)
       unfold active
       split
       · simp
-      · simpa only [feature, dif_pos ht] using hv (s ⟨t,ht⟩)) (by
+      · simpa only [feature, dite_eq_left ht] using hv (s ⟨t,ht⟩)) (by
       intro t _ w _
       rw [inner_neg_left, ← sub_eq_add_neg]
       exact hinge_support _ _ _) hu

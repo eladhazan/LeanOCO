@@ -39,7 +39,7 @@ theorem measure_fixed_compression (I : Finset (Fin m)) (err : (I → Z) → Set 
     (Measure.pi (fun _ : Fin m => μ)).real (compressionBad μ I err ε) ≤
       (1-ε)^(m-I.card) := by
   let p : Fin m → Prop := fun i => i ∈ I
-  letI : DecidablePred p := fun i => inferInstanceAs (Decidable (i ∈ I))
+  let : DecidablePred p := fun i => inferInstanceAs (Decidable (i ∈ I))
   let J := {i : Fin m // ¬p i}
   let e := MeasurableEquiv.piEquivPiSubtypeProd (fun _ : Fin m => Z) p
   let P := Measure.pi (fun _ : Subtype p => μ)
@@ -47,7 +47,12 @@ theorem measure_fixed_compression (I : Finset (Fin m)) (err : (I → Z) → Set 
   let E := e.symm ⁻¹' compressionBad μ I err ε
   have hE : MeasurableSet E := e.symm.measurable hbad
   have hp : MeasurePreserving e (Measure.pi (fun _ : Fin m => μ)) (P.prod Q) :=
-    measurePreserving_piEquivPiSubtypeProd (α := fun _ : Fin m => Z) (fun _ => μ) p
+    by
+      convert! measurePreserving_piEquivPiSubtypeProd (α := fun _ : Fin m => Z)
+        (fun _ => μ) p using 1
+      all_goals
+        unfold P Q
+        congr 2 <;> exact Subsingleton.elim _ _
   have hc : Fintype.card J = m - I.card := by
     unfold J
     rw [Fintype.card_subtype_compl, Fintype.card_fin]
@@ -113,7 +118,7 @@ theorem measure_compression_tail (err : ∀ I : Finset (Fin m), (I → Z) → Se
       (m.choose k : ℝ) * (1-ε)^(m-k) := by
   let S := (univ : Finset (Fin m)).powersetCard k
   let F := fun I : Finset (Fin m) => compressionBad μ I (err I) ε
-  refine le_trans (measureReal_mono (s₂ := ⋃ I ∈ S, F I) ?_)
+  refine le_trans (measureReal_mono (s₂ := ⋃ I ∈ S, F I) ?_ (measure_ne_top _ _))
     ((measureReal_biUnion_finset_le S F).trans ?_)
   · rintro s ⟨I,hI,hs⟩
     exact Set.mem_iUnion₂.mpr ⟨I, mem_powersetCard.mpr ⟨subset_univ I,hI⟩, hs⟩

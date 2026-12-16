@@ -56,7 +56,7 @@ theorem SamplingGap.partialSums (h : SamplingGap μ F g) :
     MeasureTheory.Martingale (fun n ω => ∑ i ∈ range n, g i ω) F μ := by
   apply martingale_of_condExp_sub_eq_zero_nat
   · intro n
-    refine Finset.stronglyMeasurable_sum _ fun i hi => ?_
+    refine Finset.stronglyMeasurable_fun_sum (f := g) (range n) fun i hi => ?_
     exact (h.observed i).mono (F.mono (Nat.succ_le_of_lt (mem_range.mp hi)))
   · intro n
     exact integrable_finsetSum _ (fun i _ => h.integrable i)

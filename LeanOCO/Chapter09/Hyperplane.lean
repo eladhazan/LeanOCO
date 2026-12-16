@@ -125,13 +125,12 @@ theorem feasible {s : Finset Z} {w : E}
     simp only [Set.mem_iInter]
     intro z hz
     by_cases hy : y z = true
-    · simp only [constraint, Set.mem_setOf_eq, hy, ↓reduceIte, real_inner_smul_left]
+    · simp only [constraint, Set.mem_ofPred_eq, hy, ↓reduceIte, real_inner_smul_left]
       exact mul_nonneg (inv_nonneg.mpr hp.le) ((hw z hz).mp hy)
     · have h := mul_le_mul_of_nonneg_left (hm z hz) (inv_nonneg.mpr hp.le)
       rw [inv_mul_cancel₀ hp.ne'] at h
-      simp only [constraint, Set.mem_setOf_eq, hy, ↓reduceIte]
-      rw [real_inner_smul_left, inner_neg_right]
-      simpa only [g, hy, ↓reduceIte] using h
+      simp [constraint, hy, real_inner_smul_left, inner_neg_right]
+      simpa [g, hy] using h
   · refine ⟨0, ?_⟩
     simp only [Set.mem_iInter]
     exact fun z hz => False.elim (hs ⟨z,hz⟩)
@@ -161,7 +160,7 @@ theorem hyperplane_compression [FiniteDimensional ℝ E] {s : Finset Z} {w : E}
   have htne : (⋂ z ∈ t, constraint x y z).Nonempty := ⟨u,hu'.mem⟩
   have he : decode x y t = u := by
     unfold decode
-    rw [dif_pos htne]
+    rw [dite_eq_left htne]
     exact (projection_spec _ _ _ _).unique hu'
       (convex_iInter fun z => convex_iInter fun _ => constraint_convex x y z)
   refine ⟨t, ht, hn, ?_⟩
@@ -172,7 +171,7 @@ theorem hyperplane_compression [FiniteDimensional ℝ E] {s : Finset Z} {w : E}
   have hc := h z hz
   by_cases hy : y z = true
   · simpa [constraint, hy] using hc
-  · simp only [constraint, Set.mem_setOf_eq, hy, ↓reduceIte, inner_neg_right] at hc
+  · simp [constraint, hy, inner_neg_right] at hc
     exact iff_of_false hy (by linarith)
 
 end LeanOCO.Chapter09.Hyperplane
