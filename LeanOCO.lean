@@ -42,6 +42,8 @@ public import LeanOCO.Chapter08.Minimax
 public import LeanOCO.Chapter08.Algorithm
 public import LeanOCO.Chapter08.Play
 public import LeanOCO.Chapter08.Sion
+public import LeanOCO.Chapter08.LPGame
+public import LeanOCO.Chapter08.SDP
 public import LeanOCO.Chapter09.Compression
 public import LeanOCO.Chapter09.Exercises
 public import LeanOCO.Chapter09.MeasureAzuma

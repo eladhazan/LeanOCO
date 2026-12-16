@@ -177,6 +177,10 @@ run_cmd do
 #print axioms LeanOCO.Chapter08.convex_concave_minimax
 #print axioms LeanOCO.Chapter08.repeated_payoff_bounds
 #print axioms LeanOCO.Chapter08.repeated_payoff_tendsto
+#print axioms LeanOCO.Chapter08.lpGame_skew
+#print axioms LeanOCO.Chapter08.lpGame_iff_optimal
+#print axioms LeanOCO.Chapter08.sdp_response
+#print axioms LeanOCO.Chapter08.sdp_gap
 
 #print axioms LeanOCO.Chapter09.no_free_lunch
 #print axioms LeanOCO.Chapter09.finite_agnostic_pac

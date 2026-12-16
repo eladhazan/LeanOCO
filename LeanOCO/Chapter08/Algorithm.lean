@@ -29,6 +29,7 @@ def BestReplies (A : I → J → ℝ) (T : ℕ) (y : ℕ → J → ℝ) : Prop :
   (∀ t, InSimplex (y t)) ∧ ∀ t < T, ∀ q, InSimplex q →
     payoff A (gameRows A T y t) q ≤ payoff A (gameRows A T y t) (y t)
 
+omit [Fintype I] in
 private theorem row_bound (hA : ∀ i j, |A i j| ≤ 1) {q : J → ℝ} (hq : InSimplex q)
     (i : I) : |rowCost A q i| ≤ 1 := by
   unfold rowCost
@@ -66,7 +67,7 @@ theorem game_regret (hA : ∀ i j, |A i j| ≤ 1) (hy : ∀ t, InSimplex (y t))
       ∑ t ∈ range T, payoff A p (y t) + 2 * Real.sqrt (2 * T * Real.log (Fintype.card I)) := by
   have h := eg_linear_regret_le (g := fun t => rowCost A (y t)) (T := T)
     (G := 1) zero_le_one hp (fun t _ => row_bound hA (hy t))
-  rw [← sub_le_iff_le_add, ← sum_sub_distrib]
+  rw [← sub_le_iff_le_add', ← sum_sub_distrib]
   rw [mul_one] at h
   refine le_trans (le_of_eq ?_) h
   apply sum_congr rfl
