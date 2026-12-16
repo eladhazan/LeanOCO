@@ -1,7 +1,7 @@
 module
 
 public import LeanOCO.Chapter11.Strong
-public import LeanOCO.Chapter11.Rates
+public import LeanOCO.Chapter11.SampleSize
 
 /-!
 # Generalization with a fixed-confidence weak learner
@@ -71,11 +71,32 @@ theorem eg_amplified [NeZero m] (p : Law X) (y : X → Bool) (W : Learner X k)
   · unfold sampleFailure
     have hz : ∀ h : X → Bool, ¬ 16 * k * log (m/δ)^2 / (γ^2 * m) <
         p.prob (fun z => h z ≠ y z) := fun h => not_lt.mpr ((p.prob_le_one _).trans he)
-    simp only [ind, if_neg (hz _), Policy.sampleTree_const, Law.avg_const]
+    simp only [ind, ite_eq_right (hz _), Policy.sampleTree_const, Law.avg_const]
     positivity
   · refine amplified_generalization p y (fixed m γ) W r hreps hT (fixed_regret hg) ?_ hw
       hd (by positivity) hs hsize
     have hp : (0 : ℝ) < rounds m γ * γ := by positivity
     linarith only [hb,hp]
+
+/-- Exercise 4. The sample threshold works for every larger m. The number
+of examples in the weak call is chosen at confidence one half. -/
+theorem exercise4 [NeZero m] (p : Law X) (y : X → Bool) (W : Learner X k)
+    (hm : 2 ≤ m) (hk : 1 ≤ k) (hg : 0 < γ) (hg' : γ ≤ 1/2)
+    (hd : 0 < δ) (hd' : δ < 1) (he : 0 < ε) (he' : ε ≤ 1)
+    (hw : ∀ x : Fin m → X, WeakOn W x y γ (1/2))
+    (hs : 16 * (16 * k / (γ^2 * ε)) * log ((16 * k / (γ^2 * ε)) / δ)^2 ≤ (m : ℝ)) :
+    ∃ (r : ℕ) (hr : NeZero r), r = repeats (rounds m γ) δ ∧
+      sampleFailure p y (fixed m γ) W (fun x => @bestLaw X m k W x y r hr) (rounds m γ) ε ≤ 2 * δ := by
+  let r := repeats (rounds m γ) δ
+  letI : NeZero r := ⟨(repeats_pos (rounds_spec hm hg hg').1 hd hd').ne'⟩
+  refine ⟨r, inferInstance, rfl, le_trans ?_ (eg_amplified p y W r rfl hm hk hg hg' hd hd' hw)⟩
+  have h := sufficient_sample_size hm hk hg hg' hd hd'.le he he' hs
+  unfold sampleFailure
+  apply Law.avg_mono
+  intro x
+  apply Policy.sampleTree_mono
+  intro qs
+  unfold ind
+  split_ifs <;> linarith
 
 end LeanOCO.Chapter11

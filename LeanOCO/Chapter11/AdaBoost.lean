@@ -88,7 +88,7 @@ squared normalizer 4ε(1−ε). -/
 theorem normalizer_sq {e : ℝ} (he : 0 < e) (he' : e < 1) :
     ((1-e) * exp (-coefficient e) + e * exp (coefficient e))^2 = 4*e*(1-e) := by
   have ha : exp (coefficient e) ^ 2 = (1-e) / e := by
-    rw [sq, ← exp_add, coefficient, if_pos (And.intro he he'), add_halves,
+    rw [sq, ← exp_add, coefficient, ite_eq_left (And.intro he he'), add_halves,
       exp_log (div_pos (by linarith) he)]
   have heq : (1-e) * exp (-coefficient e) = e * exp (coefficient e) := by
     rw [exp_neg, ← div_eq_mul_inv, div_eq_iff (exp_pos _).ne', mul_assoc, ← sq, ha]

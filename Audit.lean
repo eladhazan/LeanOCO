@@ -256,6 +256,7 @@ run_cmd do
 #print axioms LeanOCO.Chapter11.compression_rate_or_trivial
 #print axioms LeanOCO.Chapter11.amplified_generalization
 #print axioms LeanOCO.Chapter11.eg_amplified
+#print axioms LeanOCO.Chapter11.exercise4
 #print axioms LeanOCO.Chapter11.weak_to_strong
 #print axioms LeanOCO.Chapter11.weak_pac_to_strong
 

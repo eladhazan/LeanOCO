@@ -117,7 +117,8 @@ theorem regret : (policy m).Regret T (3 * Real.sqrt m * Real.sqrt T) := by
     unfold Law.avg
     apply sum_congr rfl
     intro j _
-    simp only [Real.inner_apply, g, hc] <;> first | rfl | exact mul_comm _ _
+    simp only [Real.inner_apply, g, hc]
+    exact mul_comm _ _
   have hi : (∑ t : Fin T, inner ℝ (g t.val) (arm i)) = ∑ t, r t i := by
     apply sum_congr rfl
     intro t _
