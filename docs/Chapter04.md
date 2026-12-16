@@ -2,7 +2,7 @@
 
 [Chapter 4, pp. 59–66](https://arxiv.org/pdf/1909.05207v3#page=81) · [Lean sources](../LeanOCO/Chapter04)
 
-The notes count from round one. Lean counts from zero. The two algorithms use different consequences of exp-concavity.
+The notes count from round one. Lean counts from zero. Exponentially weighted online optimization uses a volume comparison for $T>1$. For the online Newton step, the data-dependent bound holds for any horizon and the logarithmic bound below holds for $T\ge4$.
 
 ## Definition 4.1 and Lemmas 4.2–4.3
 
@@ -48,10 +48,10 @@ $$
 
 [Determinant.lean](../LeanOCO/Chapter04/Determinant.lean) applies this twice. Consecutive matrices give a telescoping bound on the leverage sum. Comparing the final matrix with a scalar matrix of equal trace then gives a result in terms of the actual gradients.
 
-**Theorem 4.5.** Let $n\ge1$ be the dimension, $\gamma=\tfrac12\min\{1/(GD),\alpha\}$ and $\varepsilon=1/(\gamma^2D^2)$ with positive $G,D,\alpha$. Assume $\lVert g_t\rVert\le G$ and diameter at most $D$. [NewtonBound.lean](../LeanOCO/Chapter04/NewtonBound.lean) proves, for every horizon,
+**Theorem 4.5.** Let $n\ge1$ be the dimension, $\gamma=\tfrac12\min\{1/(GD),\alpha\}$ and $\varepsilon=1/(\gamma^2D^2)$ with positive $G,D,\alpha$. Assume $\lVert g_t\rVert\le G$ and diameter at most $D$. The [subgradient proof](../LeanOCO/Chapter04/NewtonBound.lean#L113) gives, for every horizon,
 
 $$
 R_T(u)\le\frac{1}{2\gamma}\left(1+n\log\left(1+\frac{\sum_t\lVert g_t\rVert^2}{n\varepsilon}\right)\right).
 $$
 
-For $T\ge4$ this implies the book's $2(1/\alpha+GD)n\log T$. The formalization covers both each fixed comparator and the infimum over the domain.
+For $T\ge4$ this gives [Theorem 4.5](../LeanOCO/Chapter04/NewtonBound.lean#L139) with the book’s bound $2(1/\alpha+GD)n\log T$. The formalization covers both each fixed comparator and the infimum over the domain.

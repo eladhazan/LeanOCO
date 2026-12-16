@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Online Convex Optimization in Lean · Elad Hazan</title>
-  <meta name="description" content="Explore Lean proofs, counterexamples and sharp bounds across all 13 chapters of Elad Hazan’s Introduction to Online Convex Optimization.">
+  <meta name="description" content="Explore the algorithms and Lean 4 proofs across all 13 chapters of Elad Hazan’s Introduction to Online Convex Optimization.">
   <meta name="theme-color" content="#10313e">
   <meta property="og:title" content="Online Convex Optimization in Lean">
   <meta property="og:description" content="Find a theorem from the book and open its formal statement in Lean 4.">
@@ -35,7 +35,7 @@
         <div class="copy">
           <p class="kicker">Elad Hazan <span></span> Second edition</p>
           <h1 id="title">Online Convex<br>Optimization <em>in Lean</em></h1>
-          <p class="intro">Follow a theorem from <cite>Introduction to Online Convex Optimization</cite> to its Lean 4 proof. See where the argument yields a sharper bound or a counterexample.</p>
+          <p class="intro">Explore the algorithms in <cite>Introduction to Online Convex Optimization</cite>. Look up a theorem, follow the mathematical argument, or go straight to the proof in Lean 4.</p>
           <div class="actions">
             <a class="button" href="#proofs">Explore the proofs <span aria-hidden="true">↓</span></a>
             <a class="external" href="https://arxiv.org/pdf/1909.05207v3">Read the book</a>
@@ -65,16 +65,16 @@
         <article id="conditional-gradient">
           <div>
             <p class="ref">Theorem 7.3 · Algorithm 27</p>
-            <h3>A 40% smaller regret bound</h3>
-            <p>Keep the algorithm and the step sizes. How much do we lose by taking just one Frank–Wolfe step per round? A tighter analysis of how well the iterates track the exact leader brings the coefficient from 8 down to 115/24.</p>
+            <h3>One Frank–Wolfe step per round</h3>
+            <p>Can we get sublinear regret without projecting onto the feasible set? Algorithm 27 solves one linear optimization problem per round. The proof bounds the cost of tracking the exact regularized leader with these steps.</p>
             <div class="links">
               <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/docs/Chapter07.md#theorem-73">Derivation</a>
-              <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter07/Oracle.lean#L102">Lean proof</a>
+              <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter07/OnlineConditionalGradient.lean#L113">Lean proof</a>
             </div>
           </div>
           <div class="maths comparison">
-            <div><span>Book</span><i>8 DGT<sup>3/4</sup></i></div>
-            <div><span>Lean proof</span><i><span class="frac"><span>115</span><span>24</span></span> DGT<sup>3/4</sup></i></div>
+            <div><span>Linear oracle calls per round</span><i>1</i></div>
+            <div><span>Regret bound</span><i>R<sub>T</sub> ≤ 8 DGT<sup>3/4</sup></i></div>
           </div>
         </article>
         <article id="adaptive">
@@ -82,7 +82,7 @@
             <p class="ref">Theorem 5.12 · Algorithm 19</p>
             <h3>Which step size is sharp?</h3>
             <p>Write the learning rate as <i>η = ρD<sub>∗</sub></i>, where <i>D<sub>∗</sub></i> is the relevant diameter. For diagonal and full-matrix AdaGrad, the exact coefficient is <i>C(ρ) = ρ + 1/(2ρ)</i>.</p>
-            <p>The stated rate gives 3/2. The proof uses a different rate and attains the minimum, √2.</p>
+            <p>At <i>ρ = 1</i> the coefficient is 3/2. Move the slider to see why <i>ρ = 1/√2</i> gives the minimum, √2.</p>
             <div class="links">
               <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/docs/AdaGrad.md">Matching bounds</a>
               <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter05/FullSharp.lean#L80">Lean proof</a>
@@ -92,17 +92,17 @@
         </article>
         <article id="mirror">
           <div>
-            <p class="ref">Theorem 5.6 · Algorithm 14</p>
-            <h3>A one-round counterexample</h3>
-            <p>Take the interval [−1, 1], regularizer <i>R(x) = x²/2</i>, loss <i>f₁(x) = x</i> and step size 1. The learner plays 0 and the best comparator is −1. Their loss difference is already twice the printed upper bound.</p>
+            <p class="ref">Section 5.4.1 · Algorithms 8 and 14</p>
+            <h3>Two algorithms, the same iterates</h3>
+            <p>Choose a quadratic regularizer centered at the starting point. With the same gradients and fixed step size, agile mirror descent and projected online gradient descent agree at every round. The proof works in both directions.</p>
             <div class="links">
-              <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/docs/Chapter05.md#theorem-56-and-its-constants">Corrected bound</a>
-              <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter05/MirrorDescent.lean#L220">Lean proof</a>
+              <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/docs/Chapter05.md#quadratic-mirror-descent">Derivation</a>
+              <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter05/Euclidean.lean#L92">Lean proof</a>
             </div>
           </div>
           <div class="maths comparison">
-            <div><span>Printed bound</span><i>1/4 + 1/4 = 1/2</i></div>
-            <div><span>Actual regret</span><i>0 − (−1) = 1</i></div>
+            <div><span>Regularizer</span><i>R(x) = ½ ‖x − x<sub>1</sub>‖²</i></div>
+            <div><span>Update</span><i>x<sub>t+1</sub> = Π<sub>K</sub>(x<sub>t</sub> − ηg<sub>t</sub>)</i></div>
           </div>
         </article>
         <article id="perturbed">
@@ -120,15 +120,30 @@
             <div><span>Example at T = n²</span><i>R<sub>T</sub> ≥ √<span class="radicand">T</span> = n</i></div>
           </div>
         </article>
+        <div class="recent">
+          <h3 class="kicker">Recent proofs</h3>
+          <div>
+            <a href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter02/Descent.lean#L311">Regularized descent</a>
+            <p>Lemma 2.7 uses contraction to bound the error for <i>T</i> ≥ 2.</p>
+          </div>
+          <div>
+            <a href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter03/MeasureSGD.lean#L95">Stochastic gradient descent</a>
+            <p>Theorem 3.4 allows general probability spaces under the stated integrability conditions.</p>
+          </div>
+          <div>
+            <a href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter04/NewtonBound.lean#L139">Online Newton step</a>
+            <p>Theorem 4.5 uses bounded subgradients, including at the boundary.</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <section id="proofs" class="wrap" aria-labelledby="proof-title">
       <div class="sectiontitle">
         <h2 id="proof-title">Proof index</h2>
-        <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/docs/Corrections.md">Proposed corrections</a>
+        <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/docs/Corrections.md">Notes on arXiv v3</a>
       </div>
-      <p>Numbering follows <a href="https://arxiv.org/abs/1909.05207v3">arXiv v3</a>. Select a chapter to see each Lean declaration. The notes explain additional assumptions, corrections and counterexamples.</p>
+      <p>Numbering follows <a href="https://arxiv.org/abs/1909.05207v3">arXiv v3</a>. Select a chapter to see the Lean declarations and proof notes. The notes specify the assumptions and explain any differences from that edition.</p>
       <div class="search" hidden>
         <label for="search" class="sr">Search by topic, number or Lean declaration</label>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -148,6 +163,7 @@
       <div class="wrap split">
         <div>
           <h2>Check the proofs</h2>
+          <p>The <a href="https://github.com/eladhazan/LeanOCO/actions/runs/49774912286/job/153342872161">December 16, 2026 build</a> used <a href="https://github.com/eladhazan/LeanOCO/blob/main/lean-toolchain">Lean 4.35.0</a> and audited <strong>1,244 public theorems</strong>, including the lemmas used to prove the book’s results.</p>
           <p>Install <a href="https://lean-lang.org/install/">Lean via elan</a>, Git and Bash. The script builds the project, audits the axioms of every public LeanOCO theorem and replays the modules in Lean’s kernel.</p>
           <div class="links">
             <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/Audit.lean">Axiom audit</a>

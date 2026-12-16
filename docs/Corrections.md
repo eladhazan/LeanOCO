@@ -1,14 +1,22 @@
-# Statement checks for the OCO book
+# Reading notes for the OCO book · arXiv v3
 
-These are proposed edits to [arXiv:1909.05207v3](https://arxiv.org/pdf/1909.05207v3). Each link leads to the argument, formal assumptions and relevant Lean proofs. The book itself is unchanged.
+Page references and comparisons here refer specifically to [arXiv:1909.05207v3](https://arxiv.org/pdf/1909.05207v3). For the statements used in Lean, see the [proof index](Book.md). The tables distinguish changes to a bound from clarifications of the hypotheses or the starting round.
 
-## Corrections that affect a bound
+## Horizon and indexing conventions
 
-| Book location | What fails | Suggested revision |
+| Book location | Scope of the guarantee |
+| --- | --- |
+| [Theorem 4.4](Chapter04.md#exponentially-weighted-online-optimization) | The volume argument uses T > 1 and a convex body of positive volume. |
+| [Theorem 4.5](Chapter04.md#online-newton-step) | For T ≥ 4 the logarithmic estimate holds with the stated coefficient. The bound in terms of the observed gradients holds at every horizon. |
+| [Theorem 7.1 and Lemma 7.2](Chapter07.md#offline-conditional-gradient) | The initial iterate is the first point. The guarantee starts after one update. |
+
+## Differences in bounds and step sizes
+
+| Book location | Point to check in arXiv v3 | Formulation used in the proofs |
 | --- | --- | --- |
-| [Lemma 2.5](Chapter02.md), p. 25 | The full average of Polyak gaps need not decay geometrically. | Use the best iterate in Theorem 2.3. Give the geometric estimate for the final iterate. |
+| [Lemma 2.5](Chapter02.md), p. 25 | The geometric rate applies to the last iterate. The full average still includes a contribution from the initial gap. | Use the best iterate in Theorem 2.3. Give the geometric estimate for the final iterate. |
 | [Algorithm 6 and Lemma 2.9](Chapter02.md#algorithm-6-and-lemma-29), pp. 31–32 | The step $\delta$ can give error at least $1/(2048\sqrt T)$ on a fixed one-dimensional problem. | Keep the radius. Set the step to $\delta/(dG)$, the reciprocal of the smoothness bound. |
-| [Theorem 5.6](Chapter05.md#theorem-56-and-its-constants), pp. 79–81 | A quadratic regularizer and one linear loss violate both the fixed and tuned estimates. | Use the full initialization term $\Delta R/\eta$. Use $\eta/2$ on the squared dual norms with curvature from $B_R(x_{t+1},x_t)$, or $2\eta$ with the order in §5.1. |
+| [Theorem 5.6](Chapter05.md#theorem-56-and-its-constants), pp. 79–81 | The projection step needs the movement term and the full initial divergence. | Use the full initialization term $\Delta R/\eta$. Use $\eta/2$ on the squared dual norms with curvature from $B_R(x_{t+1},x_t)$, or $2\eta$ with the order in §5.1. |
 | [Theorem 5.8](FPL.md), p. 85 | The optimized expression puts $L$ outside the square root. Uniform noise on $[-100,0)$ violates it in one round. | Optimizing the printed fixed-step bound gives $2DG\sqrt{L\sigma T}$. The interpolation proof gives the sharp $DG\sqrt{L\sigma T}$ at its own step. |
 | [Theorem 5.12](AdaGrad.md#suggested-correction-to-theorem-512), pp. 93–95 | At the stated learning rate the exact coefficient is $3/2$. | Use $D_{\ast}/\sqrt{2}$ as in the proof to retain $\sqrt 2$. Here $D_{\ast}$ is the diameter for the chosen variant. |
 | [Corollary 6.8](Chapter06.md#correction-to-corollary-68), p. 111 | A quarter turn makes the proposed estimator point opposite to the true gradient. | Replace the inverse by the inverse transpose. The two coincide for symmetric matrices. |
@@ -16,7 +24,7 @@ These are proposed edits to [arXiv:1909.05207v3](https://arxiv.org/pdf/1909.0520
 
 ## Games, learning and approachability
 
-| Book location | What to check | Suggested revision |
+| Book location | Point to check | Formulation used in the proofs |
 | --- | --- | --- |
 | [Theorem 8.1](Chapter08.md) | A primal LP and its dual can both be infeasible. Take $A=0$, $b=1$ and $c=-1$ in one dimension. | Include this case. If both are feasible, the two attained values agree. |
 | [Equation (9.2)](Chapter09.md) | A centered increment can have unequal tails. Take $+1$ with probability $1/3$ and $-1/2$ otherwise, at threshold $3/4$. | Use separate one-sided estimates, then add them for a two-sided estimate. |
@@ -31,12 +39,10 @@ These are proposed edits to [arXiv:1909.05207v3](https://arxiv.org/pdf/1909.0520
 | --- | --- |
 | [Theorem 1.2](Chapter01.md) | Require at least two experts for the strict deterministic estimate. With one perfect expert both sides equal zero. |
 | [Theorem 2.6 and Lemma 2.7](Chapter02.md#theorem-26-and-lemma-27) | A feasible chord gives a uniform contraction. A separate telescoping argument preserves the printed step in Algorithm 5. |
-| [Theorem 4.4](Chapter04.md#exponentially-weighted-online-optimization), p. 61 | The choice $\delta=1/T$ requires $T\ge 2$. Use positive volume for the integral algorithm. |
 | [§5.5 and Algorithm 17](FPL.md), pp. 84–88 | In the stated integral convention the unit interval has $L=2$. Use the same noise sign for initialization and later plays. After observing the current loss, update the next play. |
 | [AdaGrad comparison class](AdaGrad.md#singular-metrics-and-the-comparison-class) | Require the comparator range to contain all gradients. Otherwise the zero pseudoinverse makes the optimum zero. The diagonal optimum uses the trace of the diagonal square root. |
 | [Lemma 6.1](Chapter06.md#multiarmed-bandits), pp. 103–105 | Cap the exploration probability at one for $T<n^2$. The proof uses the conditional second moment with a fixed horizon-dependent step. |
 | [Algorithm 24 and Theorem 6.13](Chapter06.md#self-concordance-and-scrible), pp. 117–119 | Contract toward the analytic center. Use directional optimality for constrained leaders, whose gradients need not vanish. |
-| [Theorem 7.1 and Lemma 7.2](Chapter07.md#offline-conditional-gradient) | Start the bound at the second iterate, after the first update. The starting gap is unrestricted. |
 | [Algorithm 26](Chapter07.md#matrix-completion) | The checked rank-one rule is for the convex hull of positive semidefinite atoms of fixed trace. With a trace budget the zero matrix can improve on every fixed-trace atom. |
 | [Lemma 7.4](Chapter07.md#lemma-74) | Use the full quadratic remainder for the unhalved squared norm. The tracking conclusion and Theorem 7.3 survive this change. |
 | [Algorithm 28](Chapter08.md) | Normalize the next row distribution by summing $p_t(k)\exp(-\eta A_{k j_t})$ over $k$. The probability in the denominator must use the summation index. |

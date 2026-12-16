@@ -57,12 +57,12 @@
   const normalize = s => s.toLowerCase().replace(/[–—_-]/g, " ").replace(/\s+/g, " ").trim();
   // The book often uses a different name than the Lean declaration.
   const keywords = {
-    "Theorem 5.6": "mirror descent counterexample",
+    "Theorem 5.6": "mirror descent bregman local norm omd",
     "Theorem 5.8": "follow the perturbed leader fpl ftpl",
     "Corollary 5.9": "follow the perturbed leader fpl ftpl",
     "Theorem 5.12": "adagrad adaptive gradient sharp coefficient",
     "Theorem 6.9": "flaxman kalai mcmahan",
-    "Theorem 7.3": "frank wolfe online ocg",
+    "Theorem 7.3": "frank wolfe online ocg ocg_regret",
     "Algorithm 27": "frank wolfe online ocg"
   };
   function makeChapter(chapter) {

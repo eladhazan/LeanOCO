@@ -13,11 +13,11 @@
     <div class="plot">
       <svg role="img" aria-label="C of rho equals rho plus one over twice rho. It falls to a minimum of √2 at ρ = 1/√2, then rises to 1.5 at ρ = 1 and beyond."></svg>
       <input aria-label="Normalized learning rate ρ" id="adagrad-rate"
-             type="range" min="0.25" max="1.75" value="1" step="0.001">
+             type="range" min="0.25" max="1.75" value="0.707" step="0.001">
     </div>
     <div class="presets">
       <button type="button">Minimum <span>ρ = 1/√2</span></button>
-      <button type="button">Book <span>ρ = 1</span></button>
+      <button type="button">Unit rate <span>ρ = 1</span></button>
     </div>`;
 
   const svg = root.querySelector("svg");

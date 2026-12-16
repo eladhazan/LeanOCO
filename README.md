@@ -1,25 +1,27 @@
 [![Online Convex Optimization in Lean — LeanOCO, Elad Hazan](docs/assets/banner.svg)](https://www.ehazan.com/LeanOCO/)
 
-[**Explore the proofs →**](https://www.ehazan.com/LeanOCO/#proofs)  ·  [Book PDF](https://arxiv.org/pdf/1909.05207v3)  ·  [Chapter index](docs/Book.md)  ·  [Proposed corrections](docs/Corrections.md)  ·  [Check the proofs](#check-the-proofs)
+[**Explore the proofs →**](https://www.ehazan.com/LeanOCO/#proofs)  ·  [Book PDF](https://arxiv.org/pdf/1909.05207v3)  ·  [Chapter index](docs/Book.md)  ·  [Notes on arXiv v3](docs/Corrections.md)  ·  [Check the proofs](#check-the-proofs)
 
 <a href="https://mitpress.mit.edu/9780262046985/introduction-to-online-convex-optimization/"><img align="right" width="112" alt="MIT Press second edition" src="https://mit-press-new-us.imgix.net/covers/9780262046985.jpg?auto=format&amp;w=298&amp;dpr=2&amp;q=80"></a>
 
-**What happens when you formalize an optimization textbook?** In Theorem 7.3, the same online conditional gradient algorithm, with the same step sizes, admits a **40% smaller regret bound**. In Theorem 5.6, a single round suffices to disprove the printed bound.
+**Can one Frank–Wolfe step per round guarantee sublinear regret?** Yes. [Theorem 7.3](LeanOCO/Chapter07/OnlineConditionalGradient.lean#L113) gives a regret bound of $8DGT^{3/4}$ using only one call to a linear minimization oracle per round.
 
 LeanOCO connects Elad Hazan’s *Introduction to Online Convex Optimization* to Lean 4 proofs across **13 chapters**. The [index](docs/Book.md) maps **82 numbered results** and **38 algorithms** to Lean, along with 16 definitions and one example.
 
 <br clear="right">
 
-## What the proofs reveal
+## Selected proofs
 
 | Book | Finding | Details |
 | --- | --- | --- |
-| [Theorem 7.3](LeanOCO/Chapter07/Oracle.lean#L102) | **Online conditional gradient.** The coefficient of $DGT^{3/4}$ drops from $8$ to $115/24$. | [Derivation](docs/Chapter07.md#theorem-73) |
-| [Theorem 5.12](LeanOCO/Chapter05/Full.lean#L165) | **AdaGrad.** The sharp constant is $3/2$ at the stated step size and $\sqrt{2}$ at the step size used in the proof, for both variants. | [Matching bounds](docs/AdaGrad.md) |
+| [Theorem 7.3](LeanOCO/Chapter07/OnlineConditionalGradient.lean#L113) | **Online conditional gradient.** The tracking lemma controls the cost of approximating the regularized leader. | [Derivation](docs/Chapter07.md#theorem-73) |
+| [Theorem 5.12](LeanOCO/Chapter05/Full.lean#L165) | **AdaGrad.** For both variants, the best fixed normalized learning rate is $1/\sqrt{2}$. | [Matching bounds](docs/AdaGrad.md) |
 | [Theorem 5.8](LeanOCO/Chapter05/FPLSharp.lean#L186) | **Follow the perturbed leader.** The tuned bound $DG\sqrt{L\sigma T}$ is tight at every square horizon. | [Lower bound](docs/FPL.md#matching-lower-bound-at-every-square-horizon) |
-| [Theorem 5.6](LeanOCO/Chapter05/MirrorDescent.lean#L220) | **Mirror descent.** With a quadratic regularizer and one linear loss, regret is $1$ while the printed bound gives $1/2$. | [Counterexample and repair](docs/Chapter05.md#theorem-56-and-its-constants) |
+| [§5.4.1](LeanOCO/Chapter05/Euclidean.lean#L92) | **Mirror descent.** With a quadratic regularizer centered at the initial play and a fixed step, the agile update recovers projected online gradient descent. | [Equivalence](docs/Chapter05.md#quadratic-mirror-descent) |
 
-The numbering follows the [second edition, arXiv v3](https://arxiv.org/abs/1909.05207v3). Each entry links to the formal statement. Some require extra hypotheses, a corrected bound, or a counterexample. The [chapter notes](docs/Book.md) explain the scope, including how each algorithm is modeled. The index excludes exercises.
+The numbering follows the [second edition, arXiv v3](https://arxiv.org/abs/1909.05207v3). The [chapter notes](docs/Book.md) give the precise hypotheses, the model for each algorithm and any changes to the published statements. The index excludes exercises.
+
+**Recent proofs** include [regularized descent by contraction](LeanOCO/Chapter02/Descent.lean#L311), a [lower bound for randomized learners](LeanOCO/Chapter03/MeasureLowerBound.lean#L61), [SGD on general probability spaces](LeanOCO/Chapter03/MeasureSGD.lean#L95) and [online Newton step with subgradients](LeanOCO/Chapter04/NewtonBound.lean#L139).
 
 ## Check the proofs
 
@@ -43,8 +45,8 @@ import LeanOCO
 
 open LeanOCO.Chapter07
 
-#check ocg_regret
-#print axioms ocg_regret
+#check IsOCGRun.regret_le
+#print axioms IsOCGRun.regret_le
 ```
 
 </details>

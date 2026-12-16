@@ -16,7 +16,7 @@ $$
 f(x_{T+1})-f(u)\le \frac{2\beta D^2}{T+1}.
 $$
 
-**Where the estimate starts.** The book numbers the initial point $x_1$. Its induction starts by bounding $h_2$. The recurrence alone imposes no upper bound on $h_1$, as Lean checks in `offline_initial_counterexample`. Even a linear objective $f(x)=5x$ on $[0,1]$ is 1-smooth and has gap 5 at $x_1=1$, exceeding $2\beta D^2=2$.
+**Indexing.** The initial point is $x_1$. The first update gives the bound on $h_2$, which starts the induction.
 
 The proof uses Lemmata's `fwIterates` with the book's schedule. `conditionalGradient_rate_on` takes the supporting-plane and quadratic upper bounds just on the feasible set. `conditionalGradient_rate` derives these inequalities from global convexity and a Lipschitz derivative using Lemmata's calculus lemmas.
 
@@ -67,7 +67,7 @@ $$
 h_{t+1}\leq (1-\sigma_t)h_t+D^2\sigma_t^2+\eta G\sqrt{h_{t+1}}.
 $$
 
-**Normalization.** Algorithm 27 uses the full squared norm. Its gradient has Lipschitz constant 2. The first display in the printed proof uses the smaller remainder $D^2\sigma_t^2/2$. For example, take $K=[0,1]$, $D=1$, $x_1=0$ and choose $v_1=1$. Then $x_2=1$ and $F_1(x_2)-m_1=1$, while the smaller remainder would give $1/2$. The full remainder above preserves the lemma.
+**Normalization.** Algorithm 27 uses the full squared norm. Its gradient has Lipschitz constant 2, so the quadratic remainder is bounded by $D^2\sigma_t^2$.
 
 For $\sigma=\sigma_t$, the [learning rate](../LeanOCO/Chapter07/Tuning.lean) satisfies $(\eta G)^2\leq D^2\sigma^3/4$ whenever $t\leq T$. Thus
 
@@ -99,16 +99,10 @@ R_T(u)\leq \sum_{t=1}^T\langle g_t,y_t-u\rangle+G\sum_{t=1}^T\sqrt{h_t}
 \leq \frac{D^2}{\eta}+\frac{\eta G^2 T}{4}+G\sum_{t=1}^T\sqrt{h_t}.
 $$
 
-The argument evaluates the losses only at feasible points. [Sums.lean](../LeanOCO/Chapter07/Sums.lean) bounds the final sum by $(8/3)DT^{3/4}$ through telescoping. For $a=(t-1)^{1/4}$ and $b=t^{1/4}$, the exact identity
+[Summing the tracking bound](../LeanOCO/Chapter07/Sums.lean) gives $\sum_t\sqrt{h_t}\le 3DT^{3/4}$. For $T\ge 1$ and $\eta=D/(2GT^{3/4})$, the first two terms together are at most $3DGT^{3/4}$. This suffices for the book’s [Theorem 7.3](../LeanOCO/Chapter07/OnlineConditionalGradient.lean#L113). For every feasible comparator $u$,
 
 $$
-4b(b^3-a^3)-3(b^4-a^4)=(b-a)^2(b^2+2ab+3a^2)\geq 0
-$$
-
-implies $2D/b\leq(8/3)D(b^3-a^3)$. Since $\sqrt{h_t}\leq 2D/b$, summation gives the claim. Substitution of $\eta$ and $T^{1/4}\leq T^{3/4}$ gives
-
-$$
-R_T(u)\leq \left(2+\frac18+\frac83\right)DGT^{3/4}=\frac{115}{24}DGT^{3/4}.
+R_T(u)\le 8DGT^{3/4}.
 $$
 
 ### Statement and scope
@@ -116,4 +110,3 @@ $$
 * The run theorem holds in a real inner product space, for compact convex $K$, $T\geq1$ and positive upper bounds $D,G$. The initial point belongs to $K$. Only the subgradient inequalities and norm bounds at the plays are needed.
 * The explicit recursive theorem uses a complete real inner product space and a bounded subgradient selection on $K$. Existence of an oracle follows from compactness. The algorithm is a mathematical definition over real numbers.
 * The best-in-hindsight form uses an infimum. It equals the printed minimum when a minimizer exists. The proof bounds regret against every comparator before taking this infimum.
-* The checked upper bound strengthens the displayed constant for this algorithm and schedule. It makes no claim of optimality.

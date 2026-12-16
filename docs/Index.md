@@ -2,7 +2,7 @@
 
 Numbering follows Elad Hazan, [*Introduction to Online Convex Optimization*, second edition, arXiv:1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=5). See the [complete numbered index](Book.md) for all 13 chapters. This guide gives additional proof components for Chapters 2–7 and pointers to related work. A link to an external module identifies a candidate for reuse. Its hypotheses, constants and quantifiers still need comparison with the book before it can count toward LeanOCO coverage.
 
-See [statement checks and proposed corrections](Corrections.md) for counterexamples, revised bounds and assumptions.
+See the [notes on arXiv v3](Corrections.md) for differences in assumptions, proofs and bounds.
 
 ## Convex optimization and first-order methods · Chapters 2 and 3
 
@@ -12,7 +12,7 @@ The [Chapter 2 notes](Chapter02.md) describe the deterministic optimization resu
 | --- | --- |
 | Theorems 2.1 and 2.2 | [Metric projection and first-order optimality](../LeanOCO/Chapter02/Projection.lean) |
 | Algorithm 2 | [Gradient descent for an arbitrary nonnegative schedule](../LeanOCO/Chapter02/Gradient.lean) |
-| Algorithm 3, Theorem 2.3 and Lemmas 2.4–2.5 | [Polyak steps](../LeanOCO/Chapter02/Polyak.lean), [four rates and the full-average counterexample](../LeanOCO/Chapter02/PolyakRates.lean) |
+| Algorithm 3, Theorem 2.3 and Lemmas 2.4–2.5 | [Polyak steps](../LeanOCO/Chapter02/Polyak.lean), [four convergence rates](../LeanOCO/Chapter02/PolyakRates.lean) |
 | Algorithms 4–5, Theorem 2.6 and Lemma 2.7 | [Projected descent with and without regularization](../LeanOCO/Chapter02/Descent.lean) |
 | Lemma 2.8 | [Uniform ball smoothing](../LeanOCO/Chapter02/Smoothing.lean) and [the derivative construction](../LeanOCO/Chapter02/MixedDifference.lean) |
 | Algorithm 6 and Lemma 2.9 | [Corrected step and bound](../LeanOCO/Chapter02/Reduction.lean), [one-dimensional example](../LeanOCO/Chapter02/SmoothingExample.lean) and [asymptotic obstruction](../LeanOCO/Chapter02/SlowRate.lean) |
@@ -43,7 +43,7 @@ The [Chapter 2 notes](Chapter02.md) describe the deterministic optimization resu
 | Definition 5.1, §5.1 | [Bregman divergence and projection](../LeanOCO/Chapter05/Bregman.lean), [intermediate Hessian and dual pairing](../LeanOCO/Chapter05/LocalNorm.lean) |
 | Algorithm 13, Theorem 5.2, Lemmas 5.3–5.4 | [Regularized leaders, stability, regret and tuning](../LeanOCO/Chapter05/RFTL.lean) |
 | Lazy Algorithm 14, Lemma 5.5 | [Run equivalence, transfer of regret and quadratic case](../LeanOCO/Chapter05/Equivalence.lean) |
-| Agile Algorithm 14, Theorem 5.6 | [Counterexamples and corrected bounds](../LeanOCO/Chapter05/MirrorDescent.lean) for both orders of the Bregman divergence |
+| Agile Algorithm 14, Theorem 5.6 | [Mirror descent bounds](../LeanOCO/Chapter05/MirrorDescent.lean) for both orders of the Bregman divergence |
 | §5.4.1 | [Quadratic mirror descent and projected OGD](../LeanOCO/Chapter05/Euclidean.lean) |
 | Algorithm 15, Corollary 5.7 | [Entropy projection](../LeanOCO/Chapter05/Entropy.lean) and [exponentiated gradient](../LeanOCO/Chapter05/Exponentiated.lean) |
 
@@ -53,7 +53,7 @@ The [Chapter 2 notes](Chapter02.md) describe the deterministic optimization resu
 
 | Book item | LeanOCO proof components in `LeanOCO.Chapter05` |
 | --- | --- |
-| Algorithms 16–17, Theorem 5.8 and Corollary 5.9 | [Density translations and oracle](../LeanOCO/Chapter05/FPL.lean), [interpolation](../LeanOCO/Chapter05/FPLSharp.lean), [sharpness and counterexamples](../LeanOCO/Chapter05/FPLExample.lean) |
+| Algorithms 16–17, Theorem 5.8 and Corollary 5.9 | [Density translations and oracle](../LeanOCO/Chapter05/FPL.lean), [interpolation](../LeanOCO/Chapter05/FPLSharp.lean), [matching lower bound](../LeanOCO/Chapter05/FPLExample.lean) |
 | Algorithm 18, Theorem 5.10 | [Expert advice with a single exponential product draw](../LeanOCO/Chapter05/ExpertFPL.lean) |
 
 ### AdaGrad
@@ -89,7 +89,7 @@ The [proof notes](Chapter07.md) specify the initial index and the feasible set f
 | Book item | LeanOCO proof components in `LeanOCO.Chapter07` |
 | --- | --- |
 | Algorithm 25, Theorem 7.1 | [`conditionalGradient_rate`](../LeanOCO/Chapter07/Offline.lean) gives $2\beta D^2/(T+1)$ after $T\ge 1$ updates using [Lemmata][fw]. |
-| Lemma 7.2 | [`offline_rate`](../LeanOCO/Chapter07/OfflineRate.lean) solves the recurrence. `offline_initial_counterexample` checks its starting index. |
+| Lemma 7.2 | [`offline_rate`](../LeanOCO/Chapter07/OfflineRate.lean) solves the recurrence. The first bound applies after one update. |
 | Equation (7.3), Algorithm 26 | [Masked gradient](../LeanOCO/Chapter07/MatrixLoss.lean), [rank-one oracle](../LeanOCO/Chapter07/MatrixOracle.lean) and [`matrixCompletion_rate`](../LeanOCO/Chapter07/MatrixCompletion.lean) on the hull of PSD atoms of trace $k$. |
 
 ## Verified results · §7.5
@@ -100,7 +100,7 @@ The [proof notes](Chapter07.md) specify the initial index and the feasible set f
 | --- | --- |
 | Algorithm 27 · Online conditional gradient | [`ocg_isRun`](../LeanOCO/Chapter07/Oracle.lean) verifies the recursive algorithm. [Schedule](../LeanOCO/Chapter07/Schedule.lean) defines `ocgStep`. [Progress](../LeanOCO/Chapter07/Progress.lean) defines `quadratic` and `quadGrad`. |
 | Lemma 7.4 · Tracking the exact leader | [`IsOCGRun.tracking`](../LeanOCO/Chapter07/OnlineConditionalGradient.lean) proves the bound. [`quadratic_progress_drift`](../LeanOCO/Chapter07/Progress.lean) gives the one-step recurrence. [`tracking_bound`](../LeanOCO/Chapter07/Tracking.lean) iterates it. |
-| Theorem 7.3 · Regret | [`ocg_regret`](../LeanOCO/Chapter07/Oracle.lean) proves the stronger constant $115/24$. [`regret_le_of_leader_gap`](../LeanOCO/Chapter07/Leaders.lean) separates the exact leader's regret from the approximation cost. [`sum_sqrt_gap_le_sharp`](../LeanOCO/Chapter07/Sums.lean) controls that cost. |
+| Theorem 7.3 · Regret | [`IsOCGRun.regret_le`](../LeanOCO/Chapter07/OnlineConditionalGradient.lean#L113) proves $R_T(u)\le 8DGT^{3/4}$ for each feasible comparator. [`regret_le_of_leader_gap`](../LeanOCO/Chapter07/Leaders.lean) separates the exact leader's regret from the approximation cost. [`sum_sqrt_gap_le_sharp`](../LeanOCO/Chapter07/Sums.lean) controls that cost. |
 
 The objective uses the full squared norm. Its quadratic remainder is $\sigma_t^2\lVert v_t-x_t\rVert^2$, which is at most $D^2\sigma_t^2$. The changing objective contributes a separate drift term.
 
@@ -111,10 +111,10 @@ The links below point to local proof notes. The [numbered index](Book.md) links 
 | Ch. | Topic | Status and starting point |
 | --- | --- | --- |
 | 1 | Introduction | [Weighted majority and Hedge](Chapter01.md) |
-| 2 | Basic Concepts in Convex Optimization | [Theorems and Lemmas 2.1–2.10](Chapter02.md), with corrections to Lemmas 2.5 and 2.9. |
+| 2 | Basic Concepts in Convex Optimization | [Theorems and Lemmas 2.1–2.10](Chapter02.md), including the Polyak progress lemma and a contraction proof for regularized descent. |
 | 3 | First-Order Algorithms for Online Convex Optimization | [Theorems 3.1–3.4](Chapter03.md), including general probability spaces for the stochastic results. |
-| 4 | Second-Order Methods | [Exp-concavity, EWOO and Online Newton Step](Chapter04.md), with explicit horizon conditions. |
-| 5 | Regularization | [§§5.1–5.4](Chapter05.md), [§5.5](FPL.md) and [§5.6](AdaGrad.md), with corrections to Theorems 5.6, 5.8 and 5.12. |
+| 4 | Second-Order Methods | [Exp-concavity, EWOO and Online Newton Step](Chapter04.md), with chosen subgradients and explicit horizon conditions. |
+| 5 | Regularization | [§§5.1–5.4](Chapter05.md), [§5.5](FPL.md) and [§5.6](AdaGrad.md), including both orders of the Bregman divergence, perturbations and adaptive metrics. |
 | 6 | Bandit Convex Optimization | [Algorithms 20–24](Chapter06.md), with corrections to Corollary 6.8 and Theorem 6.9. SCRiBLe assumes a trajectory law with fresh uniform samples. |
 | 7 | Projection-Free Algorithms | [Theorems 7.1 and 7.3, Lemmas 7.2 and 7.4](Chapter07.md). Algorithm 26 uses the fixed-trace hull. |
 | 8 | Games, Duality, and Regret | [Farkas, LP duality and minimax](Chapter08.md) |

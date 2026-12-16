@@ -17,11 +17,11 @@ Lean verifies the four comparisons between distance, gradient norm and loss gap 
 | $\alpha$-strongly convex with bounded subgradients at the plays | $3G^2/(\alpha T)$ |
 | Both curvature models with $0<\alpha\le\beta$ | $\beta d_0^2(1-\alpha/(4\beta))^T$ |
 
-**Correction to Lemma 2.5.** The [first bound](../LeanOCO/Chapter02/PolyakRates.lean#L50) and the [smooth bound](../LeanOCO/Chapter02/PolyakRates.lean#L81) control the average of the gaps. The [third](../LeanOCO/Chapter02/PolyakRates.lean#L163) uses the actual update, the distance decrease from strong convexity, and the final part of the sequence. The [fourth](../LeanOCO/Chapter02/PolyakRates.lean#L91) controls the last iterate. Taking the best iterate gives the minimum of the applicable bounds.
+**Lemma 2.5.** The [progress inequality](../LeanOCO/Chapter02/Polyak.lean#L157) controls the decrease in squared distance. The [first bound](../LeanOCO/Chapter02/PolyakRates.lean#L50) and the [smooth bound](../LeanOCO/Chapter02/PolyakRates.lean#L81) control the average of the gaps. The [third](../LeanOCO/Chapter02/PolyakRates.lean#L163) uses the actual update, the distance decrease from strong convexity, and the final part of the sequence. The [fourth](../LeanOCO/Chapter02/PolyakRates.lean#L91) controls the last iterate. Taking the best iterate gives the minimum of the applicable bounds.
 
-A second proof, `polyak_rate_strong_reciprocal`, adds the least observed gap to the scaled squared distance. With $q_t=\min_{0\le i\le T}h_i+\alpha d_t^2$, the potential $3G^2/q_t$ increases by at least $\alpha$ per step whenever the least gap is positive. This gives the same constant without a suffix or a parity case.
+A second proof, [`polyak_rate_strong_reciprocal`](../LeanOCO/Chapter02/PolyakRates.lean#L289), adds the least observed gap to the scaled squared distance. With $q_t=\min_{0\le i\le T}h_i+\alpha d_t^2$, the potential $3G^2/q_t$ increases by at least $\alpha$ per step whenever the least gap is positive. This gives the same constant without a suffix or a parity case.
 
-The full average cannot generally satisfy the geometric estimate. Take $f(x)=x^2/2$, $x_0=1$, $u=0$, $\alpha=\beta=G=1$ and $T=16$. The initial loss alone contributes $1/32$ to the average, which exceeds $(3/4)^{16}$. The theorem `polyak_average_counterexample` verifies this with the actual algorithm. The best-iterate conclusion of Theorem 2.3 is preserved.
+The geometric estimate concerns the last iterate. To see why averaging all iterates changes the rate, consider the following example. Take $f(x)=x^2/2$, $x_0=1$, $u=0$, $\alpha=\beta=G=1$ and $T=16$. The initial loss alone contributes $1/32$ to the average, which exceeds $(3/4)^{16}$. The [Lean calculation](../LeanOCO/Chapter02/PolyakRates.lean#L247) uses the actual algorithm. The best-iterate conclusion of Theorem 2.3 is preserved.
 
 ## Theorem 2.6 and Lemma 2.7
 
@@ -33,13 +33,13 @@ $$
 
 For a minimizer $u$ this implies the printed exponential estimate, including $\alpha=\beta$. The chosen chord fraction stays in $[0,1]$ for all $0<\alpha\le\beta$.
 
-Algorithm 5 adds $\rho\lVert x-x_1\rVert^2/2$. This raises the smoothness parameter to $\beta+\rho$. To retain the printed step $1/\beta$, the proof uses a direct telescoping comparison with an error term $\rho D^2$. Setting $\rho=\beta\log T/(D^2 T)$ gives the explicit bound $\beta(D^2/2+\log T)/T$ after $T$ updates.
-
-A second version, [`ridgeGD_contraction_rate`](../LeanOCO/Chapter02/Descent.lean#L311), uses $\rho=2\beta\log(T)/T$ and step $1/(\beta+\rho)$ for $T\ge2$. The geometric bound holds against any feasible comparator, so we can compare directly to a minimizer $u$ of $f$. If $\lVert x_1-u\rVert\le D$, this gives
+Algorithm 5 adds a quadratic regularizer. The contraction proof, [`ridgeGD_contraction_rate`](../LeanOCO/Chapter02/Descent.lean#L311), uses $\rho=2\beta\log(T)/T$ and step $1/(\beta+\rho)$ for $T\ge2$. The geometric bound holds against any feasible comparator, so we can compare directly to a minimizer $u$ of $f$. If $\lVert x_1-u\rVert\le D$, this gives
 
 $$
 f(x_{T+1})-f(u)\le \frac{f(x_1)-f(u)}{T}+\frac{\beta D^2\log T}{T}.
 $$
+
+For comparison, Algorithm 5 in arXiv v3 adds $\rho\lVert x-x_1\rVert^2/2$. This raises the smoothness parameter to $\beta+\rho$. To retain the printed step $1/\beta$, the proof uses a direct telescoping comparison with an error term $\rho D^2$. Setting $\rho=\beta\log T/(D^2 T)$ gives the explicit bound $\beta(D^2/2+\log T)/T$ after $T$ updates.
 
 ## Lemma 2.8 and ball smoothing
 
@@ -61,7 +61,7 @@ f(x_{T+1})-f(u)\le \frac{G^2}{2\alpha T}+2\delta G
 \le \frac{3dG^2\log T}{\alpha T}.
 $$
 
-**Why the printed step matters.** [SmoothingExample.lean](../LeanOCO/Chapter02/SmoothingExample.lean) uses $K=[-1/16,1/16]$, $x_1=1/32$, $d=\alpha=1$, $G=1/8$. The function agrees with $x^2/2$ on $[-1/8,1/8]$ and continues linearly outside, with slopes $\pm1/8$. It is globally convex and Lipschitz and is strongly convex throughout the region sampled by the algorithm. The smoothing radius is $\delta=\log T/(8T)$. Smoothing adds a constant to the objective on $K$, so the gradient on the trajectory is $x$.
+**Comparison with the step in arXiv v3.** [SmoothingExample.lean](../LeanOCO/Chapter02/SmoothingExample.lean) uses $K=[-1/16,1/16]$, $x_1=1/32$, $d=\alpha=1$, $G=1/8$. The function agrees with $x^2/2$ on $[-1/8,1/8]$ and continues linearly outside, with slopes $\pm1/8$. It is globally convex and Lipschitz and is strongly convex throughout the region sampled by the algorithm. The smoothing radius is $\delta=\log T/(8T)$. Smoothing adds a constant to the objective on $K$, so the gradient on the trajectory is $x$.
 
 At the printed step $\eta=\delta$, every update multiplies $x$ by $1-\delta$. The exact gap after $T$ updates is
 

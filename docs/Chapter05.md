@@ -31,27 +31,26 @@ The Hessian theorems use derivatives at the feasible points, a positive definite
 * Theorem 5.2 bounds each stability term using optimality and the local norm. With $B_R(x_t,x_{t+1})=\tfrac12\lVert x_t-x_{t+1}\rVert_t^2$ the result is
 
 $$
-R_T(u)\le \frac{R(u)-R(x_1)}{\eta}+2\eta\sum_t\lVert g_t\rVert_{t,*}^2.
+R_T(u)\le \frac{R(u)-R(x_1)}{\eta}+2\eta\sum_t\lVert g_t\rVert_{t,\ast}^2.
 $$
 
-If $R(a)-R(b)\le D_R^2$ on the domain and $\lVert g_t\rVert_{t,*}\le G_R$, the tuned bound is $2D_RG_R\sqrt{2T}$. The Hessian formulation is `IsRFTLRun.regret_le_hessian`.
+If $R(a)-R(b)\le D_R^2$ on the domain and $\lVert g_t\rVert_{t,\ast}\le G_R$, the step $\eta=D_R/(2G_R\sqrt T)$ gives $R_T(u)\le 4D_RG_R\sqrt T$ for positive $D_R,G_R,T$. The Hessian formulation is `IsRFTLRun.regret_le_hessian`.
 
 [Lemma 5.5](../LeanOCO/Chapter05/Equivalence.lean) identifies the minimizing sets at every prefix. For lazy Algorithm 14, the dual update gives $\nabla R(y_t)=-\eta\sum_{s<t}g_s$. Hence $B_R(x,y_t)$ differs from the leader objective only by a term independent of $x$. This gives the equivalence for matching gradients and any attainable dual updates. Surjectivity of the gradient map suffices to construct the auxiliary points. The quadratic case gives the lazy $2GD\sqrt T$ bound of §5.4.1.
 
-[Euclidean.lean](../LeanOCO/Chapter05/Euclidean.lean) connects the agile quadratic update to Algorithm 8. The proof constructs the unprojected auxiliary points in one direction and uses uniqueness of the metric projection in the other. See the [first-order proof notes](Chapter03.md) for the constant-step regret bound.
+### Quadratic mirror descent
+
+Center $R(x)=\lVert x-c\rVert^2/2$ at the initial feasible point $c$. With the same fixed step size and gradients, [agile mirror descent and Algorithm 8](../LeanOCO/Chapter05/Euclidean.lean#L92) have exactly the same trajectories. The proof constructs the unprojected auxiliary points in one direction and uses uniqueness of the metric projection in the other. See the [first-order proof notes](Chapter03.md) for the constant-step regret bound.
 
 ## Theorem 5.6 and its constants
 
-[Printed statement on pp. 79–80](https://arxiv.org/pdf/1909.05207v3#page=101) · [Lean counterexamples and corrected proofs](../LeanOCO/Chapter05/MirrorDescent.lean)
+Using the local norm of §5.1, the [fixed-step inequality](../LeanOCO/Chapter05/MirrorDescent.lean#L109) gives a simple guarantee. If $R(u)-R(x_1)\le D_R^2$, the dual norms are at most $G_R$ and $D_R,G_R,T>0$, take $\eta=D_R/(2G_R\sqrt T)$. Then
 
-**One round suffices to test both displays.** Take $K=[-1,1]$, $R(x)=x^2/2$, $f_1(x)=x$, $u=-1$. Algorithm 14 starts at $x_1=y_1=0$. The gradient and its dual norm are 1. For $0<\eta\le1$, $x_2=y_2=-\eta$. The regret is $f_1(0)-f_1(-1)=1$ regardless of that update.
+$$
+R_T(u)\le D_R^2/\eta+2\eta TG_R^2\le 4D_RG_R\sqrt T.
+$$
 
-| Display in arXiv v3 | Right-hand side | Lean proof |
-| --- | --- | --- |
-| Fixed $\eta=1$ | $\tfrac14+\tfrac14=\tfrac12$ | `printed_bound_counterexample` |
-| Tuned $\eta=D_R/(G_R\sqrt T)$ | $D_RG_R\sqrt T=1/\sqrt2$ since $D_R^2=1/2$ | `printed_tuned_bound_counterexample` |
-
-### A corrected statement
+### The two orientations of the divergence
 
 For agile mirror descent, put $\Delta R=R(u)-R(x_1)$. Choose $d_t,G_t$ with $\langle g_t,x_t-x_{t+1}\rangle\le G_t d_t$. One can take a local norm of the displacement and the corresponding dual norm of the gradient. Under the projection and support assumptions above, the two orientations give the following bounds.
 
@@ -68,7 +67,21 @@ $$
 
 For the first row, complete the square in $d_t$. For the second, apply the one-step inequality with comparator $x_t$ to bound $B_R(x_t,x_{t+1})$ by $\eta\langle g_t,x_t-x_{t+1}\rangle$. This yields the second row, with the same local norm convention as Theorem 5.2.
 
-The printed proof uses $B_R(y_{t+1},x_t)$ in a cancellation, whereas §5.1 specifies the local norm through $B_R(x_t,x_{t+1})$. Projection can change the point, and reversing arguments can change a Bregman divergence. There is also an extra factor of $1/2$ in the last substitution into (5.3). The quadratic example isolates the constant issue even without either geometric complication.
+<details>
+<summary>How the two estimates in arXiv v3 differ</summary>
+
+[Printed statement on pp. 79–80](https://arxiv.org/pdf/1909.05207v3#page=101) · [Lean calculations](../LeanOCO/Chapter05/MirrorDescent.lean)
+
+**One round suffices to test both displays.** Take $K=[-1,1]$, $R(x)=x^2/2$, $f_1(x)=x$, $u=-1$. Algorithm 14 starts at $x_1=y_1=0$. The gradient and its dual norm are 1. For $0<\eta\le1$, $x_2=y_2=-\eta$. The regret is $f_1(0)-f_1(-1)=1$ regardless of that update.
+
+| Display in arXiv v3 | Right-hand side | Lean proof |
+| --- | --- | --- |
+| Fixed $\eta=1$ | $\tfrac14+\tfrac14=\tfrac12$ | `printed_bound_counterexample` |
+| Tuned $\eta=D_R/(G_R\sqrt T)$ | $D_RG_R\sqrt T=1/\sqrt2$ since $D_R^2=1/2$ | `printed_tuned_bound_counterexample` |
+
+The proof in arXiv v3 uses $B_R(y_{t+1},x_t)$ in a cancellation, whereas §5.1 specifies the local norm through $B_R(x_t,x_{t+1})$. Projection can change the point, and reversing arguments can change a Bregman divergence. There is also an extra factor of $1/2$ in the last substitution into (5.3). The quadratic example isolates the constant issue even without either geometric complication.
+
+</details>
 
 ## Exponentiated gradient
 
@@ -80,7 +93,7 @@ $$
 R_T(u)\le \frac{\log n}{\eta}+2\eta TG_\infty^2.
 $$
 
-Taking $\eta=\sqrt{\log n/(2TG_\infty^2)}$ gives $2G_\infty\sqrt{2T\log n}$. The proof handles a single expert, zero gradient bound and empty horizon separately. The argument avoids differentiating entropy at zero.
+For $n>1$, $T>0$ and $G_\infty>0$, the choice $\eta=\sqrt{\log n}/(2G_\infty\sqrt T)$ gives $R_T(u)\le 4G_\infty\sqrt{T\log n}$. The proof handles a single expert, zero gradient bound and empty horizon separately. The argument avoids differentiating entropy at zero.
 
 ## Randomized regularization
 
@@ -88,4 +101,4 @@ Taking $\eta=\sqrt{\log n/(2TG_\infty^2)}$ gives $2G_\infty\sqrt{2T\log n}$. The
 
 ## Adaptive gradient descent
 
-[Section 5.6](AdaGrad.md) derives the exact dependence of the regret coefficient on the learning rate, verifies a counterexample to the printed pairing of rate and constant, and states the range condition for singular comparators.
+[Section 5.6](AdaGrad.md) derives the exact dependence of the regret coefficient on the learning rate and states the range condition for singular comparators.

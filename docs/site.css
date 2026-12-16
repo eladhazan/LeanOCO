@@ -82,16 +82,21 @@ h1 em { color: var(--mint); white-space: nowrap; }
 h3 { font-size: clamp(32px,3.12vw,42px); margin-block: 12px 17px; }
 .links { flex-wrap: wrap; gap: 10px 25px; margin-top: 21px; }
 .links a, .sectiontitle a { color: var(--green); }
-.comparison { padding-inline: 5%; }
+.comparison { padding-inline: 3%; min-width: 0; }
+#mirror .maths i { font-size: clamp(22px,2.25vw,32px); }
 .comparison > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-block: 24px; }
 .comparison > div + div { border-top: 1px solid #cdd3cd; color: var(--green); }
 .comparison > div > span { font-size: 15px; font-weight: 500; }
 .maths i { font: italic clamp(26px,2.75vw,38px)/1 var(--serif); white-space: nowrap; }
 .maths sup, .maths sub { font-size: .6em; font-style: normal; }
-.frac { vertical-align: middle; display: inline-grid; font-size: .72em; text-align: center; }
-.frac span { padding: 3px; }
-.frac span + span, .radicand { border-top: 1px solid; }
-.radicand { padding-inline: .1em; }
+.recent { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px 5%; margin-top: 42px; border-top: 1px solid #cdd3cd; padding-top: 28px; }
+.recent h3 { grid-column: 1/-1; margin: 0; }
+.recent a { font-size: 16px; font-weight: 600; }
+.recent p { font-size: 15px; margin-top: 6px; line-height: 1.5; }
+@media (max-width: 760px) {
+  .recent { grid-template-columns: minmax(0,1fr); margin-top: 26px; }
+}
+.radicand { border-top: 1px solid; padding-inline: .1em; }
 #proofs, #verify { padding-block: 70px; }
 #proofs > p, #verify p { margin-block: 18px 26px; max-width: 730px; }
 .search { display: flex; gap: 14px; padding: 14px 18px; border: 1px solid #91a8aa; border-radius: 6px; color: var(--muted); align-items: center; }
@@ -190,4 +195,5 @@ footer p + p { margin-top: 5px; }
   .actions .button { padding: 10px; }
   .comparison > div > span { font-size: 13px; }
   .maths i { font-size: 23px; }
+  #mirror .maths i { font-size: 19px; }
 }
