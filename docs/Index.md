@@ -30,7 +30,7 @@ The [Chapter 2 notes](Chapter02.md) describe the deterministic optimization resu
 | Book item | LeanOCO proof components in `LeanOCO.Chapter04` |
 | --- | --- |
 | Definition 4.1, Lemmas 4.2–4.3 | [Exp-concavity, directional Hessian test and lower model](../LeanOCO/Chapter04/ExpConcave.lean) |
-| Algorithm 11, Theorem 4.4 | [EWOO](../LeanOCO/Chapter04/EWOO.lean), [weighted barycenters](../LeanOCO/Chapter04/Barycenter.lean), [volume comparison](../LeanOCO/Chapter04/Volume.lean) and [the first-round exception](../LeanOCO/Chapter04/FirstRound.lean) |
+| Algorithm 11, Theorem 4.4 | [EWOO](../LeanOCO/Chapter04/EWOO.lean), [weighted barycenters](../LeanOCO/Chapter04/Barycenter.lean) and [volume comparison](../LeanOCO/Chapter04/Volume.lean) |
 | Algorithm 12, Theorem 4.5 | [Online Newton step recursion](../LeanOCO/Chapter04/Newton.lean) and [regret](../LeanOCO/Chapter04/NewtonBound.lean) |
 | Lemmas 4.6–4.7 | [Weighted projection](../LeanOCO/Chapter04/WeightedProjection.lean), [log determinant](../LeanOCO/Chapter04/LogDet.lean) and [leverage sum](../LeanOCO/Chapter04/Determinant.lean) |
 

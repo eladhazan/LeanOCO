@@ -55,7 +55,6 @@ run_cmd do
 #print axioms LeanOCO.Chapter04.IsONSRun.regret_le_data
 #print axioms LeanOCO.Chapter04.IsONSRun.regret_le_best
 #print axioms LeanOCO.Chapter04.ewoo_regret_best
-#print axioms LeanOCO.Chapter04.ewoo_firstRound_counterexample
 
 #print axioms LeanOCO.Chapter05.IsRFTLRun.regret_le_hessian
 #print axioms LeanOCO.Chapter05.lazyOMDRun_iff_rftlRun

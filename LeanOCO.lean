@@ -10,7 +10,7 @@ public import LeanOCO.Chapter02.SlowRate
 public import LeanOCO.Chapter03.LowerBound
 public import LeanOCO.Chapter03.SGD
 public import LeanOCO.Chapter03.SVM
-public import LeanOCO.Chapter04.FirstRound
+public import LeanOCO.Chapter04.EWOO
 public import LeanOCO.Chapter04.NewtonBound
 public import LeanOCO.Chapter05.Euclidean
 public import LeanOCO.Chapter05.ExpertFPL

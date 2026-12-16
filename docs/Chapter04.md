@@ -27,8 +27,6 @@ $$
 2. [Volume comparison](../LeanOCO/Chapter04/Volume.lean) gives volume fraction $\delta^d$ to the contraction $u+\delta(K-u)$. There the final weight is at least $(1-\delta)^T w_{T+1}(u)$.
 3. Taking logarithms and choosing $\delta=1/T$ gives $(d\log T+2)/\alpha$ for $T\ge 2$. Neither a diameter bound nor a gradient bound enters.
 
-**The first round.** The printed formula needs a horizon restriction. [FirstRound.lean](../LeanOCO/Chapter04/FirstRound.lean) checks a full-dimensional example for $T=1$ and $\alpha=1$. Take the simplex $K=\{x\in\mathbb R^{16}:x\ge0,\ \sum_i x_i\le1\}$. Every feasible play has a coordinate $x_i\le1/16$. For that coordinate choose $f(z)=-\log(1/16+z_i)$. Its exponential transform is affine, and the loss difference relative to $e_i$ is at least $\log(17/2)>2$. Algorithm 11's initial play depends only on the domain and reference measure, so the loss can be fixed in advance.
-
 ## Online Newton step
 
 [Algorithm 12](../LeanOCO/Chapter04/Newton.lean) starts at $A_0=\varepsilon I$. At each round it forms $A_t=A_{t-1}+g_tg_t^\top$ **before** computing $y_{t+1}=x_t-\gamma^{-1} A_t^{-1}g_t$ and projecting in the $A_t$ metric. Compactness gives existence of projection. The regret inequalities apply to any trajectory satisfying the minimization rule on a convex set.
