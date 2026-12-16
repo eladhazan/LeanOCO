@@ -194,6 +194,12 @@ run_cmd do
 #print axioms LeanOCO.Chapter09.hard_domain
 #print axioms LeanOCO.Chapter09.label_noise
 #print axioms LeanOCO.Chapter09.gap_increment
+#print axioms LeanOCO.Chapter09.Hinge.scaled_mem
+#print axioms LeanOCO.Chapter09.Hinge.scaled_convex
+#print axioms LeanOCO.Chapter09.Hinge.regret
+#print axioms LeanOCO.Chapter09.Hinge.confidence
+#print axioms LeanOCO.Chapter09.random_iterate_rate
+#print axioms LeanOCO.Chapter09.rectangle_compression
 
 #print axioms LeanOCO.Chapter10.dynamic_tuned
 #print axioms LeanOCO.Chapter10.AdaptiveLE.bound
