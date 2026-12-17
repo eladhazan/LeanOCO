@@ -1,10 +1,10 @@
 # Lean verification notes
 
-**The revised manuscript resolves all tracked corrections across Chapters 1–13.**
+**The revised manuscript resolves all tracked corrections across Chapters 1–14.**
 
 [Resolved in the revised manuscript](#resolved-in-the-revised-manuscript) · [Outstanding issues](#outstanding-issues) · [Proof index](Book.md)
 
-Numbering follows the revised manuscript. The [numbering changes](Book.md#numbering-changes) give the corresponding references in the [public PDF, arXiv v3](https://arxiv.org/pdf/1909.05207v3). Resolved changes appear in the revised manuscript. The PDF still has the earlier text, so the examples below remain relevant to readers of that edition. An item stays open until the manuscript addresses it, even if Lean already verifies a proposed fix.
+Numbering follows the revised manuscript. The [numbering changes](Book.md#numbering-changes) give the corresponding references in the [public PDF, arXiv v3](https://arxiv.org/pdf/1909.05207v3). That PDF contains the earlier text of Chapters 1–13. Chapter 14 is new in Version 3.0, so its entries describe changes made during review. An item stays open until the manuscript addresses it, even if Lean already verifies a proposed fix.
 
 ## Resolved in the revised manuscript
 
@@ -111,6 +111,15 @@ Numbering follows the revised manuscript. The [numbering changes](Book.md#number
 | [Lemma 13.8 and §13.3.3](Chapter13.md#the-reverse-reduction) | Translating the decision set to contain the origin justifies the diameter bound. For Blackwell’s theorem, intersect the polar with a closed ball containing all rewards. |
 | [Algorithm 39 and Theorem 13.9](Chapter13.md#the-reverse-reduction) | The game receives linearized costs. Pairing its average payoff with the lifted comparator and using convexity gives the regret bound for the original costs. The approachability rate holds uniformly over cost sequences. |
 
+### Chapter 14 · Online non-convex optimization
+
+| Reference | What changed |
+| --- | --- |
+| [Lemma 14.1](Chapter14.md#the-max-cut-reduction) | For the negative adjacency matrix, the quadratic is $(2\lvert E\rvert + x^\top A x)/4$. Maximize it over sign vectors and then over the box. Rounding one coordinate at a time preserves the approximation factor. Lean checks the reduction. Håstad’s MAX-CUT hardness theorem is an external input. |
+| [Definition 14.2, Algorithm 40 and Theorem 14.3](Chapter14.md#projected-gradients-and-offline-descent) | A small projected gradient expresses approximate stationarity. The descent estimate controls a uniformly sampled iterate among the first $T$ points. The proof telescopes objective values without assuming the infimum is attained. |
+| [Definition 14.4 and Proposition 14.5](Chapter14.md#local-regret) | Zero padding keeps the denominator $w$ even during the first $w-1$ rounds. The mean squared projected gradient of a uniformly sampled round equals local regret divided by $T$. |
+| [Algorithm 41, Theorem 14.6 and Lemmas 14.7–14.8](Chapter14.md#local-regret) | The descent coefficient is positive for $0<\eta<2/\beta$. The statement specifies the bounds on costs and gradients. The proof advances the window by one round, divides the change by $w$ and counts the last inner loop. |
+
 ## Outstanding issues
 
-No tracked corrections remain for Chapters 1–13.
+No tracked corrections remain for Chapters 1–14.

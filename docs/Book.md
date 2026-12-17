@@ -2,13 +2,13 @@
 
 This guide follows the revised manuscript. See [numbering changes](#numbering-changes) for the corresponding references in the [public PDF, arXiv v3](https://arxiv.org/pdf/1909.05207v3). Each chapter begins with a link to its proof notes. Each row points to a Lean declaration, sometimes one of several needed for the result. For alternatives and the exact hypotheses see the notes and the [statement checks](Corrections.md).
 
-The tables cover 83 numbered results, 16 definitions, one numbered example and 39 numbered algorithms. A separate entry covers the two-expert example in §12.2.2. The chapter notes give the assumptions and describe any revisions to the statements in arXiv v3. An algorithm may appear as a recursion, a specification of legal runs or a reduction with an oracle. The index excludes exercises.
+The tables cover 90 numbered results, 18 definitions, one numbered example and 42 numbered algorithms. A separate entry covers the two-expert example in §12.2.2. The chapter notes give the assumptions and describe any revisions to the statements in arXiv v3. An algorithm may appear as a recursion, a specification of legal runs or a reduction with an oracle. The index excludes exercises.
 
 [Proof dependencies and related projects](Index.md) · [Axiom audit](../Audit.lean)
 
 ## Numbering changes
 
-The revised manuscript adds Algorithm 36 and Theorem 12.2 in §12.2.1. All other changes in numbering are listed below.
+Version 3.0 adds [Chapter 14](Chapter14.md), including Algorithms 40–42. The earlier arXiv v3 PDF ends with Chapter 13. The addition of Algorithm 36 and Theorem 12.2 in §12.2.1 also changes the following numbers.
 
 | Topic | Revised manuscript | arXiv v3 |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ The revised manuscript adds Algorithm 36 and Theorem 12.2 in §12.2.1. All other
 | From OCO to approachability | Algorithm 38 | Algorithm 37 |
 | From approachability to OCO | Algorithm 39 | Algorithm 38 |
 
-[Ch. 1](#chapter-1) · [Ch. 2](#chapter-2) · [Ch. 3](#chapter-3) · [Ch. 4](#chapter-4) · [Ch. 5](#chapter-5) · [Ch. 6](#chapter-6) · [Ch. 7](#chapter-7) · [Ch. 8](#chapter-8) · [Ch. 9](#chapter-9) · [Ch. 10](#chapter-10) · [Ch. 11](#chapter-11) · [Ch. 12](#chapter-12) · [Ch. 13](#chapter-13)
+[Ch. 1](#chapter-1) · [Ch. 2](#chapter-2) · [Ch. 3](#chapter-3) · [Ch. 4](#chapter-4) · [Ch. 5](#chapter-5) · [Ch. 6](#chapter-6) · [Ch. 7](#chapter-7) · [Ch. 8](#chapter-8) · [Ch. 9](#chapter-9) · [Ch. 10](#chapter-10) · [Ch. 11](#chapter-11) · [Ch. 12](#chapter-12) · [Ch. 13](#chapter-13) · [Ch. 14](#chapter-14)
 
 ## Chapter 1
 
@@ -252,3 +252,22 @@ The revised manuscript adds Algorithm 36 and Theorem 12.2 in §12.2.1. All other
 | Theorem 13.9 | [`approach_to_oco_uniform`](../LeanOCO/Chapter13/Polar.lean#L338) | Regret bound for all cost sequences and comparators |
 | Algorithm 38 | [`oco_to_approach`](../LeanOCO/Chapter13/Approach.lean#L75) | Causal reduction from OCO to approachability |
 | Algorithm 39 | [`approach_to_oco`](../LeanOCO/Chapter13/Polar.lean#L276) | Approachability to online optimization via supporting gradients |
+
+## Chapter 14
+
+[Online non-convex optimization](Chapter14.md)
+
+| Book item | Lean declaration | What it covers |
+| --- | --- | --- |
+| Lemma 14.1 | [`MaxCut.reduction`](../LeanOCO/Chapter14/MaxCut.lean#L206), [`hardness_transfer`](../LeanOCO/Chapter14/MaxCut.lean#L240) | Reduction from MAX-CUT and hardness transfer with explicit complexity premises |
+| Definition 14.2 | [`pg`](../LeanOCO/Chapter14/Descent.lean#L28) | Projected gradient on a closed convex set |
+| Theorem 14.3 | [`offline_descent`](../LeanOCO/Chapter14/Descent.lean#L127) | Mean squared gradient of a uniformly selected iterate |
+| Definition 14.4 | [`TimeSmoothed.localRegret`](../LeanOCO/Chapter14/Local.lean#L167) | Local regret on a moving window with zero padding |
+| Proposition 14.5 | [`uniform_iterate`](../LeanOCO/Chapter14/Local.lean#L172) | Expected squared projected gradient at a uniform round |
+| Theorem 14.6 | [`regret_and_steps`](../LeanOCO/Chapter14/Local.lean#L357), [`tuned`](../LeanOCO/Chapter14/Local.lean#L364) | Local regret and total projected steps, including the final update |
+| Lemma 14.7 | [`pg_inner`](../LeanOCO/Chapter14/Descent.lean#L57) | Projected gradient inequality from projection optimality |
+| Lemma 14.8 | [`termination`](../LeanOCO/Chapter14/Local.lean#L232), [`epoch_progress`](../LeanOCO/Chapter14/Local.lean#L263) | Inner loop termination and decrease in the window objective |
+| Theorem 14.9 | [`oracle_regret`](../LeanOCO/Chapter14/Oracle.lean#L133), [`gaussian_comparison`](../LeanOCO/Chapter14/Comparison.lean#L86) | Expected standard regret for fixed Lipschitz losses with additive oracle errors |
+| Algorithm 40 | [`gdOutput`](../LeanOCO/Chapter14/Descent.lean#L84) | Gradient descent with a uniformly sampled output |
+| Algorithm 41 | [`TimeSmoothed.play`](../LeanOCO/Chapter14/Local.lean#L272) | Time-smoothed online gradient descent with a stopping rule |
+| Algorithm 42 | [`oraclePlay`](../LeanOCO/Chapter14/Oracle.lean#L168), [`IsPerturbedLeader`](../LeanOCO/Chapter14/Oracle.lean#L36) | Gaussian perturbed leader with an offline optimization oracle |

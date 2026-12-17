@@ -1,8 +1,8 @@
 # Proof guide and related work
 
-Numbering follows the revised manuscript of Elad Hazan’s [*Introduction to Online Convex Optimization*](https://arxiv.org/pdf/1909.05207v3#page=5). See [numbering changes](Book.md#numbering-changes) for the corresponding references in arXiv v3. The [complete numbered index](Book.md) covers all 13 chapters. This guide gives additional proof components for Chapters 2–12 and pointers to related work. A link to an external module identifies a candidate for reuse. Its hypotheses, constants and quantifiers still need comparison with the book before it can count toward LeanOCO coverage.
+Numbering follows the revised manuscript of Elad Hazan’s *Introduction to Online Convex Optimization*. See [numbering changes](Book.md#numbering-changes) for the corresponding references in the [earlier arXiv v3 PDF](https://arxiv.org/pdf/1909.05207v3#page=5). The [complete numbered index](Book.md) covers all 14 chapters. This guide gives additional proof components for Chapters 2–12 and pointers to related work. A link to an external module identifies a candidate for reuse. Its hypotheses, constants and quantifiers still need comparison with the book before it can count toward LeanOCO coverage.
 
-The [verification notes](Corrections.md) describe all tracked corrections resolved in the revised manuscript, including [Chapter 13](Chapter13.md).
+The [verification notes](Corrections.md) describe the tracked corrections. [Chapter 14](Chapter14.md) gives the two non-convex regret guarantees and explains the role of the external MAX-CUT hardness theorem.
 
 ## Convex optimization and first-order methods · Chapters 2 and 3
 
@@ -146,6 +146,7 @@ The links below point to local proof notes. The [numbered index](Book.md) links 
 | 11 | Boosting and Regret | [Weak learning, boosting and AdaBoost](Chapter11.md) |
 | 12 | Online Boosting | [Weak online learners, smoothing and regret](Chapter12.md) |
 | 13 | Blackwell Approachability and Online Convex Optimization | [Blackwell’s theorem and both reductions](Chapter13.md) |
+| 14 | Online Non-convex Optimization | [The MAX-CUT reduction, local regret and Gaussian perturbed leaders](Chapter14.md) |
 
 ## Related external declarations
 

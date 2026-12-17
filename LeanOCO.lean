@@ -74,3 +74,8 @@ public import LeanOCO.Chapter12.TwoExperts
 public import LeanOCO.Chapter12.Product
 public import LeanOCO.Chapter13.Polar
 public import LeanOCO.Chapter13.VectorGame
+public import LeanOCO.Chapter14.Alternating
+public import LeanOCO.Chapter14.LowerBound
+public import LeanOCO.Chapter14.MaxCut
+public import LeanOCO.Chapter14.Oracle
+public import LeanOCO.Chapter14.Training

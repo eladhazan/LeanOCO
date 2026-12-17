@@ -87,7 +87,19 @@
     "Theorem 12.5": "smoothing radius randomized expected regret independent copies",
     "Algorithm 37": "frank wolfe independent copies weak online learners",
     "Algorithm 38": "oco to blackwell approachability",
-    "Algorithm 39": "blackwell approachability to oco"
+    "Algorithm 39": "blackwell approachability to oco",
+    "Lemma 14.1": "nonconvex maxcut max cut hardness hastad håstad rounding",
+    "Definition 14.2": "nonconvex constrained stationarity gradient mapping",
+    "Algorithm 40": "nonconvex offline gradient descent random iterate",
+    "Theorem 14.3": "nonconvex smooth gradient descent stationarity",
+    "Definition 14.4": "nonconvex time smoothing sliding window",
+    "Proposition 14.5": "nonconvex stationarity random iterate",
+    "Algorithm 41": "nonconvex time smoothed online gradient descent ogd",
+    "Theorem 14.6": "nonconvex time smoothed ogd hazan singh zhang",
+    "Lemma 14.7": "nonconvex projected gradient descent",
+    "Lemma 14.8": "nonconvex time smoothed ogd",
+    "Algorithm 42": "nonconvex follow the perturbed leader ftpl fpl",
+    "Theorem 14.9": "nonconvex ftpl fpl gaussian oracle agarwal gonen hazan suggala netrapalli"
   };
   function makeChapter(chapter) {
     const group = element("details");

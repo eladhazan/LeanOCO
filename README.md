@@ -6,7 +6,7 @@
 
 **Can one Frank–Wolfe step per round guarantee sublinear regret?** Yes. [Theorem 7.3](LeanOCO/Chapter07/OnlineConditionalGradient.lean#L113) gives a regret bound of $8DGT^{3/4}$ using only one call to a linear minimization oracle per round.
 
-LeanOCO connects Elad Hazan’s *Introduction to Online Convex Optimization* to Lean 4 proofs across **13 chapters**. The [index](docs/Book.md) maps **83 numbered results** and **39 numbered algorithms** to Lean, along with 16 definitions and one numbered example.
+LeanOCO connects Elad Hazan’s *Introduction to Online Convex Optimization* to Lean 4 proofs across **14 chapters**. The [index](docs/Book.md) maps **90 numbered results** and **42 numbered algorithms** to Lean, along with 18 definitions and one numbered example.
 
 <br clear="right">
 
@@ -21,7 +21,9 @@ LeanOCO connects Elad Hazan’s *Introduction to Online Convex Optimization* to 
 
 The index follows the revised manuscript. See [numbering changes](docs/Book.md#numbering-changes) for the corresponding references in [arXiv v3](https://arxiv.org/abs/1909.05207v3). The [chapter notes](docs/Book.md) give the precise hypotheses, the model for each algorithm and any changes to the published statements. The index excludes exercises.
 
-**Recent proofs** in [Chapter 12](docs/Chapter12.md) include [Algorithm 36](LeanOCO/Chapter12/OneCall.lean#L45) and [Theorem 12.2](LeanOCO/Chapter12/OneCall.lean#L153), which show when one call per round suffices for online boosting. A [two-expert example](docs/Chapter12.md#two-experts-and-independent-copies) illustrates why the timing of the feedback matters. For fixed contexts and losses, [independent copies](LeanOCO/Chapter12/Product.lean#L133) give Theorem 12.5 in expectation.
+**New in Version 3.0** is [Chapter 14 on online non-convex optimization](docs/Chapter14.md). Theorem 14.6 bounds local regret for time-smoothed gradient descent. Theorem 14.9 bounds expected regret against the best fixed decision with one offline optimization call per round. For Lemma 14.1, Lean checks the approximation-preserving reduction from MAX-CUT. The [proof notes](docs/Chapter14.md#the-max-cut-reduction) identify the external hardness result.
+
+[Chapter 12](docs/Chapter12.md) includes [Algorithm 36](LeanOCO/Chapter12/OneCall.lean#L45) and [Theorem 12.2](LeanOCO/Chapter12/OneCall.lean#L153), which show when one call per round suffices for online boosting. A [two-expert example](docs/Chapter12.md#two-experts-and-independent-copies) illustrates why the timing of the feedback matters. For fixed contexts and losses, [independent copies](LeanOCO/Chapter12/Product.lean#L133) give Theorem 12.5 in expectation.
 
 ## Check the proofs
 
