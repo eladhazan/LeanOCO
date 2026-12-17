@@ -228,7 +228,7 @@ Version 3.0 adds Algorithm 36 and Theorem 12.2 in §12.2.1. All other changes in
 | Definition 12.1 | [`IsWeak`](../LeanOCO/Chapter12/Weak.lean#L35) | Weak online learner |
 | Algorithm 36 | [`OneCall.scaled`](../LeanOCO/Chapter12/OneCall.lean#L45), [`scaled_causal`](../LeanOCO/Chapter12/OneCall.lean#L59) | Boosting with one call to the weak learner per round |
 | Theorem 12.2 | [`OneCall.regret`](../LeanOCO/Chapter12/OneCall.lean#L153), [`regret_of_supports`](../LeanOCO/Chapter12/OneCall.lean#L79) | One-call boosting with feedback chosen after observing the current prediction |
-| §12.2.2 | [`fixed_sequence`](../LeanOCO/Chapter12/SampledHedge.lean#L86), [`absolute_regret`](../LeanOCO/Chapter12/TwoExperts.lean#L64), [`linear_regret`](../LeanOCO/Chapter12/TwoExperts.lean#L85) | Sampled Hedge on fixed losses and the two-expert example |
+| §12.2.2 | [`fixed_sequence`](../LeanOCO/Chapter12/SampledHedge.lean#L86), [`quadratic_regret`](../LeanOCO/Chapter12/TwoExperts.lean#L124), [`linear_regret`](../LeanOCO/Chapter12/TwoExperts.lean#L146) | Sampled Hedge on fixed linear losses and its regret on a fixed quadratic |
 | Definition 12.3 | [`extension`](../LeanOCO/Chapter12/Extension.lean#L84) | Ball smoothing of the penalized loss |
 | Lemma 12.4 | [`extension_error_book`](../LeanOCO/Chapter12/Extension.lean#L264), [`projection_le_extension`](../LeanOCO/Chapter12/Extension.lean#L117) | Approximation on the decision set and comparison after projection |
 | Theorem 12.5 | [`boost_book`](../LeanOCO/Chapter12/Boost.lean#L121), [`boost_book_mean`](../LeanOCO/Chapter12/Product.lean#L133) | Online boosting with constant 6, including the expected bound for independent copies |

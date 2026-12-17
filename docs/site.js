@@ -82,7 +82,7 @@
     "Algorithm 35": "ada boost weighted majority vote exponential reweighting",
     "Algorithm 36": "§12.2.1 single weak learner one call per round subgradient projection",
     "Theorem 12.2": "§12.2.1 single weak learner one call per round adaptive linear feedback subgradient projection",
-    "§12.2.2": "two experts sampled hedge randomized fixed sequence feedback absolute loss",
+    "§12.2.2": "two experts sampled hedge randomized fixed sequence feedback quadratic loss strong convexity",
     "Lemma 12.4": "ball smoothing error distance penalty projection",
     "Theorem 12.5": "smoothing radius randomized expected regret independent copies",
     "Algorithm 37": "frank wolfe independent copies weak online learners",

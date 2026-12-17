@@ -269,8 +269,15 @@ run_cmd do
 #print axioms LeanOCO.Chapter12.OneCall.regret
 #print axioms LeanOCO.Chapter12.SampledHedge.fixed_sequence
 #print axioms LeanOCO.Chapter12.SampledHedge.zero_feedback
+#print axioms LeanOCO.Chapter12.TwoExperts.loss_on_interval
+#print axioms LeanOCO.Chapter12.TwoExperts.quadratic_remainder
+#print axioms LeanOCO.Chapter12.TwoExperts.loss_convex
+#print axioms LeanOCO.Chapter12.TwoExperts.loss_lipschitz
+#print axioms LeanOCO.Chapter12.TwoExperts.best_mixture
+#print axioms LeanOCO.Chapter12.TwoExperts.projected_sign
 #print axioms LeanOCO.Chapter12.TwoExperts.supporting_slope
-#print axioms LeanOCO.Chapter12.TwoExperts.absolute_regret
+#print axioms LeanOCO.Chapter12.TwoExperts.quadratic_regret
+#print axioms LeanOCO.Chapter12.TwoExperts.feedback_range
 #print axioms LeanOCO.Chapter12.TwoExperts.linear_regret
 #print axioms LeanOCO.Chapter12.ProductLaw.refresh
 #print axioms LeanOCO.Chapter12.ProductLaw.unchanged

@@ -25,9 +25,11 @@ $$
 
 For §12.2.2, [sampled Hedge](../LeanOCO/Chapter12/SampledHedge.lean#L86) draws one of the two signs and updates both experts' weights. For each fixed sequence of unit-range linear losses the Chapter 1 bound gives expected regret at most $2\sqrt T$. Shifting both costs by $1/2$ preserves the weights after normalization.
 
-Take $\gamma=1$ and $f_t(x)=|x|$. Each sampled prediction $w_t\in\{-1,1\}$ costs one. The equal mixture predicts zero, so the [regret](../LeanOCO/Chapter12/TwoExperts.lean#L64) is exactly $T$ on every sample path.
+Take $\gamma=1$ and the same [quadratic](../LeanOCO/Chapter12/TwoExperts.lean#L23) $f_t(x)=x^2/2$ on $[-1,1]$ every round. The [quadratic remainder](../LeanOCO/Chapter12/TwoExperts.lean#L30) is exactly $(y-x)^2/2$ on the interval. Continuing along the endpoint tangents outside it gives $|x|-1/2$, so the extension is [convex](../LeanOCO/Chapter12/TwoExperts.lean#L59) and [globally 1-Lipschitz](../LeanOCO/Chapter12/TwoExperts.lean#L68).
 
-**Why doesn’t Theorem 12.2 apply?** The convex losses $f_t$ are fixed in advance, but the linear feedback $\ell_t(x)=w_t x/4$ depends on the sign just drawn. The learner pays $1/4$ each round while at least one expert has nonpositive total loss. Thus the [linear regret](../LeanOCO/Chapter12/TwoExperts.lean#L85) is at least $T/4$. The fixed-sequence guarantee cannot be applied to this feedback. If Hedge returns its mean prediction, choosing the zero subgradient keeps the weights equal and the loss zero.
+Each sampled sign costs $1/2$. The [equal mixture](../LeanOCO/Chapter12/TwoExperts.lean#L82) predicts zero, giving [regret $T/2$](../LeanOCO/Chapter12/TwoExperts.lean#L124) on every sample path.
+
+**Why doesn’t Theorem 12.2 apply?** The quadratic is fixed, but the [linear feedback](../LeanOCO/Chapter12/TwoExperts.lean#L115) $\ell_t(x)=w_t x/4$ depends on the sign just drawn. The learner pays $1/4$ each round while at least one expert has nonpositive total loss. Thus the [linear regret](../LeanOCO/Chapter12/TwoExperts.lean#L146) is at least $T/4$. If Hedge returns its mean prediction, choosing the zero subgradient keeps the weights equal and the loss zero.
 
 ## Algorithm 37 and the expected regret bound
 
