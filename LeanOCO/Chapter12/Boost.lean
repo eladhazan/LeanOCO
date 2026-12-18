@@ -9,7 +9,7 @@ public import LeanOCO.Chapter02.Reduction
 
 Hazan, *Introduction to Online Convex Optimization*, Theorem 12.5.
 We apply the cascade to the ball-smoothed penalty with its full 2G
-Lipschitz constant. The book bound uses the maximum radius. A sharper variant uses the mean.
+Lipschitz constant. The book balances smoothing error and curvature using the dimension.
 -/
 
 @[expose] public section
@@ -92,8 +92,8 @@ theorem boost_regret (hw : ∀ i < N, IsWeak (W i) K c H γ R T)
 for the diameter of the rescaled points. -/
 noncomputable def radius (D γ : ℝ) (N : ℕ) : ℝ := 2 * D / (γ * Real.sqrt N)
 
-/-- A sharper variant at twice the book radius, using the canonical projection
-onto the closed convex decision set. -/
+/-- An alternative radius independent of the dimension gives a bound
+with coefficient 4d using the mean distance within the smoothing ball. -/
 theorem boost_tuned (hw : ∀ i < N, IsWeak (W i) K c H γ R T)
     (hK : Convex ℝ K) (hc : c ∈ K) (hcl : IsClosed K) (hγ : 0 < γ)
     (hG : 0 < G) (hD : 0 < D) (hd : ∀ x ∈ K, ∀ y ∈ K, ‖x - y‖ ≤ D)
@@ -116,19 +116,40 @@ theorem boost_tuned (hw : ∀ i < N, IsWeak (W i) K c H γ R T)
   rw [Real.sq_sqrt (by positivity)]
   ring
 
-/-- Theorem 12.5 with δ = D/(γ√N) and the leading constant 6.
-The projection costs nothing and the comparator costs at most 2Gδ per round. -/
+/-- The two costs at the book radius contribute 4√m and 2√m respectively,
+in units of GDT/(γ√N). This identity also applies to the expected bound. -/
+theorem book_radius_cost {m : ℝ} (hm : 0 < m) (hD : 0 < D) (hγ : 0 < γ)
+    (hN : 0 < N) (G R : ℝ) (T : ℕ) :
+    let δ := D * Real.sqrt m / (γ * Real.sqrt N)
+    2 * (m * (2 * G) / δ) * D^2 * T / (γ^2 * N) + 2 * G * D * R / γ +
+      T * (2 * G * δ) =
+      6 * Real.sqrt m * G * D * T / (γ * Real.sqrt N) + 2 * G * D * R / γ := by
+  intro δ
+  have hn : (0 : ℝ) < N := by exact_mod_cast hN
+  have hu := Real.sqrt_pos.mpr hm
+  have hv := Real.sqrt_pos.mpr hn
+  have eu := Real.sq_sqrt hm.le
+  have ev := Real.sq_sqrt hn.le
+  unfold δ
+  generalize Real.sqrt m = u at hu eu ⊢
+  generalize Real.sqrt (N : ℝ) = v at hv ev ⊢
+  rw [← eu, ← ev]
+  field_simp <;> ring
+
+/-- Theorem 12.5 with δ = D√d/(γ√N) and leading coefficient 6√d.
+Projection adds no error and the comparator costs at most 2Gδ per round. -/
 theorem boost_book (hw : ∀ i < N, IsWeak (W i) K c H γ R T)
     (hK : Convex ℝ K) (hc : c ∈ K) (hcl : IsClosed K) (hγ : 0 < γ)
     (hG : 0 < G) (hD : 0 < D) (hd : ∀ x ∈ K, ∀ y ∈ K, ‖x - y‖ ≤ D)
     (hf : ∀ t < T, ConvexOn ℝ Set.univ (f t)) (hl : ∀ t < T, LipschitzWith G (f t))
     (a : ℕ → A) (hN : 0 < N) (hh : h ∈ convexHull ℝ H) (hH : ∀ p ∈ H, ∀ x, p x ∈ K) :
     (∑ t ∈ range T, (f t (boost μ (projection ⟨c,hc⟩ hcl hK) W a c γ D
-      (D / (γ * Real.sqrt N)) G f N t) - f t (h (a t)))) ≤
-      6 * d * G * D * T / (γ * Real.sqrt N) + 2 * G * D * R / γ := by
-  let δ := D / (γ * Real.sqrt N)
+      (D * Real.sqrt d / (γ * Real.sqrt N)) G f N t) - f t (h (a t)))) ≤
+      6 * Real.sqrt d * G * D * T / (γ * Real.sqrt N) + 2 * G * D * R / γ := by
+  let δ := D * Real.sqrt d / (γ * Real.sqrt N)
   let p := projection ⟨c,hc⟩ hcl hK
   have hp : ∀ x, IsProjection K x (p x) := projection_spec ⟨c,hc⟩ hcl hK
+  have hdim : 0 < d := by exact_mod_cast (Module.finrank_pos (R := ℝ) (M := E))
   have hδ : 0 < δ := by unfold δ; positivity
   have hs := proxy_regret hw hK hc hγ (by positivity : 0 < 2 * (G : ℝ) * D) hd
     (by positivity) (extension_models μ hp hK hδ hf hl) a hN hh hH (proj := p)
@@ -139,16 +160,7 @@ theorem boost_book (hw : ∀ i < N, IsWeak (W i) K c H γ R T)
       intro t ht u hu
       have he := (abs_le.mp (extension_error_book μ hp hδ (hl t ht) hu)).2
       linarith only [he])
-  have hdim : 1 ≤ d := by exact_mod_cast (Module.finrank_pos (R := ℝ) (M := E))
-  have hcost : 2 * G * δ ≤ 2 * d * G * δ := by
-    linarith only [mul_le_mul_of_nonneg_right hdim (show 0 ≤ 2 * (G : ℝ) * δ by positivity)]
   rw [zero_add] at hs
-  refine hs.trans ((add_le_add le_rfl (mul_le_mul_of_nonneg_left hcost
-    (show (0 : ℝ) ≤ T by positivity))).trans_eq ?_)
-  unfold δ
-  field_simp
-  ring_nf
-  rw [Real.sq_sqrt (by positivity)]
-  ring
+  exact hs.trans_eq (book_radius_cost hdim hD hγ hN G R T)
 
 end LeanOCO.Chapter12

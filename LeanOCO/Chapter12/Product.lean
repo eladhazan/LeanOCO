@@ -135,7 +135,7 @@ theorem boost_book_mean (hw : ∀ i < N, IsWeakInMean (W i) ν K c H γ R T)
     (hG : 0 < G) (hD : 0 < D) (hd : ∀ x ∈ K, ∀ y ∈ K, ‖x - y‖ ≤ D)
     (hf : ∀ t < T, ConvexOn ℝ Set.univ (f t)) (hl : ∀ t < T, LipschitzWith G (f t))
     (a : ℕ → A) (hN : 0 < N) (hh : h ∈ convexHull ℝ H) (hH : ∀ u ∈ H, ∀ x, u x ∈ K) :
-    let δ := D / (γ * Real.sqrt N)
+    let δ := D * Real.sqrt d / (γ * Real.sqrt N)
     let proj := projection ⟨c,hc⟩ hcl hK
     let P := Measure.pi (fun _ : Fin N => ν)
     let F' := fun t => extension μ proj G δ (f t)
@@ -145,10 +145,11 @@ theorem boost_book_mean (hw : ∀ i < N, IsWeakInMean (W i) ν K c H γ R T)
     Integrable actual P →
     (∫ ω, ∑ t ∈ range T, (f t (boost μ proj (copies W ω) a c γ D δ G f N t) -
       f t (h (a t))) ∂P) ≤
-      6 * d * G * D * T / (γ * Real.sqrt N) + 2 * G * D * R / γ := by
+      6 * Real.sqrt d * G * D * T / (γ * Real.sqrt N) + 2 * G * D * R / γ := by
   intro δ proj P F' x actual hint ha
   let _ : IsProbabilityMeasure P := by unfold P; infer_instance
   have hproj : ∀ x, IsProjection K x (proj x) := projection_spec ⟨c,hc⟩ hcl hK
+  have hdim : 0 < d := by exact_mod_cast (Module.finrank_pos (R := ℝ) (M := E))
   have hδ : 0 < δ := by unfold δ; positivity
   let gap ω := ∑ t ∈ range T, (F' t (x ω N t) - F' t (h (a t)))
   have hcomp (ω : Fin N → S) : actual ω ≤ gap ω + T * (2 * G * δ) := by
@@ -170,15 +171,7 @@ theorem boost_book_mean (hw : ∀ i < N, IsWeakInMean (W i) ν K c H γ R T)
   have hb := integral_mono ha hg' hcomp
   rw [integral_add hg (integrable_const _), integral_const, probReal_univ, one_smul] at hb
   refine hb.trans ?_
-  have hdim : 1 ≤ d := by exact_mod_cast (Module.finrank_pos (R := ℝ) (M := E))
-  have hcost : 2 * G * δ ≤ 2 * d * G * δ := by
-    linarith only [mul_le_mul_of_nonneg_right hdim (show 0 ≤ 2 * (G : ℝ) * δ by positivity)]
-  refine (add_le_add hs (mul_le_mul_of_nonneg_left hcost
-    (show (0 : ℝ) ≤ T by positivity))).trans_eq ?_
-  unfold δ
-  field_simp
-  ring_nf
-  rw [Real.sq_sqrt (by positivity)]
-  ring
+  exact (add_le_add hs (le_refl ((T : ℝ) * (2 * (G : ℝ) * δ)))).trans_eq
+    (book_radius_cost hdim hD hγ hN G R T)
 
 end LeanOCO.Chapter12.ProductLaw

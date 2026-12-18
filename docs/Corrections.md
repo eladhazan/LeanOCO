@@ -100,7 +100,7 @@ Numbering follows the revised manuscript. The [numbering changes](Book.md#number
 | --- | --- |
 | [Definition 12.1](Chapter12.md#from-a-weak-learner-to-a-mixture-of-policies) and [Algorithm 37](Chapter12.md#algorithm-37-and-the-expected-regret-bound) | The binary loss is negative correlation. The weak guarantee includes $\gamma=1$, and the algorithm divides linear feedback by $2GD$ to give it range at most one. |
 | [Lemma 12.4](Chapter12.md#ball-smoothing-and-the-projection-step) | The penalized loss introduced in §12.2.1 is $2G$-Lipschitz. Smoothing changes its value on $K$ by at most $2G\delta$, and the smoothed value at any point bounds the original loss of its projection. |
-| [Theorem 12.5](Chapter12.md#theorem-125-with-a-revised-radius) | The revised radius $\delta=D/(\gamma\sqrt N)$ gives regret at most $6dGDT/(\gamma\sqrt N)+2GD R/\gamma$. For fixed contexts and losses, the [expected regret bound](../LeanOCO/Chapter12/Product.lean#L133) uses independent copies, each with a guarantee for fixed sequences of linear losses. |
+| [Theorem 12.5](Chapter12.md#theorem-125-with-a-revised-radius) | The revised radius $\delta=D\sqrt d/(\gamma\sqrt N)$ gives regret at most $6\sqrt d\,GDT/(\gamma\sqrt N)+2GD R/\gamma$. For fixed contexts and losses, the [expected regret bound](../LeanOCO/Chapter12/Product.lean#L133) uses independent copies, each with a guarantee for fixed sequences of linear losses. |
 
 ### Chapter 13 · Blackwell approachability
 

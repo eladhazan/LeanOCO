@@ -231,7 +231,7 @@ Version 3.0 adds Algorithm 36 and Theorem 12.2 in §12.2.1. All other changes in
 | §12.2.2 | [`fixed_sequence`](../LeanOCO/Chapter12/SampledHedge.lean#L86), [`quadratic_regret`](../LeanOCO/Chapter12/TwoExperts.lean#L124), [`linear_regret`](../LeanOCO/Chapter12/TwoExperts.lean#L146) | Sampled Hedge on fixed linear losses and its regret on a fixed quadratic |
 | Definition 12.3 | [`extension`](../LeanOCO/Chapter12/Extension.lean#L84) | Ball smoothing of the penalized loss |
 | Lemma 12.4 | [`extension_error_book`](../LeanOCO/Chapter12/Extension.lean#L264), [`projection_le_extension`](../LeanOCO/Chapter12/Extension.lean#L117) | Approximation on the decision set and comparison after projection |
-| Theorem 12.5 | [`boost_book`](../LeanOCO/Chapter12/Boost.lean#L121), [`boost_book_mean`](../LeanOCO/Chapter12/Product.lean#L133) | Online boosting with constant 6, including the expected bound for independent copies |
+| Theorem 12.5 | [`boost_book`](../LeanOCO/Chapter12/Boost.lean#L141), [`boost_book_mean`](../LeanOCO/Chapter12/Product.lean#L133) | Online boosting with leading coefficient 6√d, including the expected bound for independent copies |
 | Lemma 12.6 | [`smooth_regret`](../LeanOCO/Chapter12/Regret.lean#L97), [`smooth_regret_mean`](../LeanOCO/Chapter12/Product.lean#L98) | Regret on smooth proxy losses and its expectation |
 | Algorithm 37 | [`boost`](../LeanOCO/Chapter12/Boost.lean#L60) | Cascade of weak learners followed by projection |
 

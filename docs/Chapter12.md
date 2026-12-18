@@ -73,19 +73,19 @@ The separate inequality $\hat f(\Pi_K x)\le \hat f(x)+\delta G$ in the public PD
 
 ## Theorem 12.5 with a revised radius
 
-For the projected predictions $x_t=\Pi_K x_t^N$, use the two parts of Lemma 12.4 in Lemma 12.6 with $L=2G$ and $\beta=2dG/\delta$. Projection adds no error and the comparator costs at most $2G\delta$ per round. Taking $\delta=D/(\gamma\sqrt N)$, [`boost_book`](../LeanOCO/Chapter12/Boost.lean#L121) gives
+For the projected predictions $x_t=\Pi_K x_t^N$, use the two parts of Lemma 12.4 in Lemma 12.6 with $L=2G$ and $\beta=2dG/\delta$. Projection adds no error and the comparator costs at most $2G\delta$ per round. Taking $\delta=D\sqrt d/(\gamma\sqrt N)$, [`boost_book`](../LeanOCO/Chapter12/Boost.lean#L141) gives
 
 $$
 \begin{aligned}
 \sum_{t=1}^T\big(f_t(x_t)-f_t(h(a_t))\big)
 &\le \frac{4dGD^2T}{\delta\gamma^2 N}+2GT\delta+\frac{2GD}{\gamma}R\\
-&\le \frac{6dGDT}{\gamma\sqrt N}+\frac{2GD}{\gamma}R.
+&= \frac{6\sqrt d\,GDT}{\gamma\sqrt N}+\frac{2GD}{\gamma}R.
 \end{aligned}
 $$
 
-The last step uses $4d+2\le 6d$. The radius $D/\sqrt{\gamma N}$ in the public PDF would leave a factor $\gamma^{-3/2}$ in the first term.
+The curvature and smoothing terms contribute $4\sqrt d$ and $2\sqrt d$ in units of $GDT/(\gamma\sqrt N)$. The same calculation holds in expectation for independent copies with fixed contexts and losses. With $N\ge 36dT/\gamma^2$, the first term is at most $GD\sqrt T$. The radius $D/\sqrt{\gamma N}$ in the public PDF would leave a factor $\gamma^{-3/2}$ in the first term.
 
-The sharper bound in `boost_regret` replaces $2GT\delta$ by $2GTd\delta/(d+1)$. With $\delta=2D/(\gamma\sqrt N)$, `boost_tuned` reduces the leading constant to 4. The applications below use this variant.
+The sharper bound in `boost_regret` replaces $2GT\delta$ by $2GTd\delta/(d+1)$. The alternative radius $\delta=2D/(\gamma\sqrt N)$ in `boost_tuned` gives a leading coefficient of $4d$ instead of $6\sqrt d$.
 
 ## Moreau smoothing
 
@@ -104,5 +104,5 @@ Both constructions assume access to the full loss after each prediction. The the
 
 The following specializations for Exercises 1 and 2 illustrate the bounds. They are informal.
 
-- **Binary classification.** Take $K=[-1,1]$, $c=0$ and loss $(1-y_t x)/2$ for labels $y_t\in\{-1,1\}$. The contextual weak learner accepts any linear coefficient of magnitude at most $1/2$. Predict $+1$ with probability $(1+x)/2$ to obtain this expected mistake loss. With $G=1/2$, $D=2$ and $d=1$, the ball bound gives expected excess mistakes at most $4T/(\gamma\sqrt N)+2R/\gamma$ for a fixed sequence.
-- **Article placement.** Use the simplex on $m$ articles with uniform baseline and policies mapping contexts to distributions. A weak learner must satisfy Definition 12.1 for all cost vectors whose largest and smallest entries differ by at most one. For full click reward vectors $r_t\in[0,1]^m$, take loss $-r_t^\top x$, $D=\sqrt 2$, $G=\sqrt m$. Sampling articles from $x_t$ gives an expected click shortfall at most $4m\sqrt{2m}T/(\gamma\sqrt N)+2\sqrt{2m}R/\gamma$ against any fixed policy mixture. Observing only the selected article's click would require additional analysis.
+- **Binary classification.** For the signed loss $-y_t x$ on $[-1,1]$, take $c=0$, $G=1$, $D=2$ and $d=1$. Let $R$ be the regret in Definition 12.1 for linear losses of range at most one. Algorithm 36 gives $4R/\gamma$ when the guarantee allows feedback chosen after the prediction. Algorithm 37 gives $12T/(\gamma\sqrt N)+4R/\gamma$, in expectation for independent copies with fixed contexts and labels under the fixed-sequence guarantee. If the label is fixed before sampling a sign of mean $x_t$, the expected mistake regret is half the signed-loss regret.
+- **Article placement.** Use the simplex on $m$ articles with uniform baseline and policies mapping contexts to distributions. A weak learner must satisfy Definition 12.1 for all cost vectors whose largest and smallest entries differ by at most one. For full click reward vectors $r_t\in[0,1]^m$, take loss $-r_t^\top x$, $D=\sqrt 2$, $G=\sqrt m$ and $d=m$. With fixed contexts and rewards, sampling articles from $x_t$ gives an expected click shortfall at most $6\sqrt{2}\,mT/(\gamma\sqrt N)+2\sqrt{2m}R/\gamma$ against any fixed policy mixture. Observing only the selected article's click would require additional analysis.
