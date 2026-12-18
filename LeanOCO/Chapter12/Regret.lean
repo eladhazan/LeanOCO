@@ -27,7 +27,7 @@ structure Models (F : ℕ → E → ℝ) (g : ℕ → E → E) (L β : ℝ) (T :
   upper : ∀ t < T, UpperModelOn Set.univ (F t) (g t) β
   bound : ∀ t < T, ∀ x, ‖g t x‖ ≤ L
 
-private theorem round_bound (hm : Models F g L β T) (hb : 0 ≤ β) {t : ℕ} (ht : t < T)
+theorem round_bound (hm : Models F g L β T) (hb : 0 ≤ β) {t : ℕ} (ht : t < T)
     {x w u : E} (hd : ‖w - x‖ ≤ D / γ) {η : ℝ} (hη : 0 ≤ η) :
     F t (x + η • (w - x)) - F t u ≤
       (1 - η) * (F t x - F t u) + η * inner ℝ (g t x) (w - u) +

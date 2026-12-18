@@ -282,6 +282,10 @@ run_cmd do
 #print axioms LeanOCO.Chapter12.ProductLaw.refresh
 #print axioms LeanOCO.Chapter12.ProductLaw.unchanged
 #print axioms LeanOCO.Chapter12.ProductLaw.boost_book_mean
+#print axioms LeanOCO.Chapter12.ProductLaw.ball_unbiased
+#print axioms LeanOCO.Chapter12.ProductLaw.sampled_scaled
+#print axioms LeanOCO.Chapter12.ProductLaw.sampled_smooth
+#print axioms LeanOCO.Chapter12.ProductLaw.sampled_boost
 #print axioms LeanOCO.Chapter12.extension_counterexample
 #print axioms LeanOCO.Chapter12.extension_ball_counterexample
 #print axioms LeanOCO.Chapter12.smooth_regret
