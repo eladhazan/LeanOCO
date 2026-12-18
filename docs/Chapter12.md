@@ -87,6 +87,18 @@ The curvature and smoothing terms contribute $4\sqrt d$ and $2\sqrt d$ in units 
 
 The sharper bound in `boost_regret` replaces $2GT\delta$ by $2GTd\delta/(d+1)$. The alternative radius $\delta=2D/(\gamma\sqrt N)$ in `boost_tuned` gives a leading coefficient of $4d$ instead of $6\sqrt d$.
 
+## Remark 3. Efficient implementation
+
+For each copy and round, draw a displacement $z$ uniformly from the ball of radius $\delta$. All draws and learner seeds are mutually independent. At $x=x_t^{i-1}$, use one subgradient $q_t(x+z)\in\partial F_t(x+z)$ of the penalized loss. Its norm is at most $2G$, so the normalization in Algorithm 37 stays the same. Averaging the subgradient inequality gives [`ball_unbiased`](../LeanOCO/Chapter12/BallOracle.lean#L90) for every fixed direction $u$,
+
+$$
+\mathbb E_z\langle q_t(x+z),u\rangle=\langle\nabla\hat f_t(x),u\rangle.
+$$
+
+Fix the earlier copies' tapes. Conditioning on the current copy's perturbations fixes its entire feedback sequence, so the weak guarantee applies over its seed. In the other order of integration, refreshing just the current perturbation leaves the current prediction unchanged. Thus [`sampled_scaled`](../LeanOCO/Chapter12/RandomScore.lean#L66) transfers the expected linear score bound to the exact gradients, and [`sampled_smooth`](../LeanOCO/Chapter12/SampledCascade.lean#L172) gives the same recurrence as Lemma 12.6.
+
+For fixed contexts and losses, [`sampled_boost`](../LeanOCO/Chapter12/Sampled.lean#L34) gives the bound of Theorem 12.5 in expectation over both sources of randomness. It assumes measurable learner responses and subgradient choices, and integrability of the proxy and actual loss gaps as in the exact-gradient proof. The implementation uses $N$ subgradient queries per round. Evaluating a subgradient of the distance penalty can itself require a projection.
+
 ## Moreau smoothing
 
 For Exercise 3, [`moreau_smooth`](../LeanOCO/Chapter12/Moreau.lean#L226), [`moreau_lipschitz`](../LeanOCO/Chapter12/Moreau.lean#L255) and [`moreau_error`](../LeanOCO/Chapter12/Moreau.lean#L126) prove that the Moreau envelope of a convex $G$-Lipschitz loss has a $1/\tau$-Lipschitz gradient, is $G$-Lipschitz, and satisfies $0\le f-M_\tau f\le \tau G^2/2$. Convexity matters here. For example, $f(x)=-|x|$ gives $M_\tau f(x)=-|x|-\tau/2$, which is not differentiable at zero.
@@ -98,7 +110,7 @@ $$
 \le \frac{2GDT}{\gamma\sqrt N}+\frac{GD}{\gamma}R.
 $$
 
-Both constructions assume access to the full loss after each prediction. The theorems use exact gradients and projections and make no running time claim.
+The exact-gradient constructions for ball and Moreau smoothing assume access to the full loss and exact projections. Remark 3 replaces the smoothed gradient queries for the ball construction.
 
 ## Applications
 

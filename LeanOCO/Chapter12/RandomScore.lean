@@ -33,7 +33,7 @@ private theorem past_preserved (W : Learner A E) (a : ℕ → A) (B : ℝ)
   funext j
   have hj : j.val < T := j.isLt.trans ht
   have hne : (⟨j.val,hj⟩ : Fin T) ≠ ⟨t,ht⟩ := fun e => j.isLt.ne (congrArg Fin.val e)
-  simp only [normalize, noisyStream, dif_pos hj, Function.update_of_ne hne]
+  simp only [normalize, noisyStream, dite_eq_left hj, Function.update_of_ne hne]
 
 variable [MeasurableSpace E] [MeasurableSpace S]
 variable {ρ : Measure E} {ν : Measure S} [IsProbabilityMeasure ρ] [IsProbabilityMeasure ν]
@@ -55,7 +55,7 @@ private theorem score_refresh {t : ℕ} (ht : t < T) (v : ℕ → E → E) (g : 
   refine Eq.trans ?_ hr.symm
   apply integral_congr_ae
   filter_upwards with ξ
-  simp only [hfix, noisyStream, dif_pos ht, Function.update_self]
+  simp only [hfix, noisyStream, dite_eq_left ht, Function.update_self]
   exact (hu _).symm
 
 variable {K : Set E} {c : E} {γ D L R : ℝ}
@@ -99,7 +99,7 @@ theorem sampled_scaled (hw : IsWeakInMean W ν K c H γ R T)
   · intro ξ
     refine (hw.scaled hγ hB hd a (noisyStream v ξ) ?_ hh).2
     intro t ht
-    simpa only [noisyStream, dif_pos ht] using hv t ht (ξ ⟨t,ht⟩)
+    simpa only [noisyStream, dite_eq_left ht] using hv t ht (ξ ⟨t,ht⟩)
   · simp only [integral_const, probReal_univ, one_smul, le_refl]
 
 end LeanOCO.Chapter12.ProductLaw

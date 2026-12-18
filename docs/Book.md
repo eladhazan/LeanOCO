@@ -2,7 +2,7 @@
 
 This guide follows Version 3.0 of the book. See [numbering changes](#numbering-changes) for the corresponding references in the [public PDF, arXiv v3](https://arxiv.org/pdf/1909.05207v3). Each chapter begins with a link to its proof notes. Each row points to a Lean declaration, sometimes one of several needed for the result. For alternatives and the exact hypotheses see the notes and the [statement checks](Corrections.md).
 
-The tables cover 83 numbered results, 16 definitions, one numbered example and 39 numbered algorithms. A separate entry covers the two-expert example in §12.2.2. The chapter notes give the assumptions and describe any revisions to the statements in arXiv v3. An algorithm may appear as a recursion, a specification of legal runs or a reduction with an oracle. The index excludes exercises.
+The tables cover 83 numbered results, 16 definitions, one numbered example and 39 numbered algorithms. Separate entries cover the two-expert example in §12.2.2 and Remark 3 after Theorem 12.5. The chapter notes give the assumptions and describe any revisions to the statements in arXiv v3. An algorithm may appear as a recursion, a specification of legal runs or a reduction with an oracle. The index excludes exercises.
 
 [Proof dependencies and related projects](Index.md) · [Axiom audit](../Audit.lean)
 
@@ -232,6 +232,7 @@ Version 3.0 adds Algorithm 36 and Theorem 12.2 in §12.2.1. All other changes in
 | Definition 12.3 | [`extension`](../LeanOCO/Chapter12/Extension.lean#L84) | Ball smoothing of the penalized loss |
 | Lemma 12.4 | [`extension_error_book`](../LeanOCO/Chapter12/Extension.lean#L264), [`projection_le_extension`](../LeanOCO/Chapter12/Extension.lean#L117) | Approximation on the decision set and comparison after projection |
 | Theorem 12.5 | [`boost_book`](../LeanOCO/Chapter12/Boost.lean#L141), [`boost_book_mean`](../LeanOCO/Chapter12/Product.lean#L133) | Online boosting with leading coefficient 6√d, including the expected bound for independent copies |
+| Remark 3 after Theorem 12.5 | [`ball_unbiased`](../LeanOCO/Chapter12/BallOracle.lean#L90), [`sampled_boost`](../LeanOCO/Chapter12/Sampled.lean#L34) | One subgradient query per copy and round, with the same expected regret |
 | Lemma 12.6 | [`smooth_regret`](../LeanOCO/Chapter12/Regret.lean#L97), [`smooth_regret_mean`](../LeanOCO/Chapter12/Product.lean#L98) | Regret on smooth proxy losses and its expectation |
 | Algorithm 37 | [`boost`](../LeanOCO/Chapter12/Boost.lean#L60) | Cascade of weak learners followed by projection |
 

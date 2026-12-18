@@ -69,7 +69,7 @@ private theorem sampled_mem (hw : ∀ i < N, IsWeakInMean (W i) ν K c H γ R T)
     have hm : w ∈ K := (hw i hi').feasible s.2 _ _ _ ht
     refine ⟨_, hK hz hm (sub_nonneg.mpr (fwWeight_le_one i)) (fwWeight_pos i).le
       (by ring), ?_⟩
-    simp only [sampledCascade, dif_pos hi']
+    simp only [sampledCascade, dite_eq_left hi']
     change sampledCascade W a c γ B Q ω i t +
       fwWeight i • (amplify c γ w - sampledCascade W a c γ B Q ω i t) = _
     rw [he]
@@ -126,10 +126,10 @@ private theorem sampled_step (hw : ∀ i < N, IsWeakInMean (W i) ν K c H γ R T
     · intro t ht
       refine score_integrable (ρ := ρ) (hw i.val i.isLt) (hmw i.val i.isLt) hγ hc hd a
         (L*D) v hmv ht (h (a t)) (fun ξ => noisyStream v ξ t) ?_ (L := L) ?_
-      · simp only [noisyStream, dif_pos ht]
+      · simp only [noisyStream, dite_eq_left ht]
         exact (hmv t ht).comp (measurable_pi_apply (X := fun _ : Fin T => E) ⟨t,ht⟩)
       · intro ξ
-        rw [noisyStream, dif_pos ht]
+        rw [noisyStream, dite_eq_left ht]
         exact hq t ht _ _
   have hstep (s : StageTape T E S) :
       gap (i.val+1) (Function.update ω i s) ≤ b + fwWeight i.val * lin s + C := by
@@ -149,7 +149,7 @@ private theorem sampled_step (hw : ∀ i < N, IsWeakInMean (W i) ν K c H γ R T
       have he : x (Function.update ω i s) (i.val+1) t =
           y t + fwWeight i.val • (amplify c γ (w s t) - y t) := by
         unfold x
-        simp only [sampledCascade, dif_pos i.isLt, sampled_unchanged W a c γ (L*D) Q ω i s le_rfl, Function.update_self]
+        simp only [sampledCascade, dite_eq_left i.isLt, sampled_unchanged W a c γ (L*D) Q ω i s le_rfl, Function.update_self]
         rfl
       rw [he]
       exact round_bound hm hb ht' (hdist t ht') (fwWeight_pos i.val).le
