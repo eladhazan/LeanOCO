@@ -2,6 +2,7 @@ module
 
 public import LeanOCO.Chapter01.Majority
 public import LeanOCO.Chapter02.Averaging
+public import LeanOCO.Chapter02.Combined
 public import LeanOCO.Chapter02.Gradient
 public import LeanOCO.Chapter02.PolyakRates
 public import LeanOCO.Chapter02.Projection
@@ -16,6 +17,7 @@ public import LeanOCO.Chapter05.Euclidean
 public import LeanOCO.Chapter05.ExpertFPL
 public import LeanOCO.Chapter05.Exponentiated
 public import LeanOCO.Chapter05.FPLExample
+public import LeanOCO.Chapter05.Approx
 public import LeanOCO.Chapter05.FullSharp
 public import LeanOCO.Chapter05.Gauge
 public import LeanOCO.Chapter05.Gaussian
@@ -26,6 +28,7 @@ public import LeanOCO.Chapter06.BarrierRank
 public import LeanOCO.Chapter06.Exp3
 public import LeanOCO.Chapter06.Explore
 public import LeanOCO.Chapter06.FKMExample
+public import LeanOCO.Chapter06.Extension
 public import LeanOCO.Chapter06.SCRiBLe
 public import LeanOCO.Chapter06.SphereScalar
 public import LeanOCO.Chapter07.MatrixCompletion
@@ -45,6 +48,7 @@ public import LeanOCO.Chapter08.Sion
 public import LeanOCO.Chapter08.LPGame
 public import LeanOCO.Chapter08.SDP
 public import LeanOCO.Chapter09.Compression
+public import LeanOCO.Chapter09.Decoder
 public import LeanOCO.Chapter09.Exercises
 public import LeanOCO.Chapter09.MeasureAzuma
 public import LeanOCO.Chapter09.Hinge
@@ -62,6 +66,7 @@ public import LeanOCO.Chapter10.IntervalOGD
 public import LeanOCO.Chapter10.NewtonHistory
 public import LeanOCO.Chapter10.Switching
 public import LeanOCO.Chapter10.Tracking
+public import LeanOCO.Chapter10.Path
 public import LeanOCO.Chapter11.AdaBoost
 public import LeanOCO.Chapter11.Amplified
 public import LeanOCO.Chapter11.Gradient

@@ -319,3 +319,9 @@ run_cmd do
 #print axioms LeanOCO.Chapter13.approachable_no_common_row
 #print axioms LeanOCO.Chapter13.polarSet_convex
 #print axioms LeanOCO.Chapter13.bipolar
+#print axioms LeanOCO.Chapter10.AdaptiveLE.path_bound
+#print axioms LeanOCO.Chapter05.FPL.Oracle.approx_mean_regret
+#print axioms LeanOCO.Chapter05.FPL.sum_approx_error
+#print axioms LeanOCO.Chapter06.FKM.regret_tuned_on
+#print axioms LeanOCO.Chapter09.subsetLearner_bound
+#print axioms LeanOCO.Chapter02.combinedGD_rate
