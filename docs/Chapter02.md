@@ -1,6 +1,6 @@
 # Convex optimization
 
-[Chapter 2, pp. 19–36 · arXiv 1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=41) · [Lean sources](../LeanOCO/Chapter02)
+[Chapter 2, pp. 19–36](https://arxiv.org/pdf/1909.05207v3#page=41) · [Lean sources](../LeanOCO/Chapter02)
 
 The statements use the book's upper and lower quadratic models. Lower model parameter zero is the subgradient inequality. Positive $\alpha$ gives strong convexity, and the upper model uses smoothness parameter $\beta$. [Theorems 2.1 and 2.2](Chapter03.md#theorems-21-and-22) supply projection geometry and constrained optimality.
 
@@ -108,7 +108,3 @@ $$
 $$
 
 Only nonnegative steps and a supporting linear lower bound are needed. The statement covers zero steps and the empty horizon. The identity `gradientPath_polyak` recovers the path of Algorithm 3 with its data-dependent schedule.
-
-## General convex objectives
-
-In §2.4.3, smooth a convex $G$-Lipschitz extension before applying Algorithm 5 to the smoothed objective. The [bound before choosing the radius](../LeanOCO/Chapter02/Combined.lean#L66) is $GD/T + dGD^2\log T/(\delta T)+2G\delta$. Taking $\delta=D\sqrt{d\log T/T}$ gives $4GD\sqrt{d\log T/T}$ for $T\ge2$ by [`combinedGD_rate`](../LeanOCO/Chapter02/Combined.lean#L97).

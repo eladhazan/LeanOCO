@@ -1,6 +1,6 @@
 # Learning in changing environments
 
-[Hazan, *Introduction to Online Convex Optimization*, Chapter 10, pp. 169–182 · arXiv 1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=191) · [Lean sources](../LeanOCO/Chapter10)
+[Hazan, *Introduction to Online Convex Optimization*, Chapter 10, pp. 169–182](https://arxiv.org/pdf/1909.05207v3#page=191) · [Lean sources](../LeanOCO/Chapter10)
 
 ## Dynamic regret
 
@@ -17,14 +17,6 @@ With positive $D,G,T$ and known $P$ and $T$, setting $\eta=\sqrt C/(G\sqrt T)$ g
 
 [Definition 10.2](../LeanOCO/Chapter10/Mixture.lean) uses one-based intervals $[r,s]$, including singletons. An upper bound against every decision in every interval also bounds the supremum of interval regret with an infimum over comparators. A restarted base learner has bound $B$ if its copy starting at $r$ achieves regret at most $B$ on every prefix $[r,s]$ through the horizon.
 
-The [tracking argument](../LeanOCO/Chapter10/Tracking.lean#L52) costs at most $kA_T$ on $k$ constant segments. For $G$-Lipschitz losses and a moving comparator, [`AdaptiveLE.path_bound`](../LeanOCO/Chapter10/Path.lean#L69) proves, for every positive integer $m$,
-
-$$
-\operatorname{DReg}_T \le \lceil T/m\rceil A_T + Gm(P-1).
-$$
-
-The proof compares with the first comparator on each block of at most $m$ rounds. Each movement affects at most $m$ subsequent comparisons. For $A_T\le C L$, $L\ge1$ and $PL\le\epsilon^2 T$ with $0<\epsilon\le1$, [`block_rate`](../LeanOCO/Chapter10/Path.lean#L113) bounds the right-hand side by $2(C+G)\epsilon T$ at $m=\lceil\sqrt{TL/P}\rceil$. With $L=\log T$, this gives a sublinear upper bound when $P=o(T/\log T)$. The variation of the loss functions is a separate quantity.
-
 For an $\alpha$-exp-concave loss with $\alpha>0$, let $p_t$ be the mixture distribution, $x_t$ the weighted average of the active expert predictions, and $q_t$ the normalized exponential update using that round's losses. The book denotes $q_t$ by $\hat p_{t+1}$. Jensen's inequality gives
 
 $$
@@ -38,7 +30,7 @@ $$
 \le\frac{\log(N/\delta)+2\delta m}{\alpha}.
 $$
 
-With $\delta=1/(2T)$ this is at most $(\log(2NT)+1)/\alpha$. [Algorithm 32 and Theorem 10.6](../LeanOCO/Chapter10/FixedShare.lean) use $N=T$ restarts. On $[r,s]$ comparison with restart $r$ therefore costs at most $B+(\log(2T^2)+1)/\alpha$. A future expert can predict any feasible point until its start date. The zero prediction in arXiv 1909.05207v3 requires zero to be feasible. Version 3.0 uses a feasible point.
+With $\delta=1/(2T)$ this is at most $(\log(2NT)+1)/\alpha$. [Algorithm 32 and Theorem 10.6](../LeanOCO/Chapter10/FixedShare.lean) use $N=T$ restarts. On $[r,s]$ comparison with restart $r$ therefore costs at most $B+(\log(2T^2)+1)/\alpha$. A future expert can predict any feasible point until its start date. The printed zero prediction works when zero is feasible.
 
 ## Follow the Leading History
 

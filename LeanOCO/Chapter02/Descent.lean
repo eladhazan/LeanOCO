@@ -137,7 +137,7 @@ noncomputable def ridgeObjective (f : E → ℝ) (c : E) (ρ : ℝ) (z : E) : �
 noncomputable def ridgeGradient (g : E → E) (c : E) (ρ : ℝ) (z : E) : E :=
   g z + ρ • (z - c)
 
-/-- Algorithm 5 with a generic denominator. For Version 3.0 use β + ρ. -/
+/-- Algorithm 5 with the step 1/β printed in its algorithm box. -/
 noncomputable def ridgeGD (proj g : E → E) (a : E) (β ρ : ℝ) :=
   basicGD proj (ridgeGradient g a ρ) (fun _ => 1 / β) a
 
@@ -236,11 +236,11 @@ theorem ridgeGD_bound (hp : ∀ y, IsProjection K y (proj y))
   unfold ridgeGD at hn ⊢
   linarith only [h, hd', hn]
 
-/-- Regularization strength in Lemma 2.7 of arXiv 1909.05207v3. -/
+/-- Regularization strength printed in Lemma 2.7. -/
 noncomputable def ridgeStrength (β D : ℝ) (T : ℕ) : ℝ :=
   β * Real.log T / (D ^ 2 * T)
 
-/-- Lemma 2.7 of arXiv 1909.05207v3. The T-th update gives the
+/-- Lemma 2.7, with constants displayed. The T-th update gives the
 book's x_{T+1}. This estimate uses 1/β, even though the augmented
 smoothness constant is larger. -/
 theorem ridgeGD_rate (hp : ∀ y, IsProjection K y (proj y))

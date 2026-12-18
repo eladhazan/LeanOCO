@@ -1,6 +1,6 @@
 [![Online Convex Optimization in Lean — LeanOCO, Elad Hazan](docs/assets/banner.svg)](https://www.ehazan.com/LeanOCO/)
 
-[**Explore the proofs →**](https://www.ehazan.com/LeanOCO/#proofs)  ·  [Earlier PDF (arXiv 1909.05207v3)](https://arxiv.org/pdf/1909.05207v3)  ·  [Chapter index](docs/Book.md)  ·  [Verification notes](docs/Corrections.md)  ·  [Check the proofs](#check-the-proofs)
+[**Explore the proofs →**](https://www.ehazan.com/LeanOCO/#proofs)  ·  [Book PDF (arXiv v3)](https://arxiv.org/pdf/1909.05207v3)  ·  [Chapter index](docs/Book.md)  ·  [Verification notes](docs/Corrections.md)  ·  [Check the proofs](#check-the-proofs)
 
 <a href="https://mitpress.mit.edu/9780262046985/introduction-to-online-convex-optimization/"><img align="right" width="112" alt="MIT Press second edition" src="https://mit-press-new-us.imgix.net/covers/9780262046985.jpg?auto=format&amp;w=298&amp;dpr=2&amp;q=80"></a>
 

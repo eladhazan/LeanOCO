@@ -1,6 +1,6 @@
 # Bandit convex optimization
 
-[Hazan, *Introduction to Online Convex Optimization*, Chapter 6, pp. 101–119 · arXiv 1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=123) · [Lean sources](../LeanOCO/Chapter06) · [Statement checks](Corrections.md)
+[Hazan, *Introduction to Online Convex Optimization*, Chapter 6, pp. 101–119](https://arxiv.org/pdf/1909.05207v3#page=123) · [Lean sources](../LeanOCO/Chapter06) · [Statement checks](Corrections.md)
 
 The proofs compare the loss of the actual queries with a fixed comparator. For a loss sequence fixed before sampling, the comparator may be chosen in hindsight. The finite-arm algorithms sum over the sampling tree. FKM uses nested integrals over fresh directions. SCRiBLe uses a probability law on trajectories, with its sampling and integrability assumptions spelled out below.
 
@@ -57,11 +57,11 @@ $$
 \nabla F_A(x)=n\mathbb E[f(x+Av)A^{-\mathsf T}v].
 $$
 
-[Ellipsoid.lean](../LeanOCO/Chapter06/Ellipsoid.lean) proves this identity and the symmetric specialization. A quarter turn in the real plane has $A^{-1}=-A$ and $A^{-\mathsf T}=A$. With $f(z)=z_1$ at the origin the formula on p. 111 of arXiv 1909.05207v3 gives $-e_1$ while the true gradient is $e_1$. The inverse Hessian square root in Algorithm 24 is symmetric, so the estimator works there. Version 3.0 assumes symmetry in Corollary 6.8.
+[Ellipsoid.lean](../LeanOCO/Chapter06/Ellipsoid.lean) proves this identity and the symmetric specialization. A quarter turn in the real plane has $A^{-1}=-A$ and $A^{-\mathsf T}=A$. With $f(z)=z_1$ at the origin the formula printed on p. 111 gives $-e_1$ while the true gradient is $e_1$. The inverse Hessian square root in Algorithm 24 is symmetric, so the printed estimator works there.
 
 ## FKM and Theorem 6.9
 
-[Algorithm 23](../LeanOCO/Chapter06/FKM.lean) starts at zero and projects onto $(1-\delta)K$. Assume that $K$ is compact and convex, contains the closed unit ball, and $\lVert u\rVert\le D$ for the comparator $u\in K$. A diameter bound suffices. Each loss is convex on $K$, has absolute value at most one on $K$, and is $G$-Lipschitz on $K$. The [extension proof](../LeanOCO/Chapter06/Extension.lean#L26) takes the minimum of $f(y)+G\|x-y\|$ over $y\in K$. This gives a global convex Lipschitz function and [leaves the recursion unchanged](../LeanOCO/Chapter06/Extension.lean#L41). Every query is in $K$, including when $\delta=1$.
+[Algorithm 23](../LeanOCO/Chapter06/FKM.lean) starts at zero and projects onto $(1-\delta)K$. Assume that $K$ is compact and convex, contains the closed unit ball, and $\lVert u\rVert\le D$ for the comparator $u\in K$. A diameter bound suffices. Each loss is convex on $K$, has absolute value at most one on $K$, and has a globally $G$-Lipschitz extension as used in Chapter 2. Every query is in $K$, including when $\delta=1$.
 
 The [regret proof](../LeanOCO/Chapter06/FKMBound.lean) compares with $(1-\delta)u$. The estimator norm is at most $n/\delta$. The three errors from the query and two ball averages cost $3\delta G$ per round. Shrinking the comparator costs at most $D\delta G$. This yields
 
@@ -80,7 +80,7 @@ For $G,D\ge1$ this implies the printed $9nDGT^{3/4}$ estimate. Keeping the separ
 
 ### An affine loss repeated every round
 
-[FKMExample.lean](../LeanOCO/Chapter06/FKMExample.lean) checks the following example for the parameters allowed in arXiv 1909.05207v3. Version 3.0 requires $G\ge1$, which excludes this example. Every round has the same affine loss.
+[FKMExample.lean](../LeanOCO/Chapter06/FKMExample.lean) checks the following example for the printed parameters. Every round has the same affine loss.
 
 $$
 K=[-1,1],\quad u=-1,\quad f_t(y)=\frac{y+1}{16384},\quad T=32^4,\quad

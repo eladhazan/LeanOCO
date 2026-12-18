@@ -26,13 +26,7 @@ For positive parameters choose $\eta=2\sigma/(G\sqrt{L\sigma T})$. This gives $R
 
 Both use a fixed measurable linear minimization oracle $m$ on a bounded set. Let $w_t=\eta\sum_{s<t}g_s$. Algorithm 16 plays $\mathbb E m(Z+w_t)$, which is feasible for a closed convex domain. Algorithm 17 plays $m(Z+w_t)$ with the same draw throughout. This needs no convexity of the domain. Use the same sign of the noise at initialization and later rounds, and update the next play after observing $g_t$.
 
-## Approximate decisions
-
-In §5.5.1, [`Oracle.approx_mean_regret`](../LeanOCO/Chapter05/Approx.lean#L27) bounds the additional cost by $G^*\sum_t\epsilon_t$ when the actual decisions are feasible and each is within $\epsilon_t$ of the mean for the same accumulated gradients. The learner takes subgradients at the actual decisions. [Accuracy $1/T$](../LeanOCO/Chapter05/Approx.lean#L52) thus costs at most $G^*$ over the horizon.
-
-## Corrections to §5.5 of arXiv 1909.05207v3
-
-Version 3.0 puts $L$ inside the square root and uses Gaussian noise. The historical comparisons below refer to the earlier edition.
+## Suggested corrections to §5.5
 
 The fixed-step estimate in Theorem 5.8 is valid. Optimizing its printed right-hand side gives $2DG\sqrt{L\sigma T}$. The optimized display places $L$ outside the square root, which can fail for small $L$. In the example below, $T=1$ gives regret one for every learning rate while the printed expression is $2\sqrt{50}/50<1$.
 

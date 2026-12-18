@@ -1,8 +1,6 @@
 # Learning from expert advice
 
-[§1.3 of the book · arXiv 1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=30) studies how much a learner loses relative to the best fixed expert. Lean indexes rounds from zero. The experts form a finite nonempty type. In the randomized statements the feedback table is fixed, and the learner draws from the current distribution at each round.
-
-On a fixed sequence $R_T(u)$ denotes the cumulative excess loss over $u$. Maximizing over $u$ gives regret on that sequence. Equation (1.1) also takes the supremum over loss sequences. Bounds involving observed gradients use the realized sequence.
+[§1.3 of the book](https://arxiv.org/pdf/1909.05207v3#page=30) studies how much a learner loses relative to the best fixed expert. Lean indexes rounds from zero. The experts form a finite nonempty type. In the randomized statements the feedback table is fixed, and the learner draws from the current distribution at each round.
 
 ## The deterministic lower bound
 

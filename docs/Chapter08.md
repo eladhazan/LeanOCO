@@ -1,6 +1,6 @@
 # Games, duality and regret
 
-[Hazan, *Introduction to Online Convex Optimization*, Chapter 8, pp. 139–147 · arXiv 1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=161) · [Lean sources](../LeanOCO/Chapter08)
+[Hazan, *Introduction to Online Convex Optimization*, Chapter 8, pp. 139–147](https://arxiv.org/pdf/1909.05207v3#page=161) · [Lean sources](../LeanOCO/Chapter08)
 
 Two proofs establish the results independently. The game proof uses the actual plays of exponentiated gradient. For general linear programs, a finite elimination proof also deals with empty feasible sets.
 

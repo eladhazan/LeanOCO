@@ -22,9 +22,9 @@ $$
 
 The matching lower bound uses one dimension, linear losses and strictly positive post-update scales. The constant is uniform over dimensions, horizons, feasible domains, initial plays and sequences of gradients. The choice of $\rho$ is fixed throughout the run.
 
-## Correction to Theorem 5.12
+## Suggested correction to Theorem 5.12
 
-In arXiv 1909.05207v3 the statement on p. 93 specifies $\eta=D_{\ast}$ while the proof on p. 95 uses $\eta=D_{\ast}/\sqrt 2$. Version 3.0 uses the second row throughout. Both choices below are valid with the indicated coefficients.
+The statement on p. 93 specifies $\eta=D_{\ast}$ while the proof on p. 95 uses $\eta=D_{\ast}/\sqrt 2$. Either of these edits gives a valid theorem.
 
 | Step | Sharp coefficient | Lean declarations |
 | --- | --- | --- |

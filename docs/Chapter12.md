@@ -1,12 +1,10 @@
 # Online boosting
 
-[Chapter 12, pp. 195–205 · arXiv 1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=217) · [Weak learners](../LeanOCO/Chapter12/Weak.lean) · [Smooth regret](../LeanOCO/Chapter12/Regret.lean) · [Extension](../LeanOCO/Chapter12/Extension.lean) · [Algorithm 36](../LeanOCO/Chapter12/OneCall.lean#L45) · [Algorithm 37](../LeanOCO/Chapter12/Boost.lean) · [Moreau smoothing](../LeanOCO/Chapter12/Moreau.lean)
+[Chapter 12 in arXiv v3, pp. 195–205](https://arxiv.org/pdf/1909.05207v3#page=217) · [Weak learners](../LeanOCO/Chapter12/Weak.lean) · [Smooth regret](../LeanOCO/Chapter12/Regret.lean) · [Extension](../LeanOCO/Chapter12/Extension.lean) · [Algorithm 36](../LeanOCO/Chapter12/OneCall.lean#L45) · [Algorithm 37](../LeanOCO/Chapter12/Boost.lean) · [Moreau smoothing](../LeanOCO/Chapter12/Moreau.lean)
 
 The revised manuscript adds [one-call boosting](#boosting-with-a-single-weak-learner) and a [two-expert example](#two-experts-and-independent-copies) in §§12.2.1–12.2.2. Numbers follow the [revised manuscript](Book.md#numbering-changes).
 
 ## From a weak learner to a mixture of policies
-
-Definition 12.1 requires feasibility for every draw, including when regret is bounded only in expectation. For the finite-class Hedge argument in §12.2.2, subtract the smallest expert loss on each round to obtain scores in $[0,1]$ before using Theorem 1.5. The shift preserves probabilities and regret. The booster still supplies the original linear loss.
 
 For binary predictions the loss is $-y_t h(a_t)$, so minimizing loss maximizes correlation. Allowing $y_t\in[-1,1]$ accommodates linear feedback of varying magnitude.
 
@@ -65,13 +63,13 @@ $$
 |\hat f_t(u)-f_t(u)|\le 2G\delta\quad (u\in K),\qquad f_t(\Pi_K x)\le \hat f_t(x)\quad(x\in\mathbb R^d).
 $$
 
-Lean also retains the general penalty coefficient $\kappa\ge 0$ of arXiv 1909.05207v3. For the ball average of $f+\kappa\,\mathrm{dist}(\cdot,K)$, `extension_error` integrates the radius exactly and bounds the error on $K$ by $(G+\kappa)d\delta/(d+1)$.
+Lean also retains the general penalty coefficient $\kappa\ge 0$ of the public PDF. For the ball average of $f+\kappa\,\mathrm{dist}(\cdot,K)$, `extension_error` integrates the radius exactly and bounds the error on $K$ by $(G+\kappa)d\delta/(d+1)$.
 
-**Why the penalty matters in arXiv 1909.05207v3.** In `extension_counterexample`, take $K=\{0\}$, $f(x)=\lVert x\rVert$ and $G=\kappa=1$. The integrand at the origin is $2\lVert z\rVert$, so the error is $2d\delta/(d+1)>\delta$ for $d>1$. This violates the stated bound even at the prescribed penalty.
+**Why the penalty matters in the public PDF.** In `extension_counterexample`, take $K=\{0\}$, $f(x)=\lVert x\rVert$ and $G=\kappa=1$. The integrand at the origin is $2\lVert z\rVert$, so the error is $2d\delta/(d+1)>\delta$ for $d>1$. This violates the stated bound even at the prescribed penalty.
 
 The same issue occurs in a decision set with interior. In `extension_ball_counterexample`, take $K$ to be a closed ball centered at the origin of radius $0<r<\delta(d-1)/(d+1)$. The distance penalty is at least $\lVert z\rVert-r$, so the error at the center is at least $2d\delta/(d+1)-r>\delta$.
 
-The separate inequality $\hat f(\Pi_K x)\le \hat f(x)+\delta G$ in arXiv 1909.05207v3 also holds at $\kappa=G$. The proof in `projection_extension` uses the midpoint inequality for the distance penalty.
+The separate inequality $\hat f(\Pi_K x)\le \hat f(x)+\delta G$ in the public PDF also holds at $\kappa=G$. The proof in `projection_extension` uses the midpoint inequality for the distance penalty.
 
 ## Theorem 12.5 with a revised radius
 
@@ -85,7 +83,7 @@ $$
 \end{aligned}
 $$
 
-The curvature and smoothing terms contribute $4\sqrt d$ and $2\sqrt d$ in units of $GDT/(\gamma\sqrt N)$. The same calculation holds in expectation for independent copies with fixed contexts and losses. With $N\ge 36dT/\gamma^2$, the first term is at most $GD\sqrt T$. The radius $D/\sqrt{\gamma N}$ in arXiv 1909.05207v3 would leave a factor $\gamma^{-3/2}$ in the first term.
+The curvature and smoothing terms contribute $4\sqrt d$ and $2\sqrt d$ in units of $GDT/(\gamma\sqrt N)$. The same calculation holds in expectation for independent copies with fixed contexts and losses. With $N\ge 36dT/\gamma^2$, the first term is at most $GD\sqrt T$. The radius $D/\sqrt{\gamma N}$ in the public PDF would leave a factor $\gamma^{-3/2}$ in the first term.
 
 The sharper bound in `boost_regret` replaces $2GT\delta$ by $2GTd\delta/(d+1)$. The alternative radius $\delta=2D/(\gamma\sqrt N)$ in `boost_tuned` gives a leading coefficient of $4d$ instead of $6\sqrt d$.
 
