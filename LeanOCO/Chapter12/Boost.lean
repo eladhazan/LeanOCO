@@ -134,7 +134,7 @@ theorem book_radius_cost {m : ℝ} (hm : 0 < m) (hD : 0 < D) (hγ : 0 < γ)
   generalize Real.sqrt m = u at hu eu ⊢
   generalize Real.sqrt (N : ℝ) = v at hv ev ⊢
   rw [← eu, ← ev]
-  field_simp <;> ring
+  field_simp; ring
 
 /-- Theorem 12.5 with δ = D√d/(γ√N) and leading coefficient 6√d.
 Projection adds no error and the comparator costs at most 2Gδ per round. -/
