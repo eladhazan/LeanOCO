@@ -127,4 +127,15 @@ theorem observedLoss_convexOn {K : Set (EuclideanSpace ℝ (ι × κ))} (hK : Co
   linarith only [mul_le_mul_of_nonneg_left hA ha, mul_le_mul_of_nonneg_left hB hb,
     congrArg (fun r => r * (observedLoss Ω M Z - inner ℝ (observedGrad Ω M Z) Z)) hab, hz]
 
+open scoped Classical in
+/-- Section 7.3.1. A uniformly sampled entry, multiplied by the number of
+observations, gives the full gradient in expectation against any matrix Y. -/
+theorem observedGrad_sample (hne : Ω.Nonempty) :
+    (∑ i ∈ Ω, inner ℝ (EuclideanSpace.single i ((Ω.card : ℝ) * (X i - M i))) Y) /
+      (Ω.card : ℝ) = inner ℝ (observedGrad Ω M X) Y := by
+  have hn : (0 : ℝ) < Ω.card := by exact_mod_cast Finset.card_pos.mpr hne
+  rw [observedGrad_inner]
+  simp only [EuclideanSpace.inner_single_left, starRingEnd_apply, star_trivial,
+    mul_assoc, ← Finset.mul_sum, mul_div_cancel_left₀ _ hn.ne']
+
 end LeanOCO.Chapter07

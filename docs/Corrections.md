@@ -1,12 +1,14 @@
 # Lean verification notes
 
-**The revised manuscript resolves all tracked corrections across Chapters 1–13.**
+**Version 3.0 · Chapters 1–13 · Reviewed 18 December 2026**
 
 [Resolved in the revised manuscript](#resolved-in-the-revised-manuscript) · [Outstanding issues](#outstanding-issues) · [Proof index](Book.md)
 
 Numbering follows the revised manuscript. The [numbering changes](Book.md#numbering-changes) give the corresponding references in the [public PDF, arXiv v3](https://arxiv.org/pdf/1909.05207v3). That PDF contains the earlier text of Chapters 1–13. An item stays open until the manuscript addresses it, even if Lean already verifies a proposed fix.
 
 ## Resolved in the revised manuscript
+
+The release review distinguishes realized regret from the supremum over sequences, states the gradient hypothesis for portfolios, and supplies the nonsmooth support argument for Lemma 4.3. The additional Lean results cover [combined smoothing and regularization](Chapter02.md#general-convex-objectives), [approximate FPL](FPL.md#approximate-decisions), the [on-domain FKM bound](Chapter06.md#fkm-and-theorem-69), the [sampled matrix gradient](Chapter07.md#sampling-an-observed-entry), the [common compression decoder](Chapter09.md#compression) and the [path-length conversion](Chapter10.md#adaptive-regret-and-fixed-share). Chapters 11–13 specify the decoder, timing of random draws, and oracle requirements.
 
 ### Chapters 1–4
 
@@ -28,7 +30,7 @@ Numbering follows the revised manuscript. The [numbering changes](Book.md#number
 | [§5.5 and Algorithm 17](FPL.md#gaussian-perturbations) · Perturbations | The Euclidean example uses Gaussian noise. The uniform distribution on the unit interval has sensitivity $2$ under the book’s integral convention. Initialization and later updates now use the same sign, and the current loss updates the next play. |
 | [Theorem 5.8](FPL.md#matching-lower-bound-at-every-square-horizon) · Tuned regret | Optimizing the original fixed-step bound gives $2DG^{\ast}\sqrt{L\sigma T}$. Placing $L$ outside the square root can fail even at arbitrarily large horizons. |
 | [Theorem 5.10](FPL.md#algorithm-18-and-theorem-510) · Switching | The proof uses an upper bound on the switching probability. Equal losses can leave the leader unchanged, so equality need not hold. |
-| [Theorem 5.12](AdaGrad.md#suggested-correction-to-theorem-512) · AdaGrad | The steps $D/\sqrt 2$ for the full matrix and $D_\infty/\sqrt 2$ for the diagonal variant give the coefficient $\sqrt 2$. With steps $D$ and $D_\infty$, respectively, the sharp coefficient is $3/2$. |
+| [Theorem 5.12](AdaGrad.md#correction-to-theorem-512) · AdaGrad | The steps $D/\sqrt 2$ for the full matrix and $D_\infty/\sqrt 2$ for the diagonal variant give the coefficient $\sqrt 2$. With steps $D$ and $D_\infty$, respectively, the sharp coefficient is $3/2$. |
 | [AdaGrad comparison class](AdaGrad.md#singular-metrics-and-the-comparison-class) | The range of each comparison matrix must contain all gradients. Otherwise a zero pseudoinverse could give a spurious zero benchmark. The diagonal benchmark uses $\mathrm{tr}(\mathrm{diag}(G_T)^{1/2})$. |
 
 ### Chapter 6 · Bandit convex optimization

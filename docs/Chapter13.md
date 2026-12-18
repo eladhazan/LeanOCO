@@ -1,6 +1,6 @@
 # Blackwell approachability and online convex optimization
 
-[Hazan, *Introduction to Online Convex Optimization*, Chapter 13, pp. 207–218 (arXiv v3)](https://arxiv.org/pdf/1909.05207v3#page=229) · [Lean sources](../LeanOCO/Chapter13)
+[Hazan, *Introduction to Online Convex Optimization*, Chapter 13, pp. 207–218 · arXiv 1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=229) · [Lean sources](../LeanOCO/Chapter13)
 
 Algorithm numbers follow the [revised manuscript](Book.md#numbering-changes).
 
@@ -32,6 +32,8 @@ For the converse, fix $y$ and consider the compact convex set $C=\{s-U(x,y):s\in
 
 The row can depend on $w$. Requiring a single row to hit the target for every column would be too strong. In a binary game with $U(x,y)=x_0-y_0$ and $S=\{0\}$, the response condition holds while every fixed mixed row misses by at least $1/2$ against some pure column.
 
+A response $B(y)$ reaches the target against the given $y$. A response $O(w)$ controls the support inequality in a given direction against every $y$. Lemma 13.6 relates their existence. Efficient access to either oracle requires its own computational assumption.
+
 In **Algorithm 38**, choose $w_t$ from past losses, play $O(w_t)$, observe $y_t$, and then form the current loss $h_S(w)-\langle w,U_t\rangle$ using $U_t=U(O(w_t),y_t)$. Minimizing this loss is equivalent to maximizing the concave reward in the book. Theorem 13.7 gives
 
 $$
@@ -60,12 +62,12 @@ $$
 R_T(u)\le T(D+1)\varepsilon.
 $$
 
-The result uses comparators $a_b(u)$ from the augmented decision set, correcting the printed quantifier over the polar in the proof of Theorem 13.9.
+The result uses comparators $a_b(u)$ from the augmented decision set, correcting the quantifier over the polar in arXiv 1909.05207v3 in the proof of Theorem 13.9.
 
 For general convex losses, `feedback` recursively evaluates a supporting gradient at each play and feeds it to the linear game. The gradient must lie in the game's cost set at every feasible play. The proof of `feedback_causal` ensures the next action requires only past losses. This avoids applying minimax directly to a payoff that can be nonlinear in the decision.
 The definition of approachability gives convergence along each opponent sequence. For the worst-case regret in Theorem 13.9, `approach_to_oco_uniform` takes one rate $\varepsilon_T$ valid for every sequence of linear costs. It constructs one causal OCO policy with regret at most $T(D+1)\varepsilon_T$ against every comparator on every admissible cost sequence. The earlier `approach_to_oco` and `approach_to_olo` also give sequence-wise convergence without a uniform rate. The files do not analyze running time.
 
-**Why recentering matters.** The printed lift takes $b=0$. On $K=[2,3]$ with $x=3$ and $g=1$, the reward is $(3,-1)$ and the comparator $u=2$ gives regret one. The point $(14/5,-7/5)$ is in the polar and within $9/20$ of the reward. The diameter-only factor gives at most $2(9/20)=9/10$. For the uncentered lift use a radius bound, or assume $0\in K$.
+**Why recentering matters.** The lift in arXiv 1909.05207v3 takes $b=0$. On $K=[2,3]$ with $x=3$ and $g=1$, the reward is $(3,-1)$ and the comparator $u=2$ gives regret one. The point $(14/5,-7/5)$ is in the polar and within $9/20$ of the reward. The diameter-only factor gives at most $2(9/20)=9/10$. For the uncentered lift use a radius bound, or assume $0\in K$.
 
 ## Exercises
 

@@ -325,3 +325,5 @@ run_cmd do
 #print axioms LeanOCO.Chapter06.FKM.regret_tuned_on
 #print axioms LeanOCO.Chapter09.subsetLearner_bound
 #print axioms LeanOCO.Chapter02.combinedGD_rate
+#print axioms LeanOCO.Chapter07.observedGrad_sample
+#print axioms LeanOCO.Chapter10.block_rate

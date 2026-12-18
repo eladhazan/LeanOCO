@@ -65,7 +65,7 @@ theorem subsetLearner_bound (decode : (Fin k → Z) → H) (fallback : H) (err :
   filter_upwards [hc m hm] with s h
   intro hbad
   change 8*k*Real.log (m/δ)/m < μ.real (err (subsetLearner decode fallback err s)) at hbad
-  rw [subsetLearner, dif_pos h] at hbad
+  rw [subsetLearner, dite_eq_left h] at hbad
   exact ⟨h.choose, h.choose_spec.1, hbad, h.choose_spec.2⟩
 
 end LeanOCO.Chapter09

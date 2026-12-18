@@ -2,7 +2,7 @@
 
 ## Offline conditional gradient
 
-[Section 7.3, pp. 126–130](https://arxiv.org/pdf/1909.05207v3#page=148) · [Algorithm 25 and Theorem 7.1](../LeanOCO/Chapter07/Offline.lean) · [Lemma 7.2](../LeanOCO/Chapter07/OfflineRate.lean)
+[Section 7.3, pp. 126–130 · arXiv 1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=148) · [Algorithm 25 and Theorem 7.1](../LeanOCO/Chapter07/Offline.lean) · [Lemma 7.2](../LeanOCO/Chapter07/OfflineRate.lean)
 
 For a convex feasible set of diameter at most $D$, take any feasible comparator $u$ and write $h_t=f(x_t)-f(u)$. With step size $\sigma_t=\min(1,2/t)$ the linear oracle and the smoothness inequality give
 
@@ -52,7 +52,7 @@ For Algorithm 26, use Algorithm 25's step sizes, including the initial full step
 
 ## Online conditional gradient
 
-[Hazan, *Introduction to Online Convex Optimization*, §7.5, pp. 133–136](https://arxiv.org/pdf/1909.05207v3#page=155) · [Lean declarations](../LeanOCO/Chapter07/OnlineConditionalGradient.lean)
+[Hazan, *Introduction to Online Convex Optimization*, §7.5, pp. 133–136 · arXiv 1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=155) · [Lean declarations](../LeanOCO/Chapter07/OnlineConditionalGradient.lean)
 
 ### Algorithm 27
 
@@ -133,3 +133,7 @@ $$
 4. The [power schedule inequality](../LeanOCO/Chapter07/Exercises.lean#L57) holds for any real $t\ge 1$ and $0\le c\le 1$. The key estimate is $(t+1)^c\le t^c+1$.
 
 The last exercise calls for a numerical experiment on MovieLens. It is outside the proof audit.
+
+## Sampling an observed entry
+
+For the summed squared loss with the factor $1/2$ in §7.3.1, [`observedGrad_sample`](../LeanOCO/Chapter07/MatrixLoss.lean#L133) proves that the scaled residual on a uniformly drawn observed entry has the correct mean against every test matrix. The observation set must be nonempty.

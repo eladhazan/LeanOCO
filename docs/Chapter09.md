@@ -1,6 +1,6 @@
 # Learning theory and generalization
 
-[Hazan, *Introduction to Online Convex Optimization*, Chapter 9, pp. 151–167](https://arxiv.org/pdf/1909.05207v3#page=173) · [Lean sources](../LeanOCO/Chapter09)
+[Hazan, *Introduction to Online Convex Optimization*, Chapter 9, pp. 151–167 · arXiv 1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=173) · [Lean sources](../LeanOCO/Chapter09)
 
 For a predictor $h$ and labeled example $z=(x,y)$, write $L(h)=\mathbb E_z\ell(h,z)$. The proofs of Theorems 9.4, 9.5, 9.7 and 9.9 work on general probability spaces under the hypotheses below. A second set of proofs uses a [finite law](../LeanOCO/Chapter09/Law.lean) with independent draws and allows examples of mass zero. The data support can be finite even when the hypothesis class is infinite.
 
@@ -48,6 +48,8 @@ In this finite version, for a target error $\epsilon>0$, `online_confidence` giv
 
 ## Compression
 
+[`CompressesLaw`](../LeanOCO/Chapter09/Decoder.lean#L45) states Definition 9.8 for every sample size $T>k$. The selected positions are distinct and the decoder receives only their examples, in order. For a class-level PAC conclusion, use one decoder for every realizable distribution. The selection rule in [`subsetLearner_bound`](../LeanOCO/Chapter09/Decoder.lean#L51) is independent of the law. A fallback is used only when there is no consistent subset. That event has measure zero for every law satisfying the assumption. Properness additionally requires hypotheses in the class.
+
 [Theorem 9.9](../LeanOCO/Chapter09/MeasureCompression.lean) considers $k$ distinct positions in an i.i.d. sample of size $T>k$. The decoded error sets and the bad event for each fixed subset must be measurable. For $0\le\epsilon\le1$,
 
 $$
@@ -55,7 +57,7 @@ $$
 \le \binom{T}{k}(1-\epsilon)^{T-k}\le T^k e^{-\epsilon(T-k)}.
 $$
 
-For a fixed choice of positions, the decoder sees the selected examples. The $T-k$ remaining examples are independent tests. Fubini's theorem bounds the probability of agreement on all of them for a bad decoding. A union bound lets the learner choose the subset after seeing all the data. The [finite-law version of Definition 9.8 and Theorem 9.9](../LeanOCO/Chapter09/Compression.lean) also permits ordered tuples with repetitions and uses the $T^k$ bound.
+For a fixed choice of positions, the decoder sees the selected examples. The $T-k$ remaining examples are independent tests. Fubini's theorem bounds the probability of agreement on all of them for a bad decoding. A union bound lets the learner choose the subset after seeing all the data. The [finite-law variant of Definition 9.8 and Theorem 9.9](../LeanOCO/Chapter09/Compression.lean) also permits ordered tuples with repetitions and uses the $T^k$ bound.
 
 For $0<\delta\le1$ the bound gives risk at most $(k\log T+\log(1/\delta))/(T-k)$. The chapter's simpler $8k\log(T/\delta)/T$ conclusion also holds for $1\le k<T$. Whenever a consistent compression exists, the conclusion applies to every consistent choice.
 

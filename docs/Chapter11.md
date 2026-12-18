@@ -1,8 +1,10 @@
 # Boosting and regret
 
-[Hazan, *Introduction to Online Convex Optimization*, Chapter 11, pp. 185–192](https://arxiv.org/pdf/1909.05207v3#page=207) · [Lean sources](../LeanOCO/Chapter11)
+[Hazan, *Introduction to Online Convex Optimization*, Chapter 11, pp. 185–192 · arXiv 1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=207) · [Lean sources](../LeanOCO/Chapter11)
 
 ## Definition 11.1 and the sampling model
+
+The binary vote breaks ties in favor of the negative label. Chapter 9, Exercise 7 uses a positive tie for its separating hyperplane. The boosting reduction needs a pathwise OCO guarantee because its cost vector can depend on the chosen distribution.
 
 [Reduction.lean](../LeanOCO/Chapter11/Reduction.lean) treats binary classification with a realizable target $y$. For an ordered sample of $m$ inputs, a policy assigns a probability vector to the training indices. A weak call draws $k$ labeled examples independently with replacement from this vector and returns a classifier. The weak algorithm is deterministic given those $k$ examples. Its failure probability is at most $\beta$ under every reweighting, where failure means weighted error **strictly greater** than $1/2-\gamma$. This allows equality in the weak guarantee, as in Definition 11.1.
 

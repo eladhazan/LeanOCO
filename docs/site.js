@@ -80,6 +80,7 @@
     "Theorem 11.2": "strict majority vote margin weak learner",
     "Algorithm 34": "oco eg exponential weights sample compression confidence amplification unweighted majority vote",
     "Algorithm 35": "ada boost weighted majority vote exponential reweighting",
+    "§10.2": "dynamic path length movement interval blocks adaptive regret",
     "Algorithm 36": "§12.2.1 single weak learner one call per round subgradient projection",
     "Theorem 12.2": "§12.2.1 single weak learner one call per round adaptive linear feedback subgradient projection",
     "§12.2.2": "two experts sampled hedge randomized fixed sequence feedback quadratic loss strong convexity",
@@ -100,7 +101,7 @@
     refs.append(link("Proof notes", chapter.notes));
     if (chapter.number === 5) refs.append(link("FPL", "FPL.md"), link("AdaGrad", "AdaGrad.md"));
     const pdf = page[chapter.number - 1];
-    if (pdf) refs.append(link(chapter.number >= 12 ? "PDF (arXiv v3)" : "Book PDF", "https://arxiv.org/pdf/1909.05207v3#page=" + pdf));
+    if (pdf) refs.append(link("Earlier PDF (arXiv v3)", "https://arxiv.org/pdf/1909.05207v3#page=" + pdf));
     const list = element("ul", "", "chapteritems");
     const rows = chapter.items.map(item => {
       const row = element("li");

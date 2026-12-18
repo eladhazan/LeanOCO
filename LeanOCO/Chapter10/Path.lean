@@ -107,4 +107,56 @@ theorem AdaptiveLE.path_bound (h : AdaptiveLE K f x T A) (hA : 0 ≤ A)
     (Nat.le_ceil ((T : ℝ) / m))
   exact_mod_cast ceil
 
+/-- Quantitative form of the sublinear example after the bound.
+Set L = log T. If P L / T tends to zero, the hypothesis holds eventually
+for every ε in (0,1]. Hence the normalized upper bound tends to zero. -/
+theorem block_rate {L P C ε : ℝ} (hT : 0 < T) (hL : 1 ≤ L) (hP : 1 ≤ P)
+    (hG : 0 ≤ G) (hC : 0 ≤ C) (hA : A ≤ C * L) (he : 0 < ε) (he' : ε ≤ 1)
+    (hsmall : P * L ≤ ε ^ 2 * T) :
+    let b := ⌈Real.sqrt (T * L / P)⌉₊
+    (⌈(T : ℝ) / b⌉₊ : ℝ) * A + G * b * (P - 1) ≤ 2 * (C + G) * ε * T := by
+  let a := Real.sqrt (T * L / P)
+  let b := ⌈a⌉₊
+  let k := ⌈(T : ℝ) / b⌉₊
+  have hp : 0 < P := lt_of_lt_of_le zero_lt_one hP
+  have hl : 0 < L := lt_of_lt_of_le zero_lt_one hL
+  have ha : 0 < a := by unfold a; positivity
+  have hab : a ≤ (b : ℝ) := Nat.le_ceil a
+  have hb := ha.trans_le hab
+  have small : P * L ≤ ε * T := hsmall.trans
+    (mul_le_mul_of_nonneg_right (by nlinarith only [he, he']) (Nat.cast_nonneg T))
+  have left : L ≤ ε * T := (le_mul_of_one_le_left hl.le hP).trans small
+  have right : P ≤ ε * T := (le_mul_of_one_le_right hp.le hL).trans small
+  have sq : a^2 * P = T * L := by
+    unfold a
+    rw [Real.sq_sqrt (by positivity), div_mul_cancel₀ _ hp.ne']
+  have haP : a * P ≤ ε * T := by
+    apply (sq_le_sq₀ (by positivity) (by positivity)).mp
+    calc
+      _ = (P * L) * T := by rw [mul_pow]; nlinarith only [congrArg (fun z => z*P) sq]
+      _ ≤ (ε^2 * T) * T := mul_le_mul_of_nonneg_right hsmall (Nat.cast_nonneg T)
+      _ = _ := by ring
+  have haL : L ≤ ε * a := by
+    apply (mul_le_mul_iff_right₀ (show (0 : ℝ) < T by exact_mod_cast hT)).mp
+    calc
+      _ = a * (a * P) := by rw [← sq]; ring
+      _ ≤ a * (ε * T) := mul_le_mul_of_nonneg_left haP ha.le
+      _ = _ := by ring
+  have kL : (k : ℝ) * L ≤ 2 * ε * T := by
+    have hdiv : L / (b : ℝ) ≤ ε :=
+      (div_le_iff₀ hb).mpr (haL.trans (mul_le_mul_of_nonneg_left hab he.le))
+    calc
+      _ ≤ ((T : ℝ) / b + 1) * L :=
+        mul_le_mul_of_nonneg_right (Nat.ceil_lt_add_one (by positivity)).le hl.le
+      _ = T * (L / (b : ℝ)) + L := by ring
+      _ ≤ 2 * ε * T := by linarith only [left, mul_le_mul_of_nonneg_left hdiv (Nat.cast_nonneg T)]
+  have bP : (b : ℝ) * (P - 1) ≤ 2 * ε * T := by
+    have hba : (b : ℝ) ≤ a + 1 := (Nat.ceil_lt_add_one ha.le).le
+    calc
+      _ ≤ (a+1)*P := mul_le_mul hba (by linarith) (sub_nonneg.mpr hP) (by positivity)
+      _ ≤ _ := by linarith only [haP, right]
+  change (k : ℝ) * A + G * b * (P - 1) ≤ _
+  linarith only [mul_le_mul_of_nonneg_left hA (Nat.cast_nonneg k),
+    mul_le_mul_of_nonneg_left kL hC, mul_le_mul_of_nonneg_left bP hG]
+
 end LeanOCO.Chapter10

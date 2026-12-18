@@ -1,14 +1,14 @@
 # The OCO book in Lean
 
-This guide follows Version 3.0 of the book. See [numbering changes](#numbering-changes) for the corresponding references in the [public PDF, arXiv v3](https://arxiv.org/pdf/1909.05207v3). Each chapter begins with a link to its proof notes. Each row points to a Lean declaration, sometimes one of several needed for the result. For alternatives and the exact hypotheses see the notes and the [statement checks](Corrections.md).
+This guide follows Version 3.0 of the book. See [numbering changes](#numbering-changes) for the corresponding references in the [earlier PDF, arXiv 1909.05207v3](https://arxiv.org/pdf/1909.05207v3). Each chapter begins with a link to its proof notes. Each row points to a Lean declaration, sometimes one of several needed for the result. For alternatives and the exact hypotheses see the notes and the [statement checks](Corrections.md).
 
-The tables cover 83 numbered results, 16 definitions, one numbered example and 39 numbered algorithms. Separate entries cover the two-expert example in §12.2.2 and Remark 3 after Theorem 12.5. The chapter notes give the assumptions and describe any revisions to the statements in arXiv v3. An algorithm may appear as a recursion, a specification of legal runs or a reduction with an oracle. The index excludes exercises.
+The tables cover 83 numbered results, 16 definitions, one numbered example and 39 numbered algorithms. Separate entries cover the combined rate in §2.4.3, approximate decisions in §5.5.1, the sampled gradient in §7.3.1, the path-length bound in §10.2, the two-expert example in §12.2.2 and Remark 3 after Theorem 12.5. The chapter notes give the assumptions and describe any revisions to the statements in arXiv v3. An algorithm may appear as a recursion, a specification of legal runs or a reduction with an oracle. The index excludes exercises.
 
 [Proof dependencies and related projects](Index.md) · [Axiom audit](../Audit.lean)
 
 ## Numbering changes
 
-Version 3.0 adds Algorithm 36 and Theorem 12.2 in §12.2.1. All other changes in numbering are listed below.
+Version 3.0 adds Algorithm 36 and Theorem 12.2 in §12.2.1. The table maps the other affected numbered items. The extension and many-learner method now appear in §§12.3.1–12.3.2.
 
 | Topic | Revised manuscript | arXiv v3 |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Version 3.0 adds Algorithm 36 and Theorem 12.2 in §12.2.1. All other changes in
 | Theorem 1.2 | [`expert_guarantees`](../LeanOCO/Chapter01/Majority.lean#L152) | Both guarantees, strict deterministic inequality for at least two experts |
 | Lemma 1.3 | [`weighted_majority`](../LeanOCO/Chapter01/Majority.lean#L143) | Deterministic weighted vote |
 | Lemma 1.4 | [`rwm`](../LeanOCO/Chapter01/Majority.lean#L110) | Randomized expert sampled from the normalized weights |
-| Theorem 1.5 | [`hedge_second_order`](../LeanOCO/Chapter01/Experts.lean#L95) | Hedge for nonnegative losses, with half the printed second-moment coefficient |
+| Theorem 1.5 | [`hedge`](../LeanOCO/Chapter01/Experts.lean#L119) | Printed bound and [sharper coefficient](../LeanOCO/Chapter01/Experts.lean#L95) |
 | Algorithm 1 | [`hedge`](../LeanOCO/Chapter01/Experts.lean#L119) | Hedge with the exponential update of Chapter 5 |
 
 ## Chapter 2
@@ -45,12 +45,13 @@ Version 3.0 adds Algorithm 36 and Theorem 12.2 in §12.2.1. All other changes in
 | Theorem 2.2 | [`first_order_optimality`](../LeanOCO/Chapter02/Projection.lean#L105) | First-order necessary condition |
 | Theorem 2.3 | [`polyak_rate`](../LeanOCO/Chapter02/PolyakRates.lean#L226) | Best iterate under Polyak steps |
 | Lemma 2.4 | [`LowerModel.distance_le`](../LeanOCO/Chapter02/Polyak.lean#L37) | Distance, gradient and gap comparisons with curvature |
-| Lemma 2.5 | [`LowerModel.polyak_progress`](../LeanOCO/Chapter02/Polyak.lean#L157) | Polyak progress and [convergence rates](../LeanOCO/Chapter02/PolyakRates.lean#L33) for the average, best and last iterates |
+| Lemma 2.5 | [`LowerModel.polyak_progress`](../LeanOCO/Chapter02/Polyak.lean#L157) | Polyak progress and [convergence rates](../LeanOCO/Chapter02/PolyakRates.lean#L196-L242) for the average, best and last iterates |
 | Theorem 2.6 | [`IsGDRun.exponential`](../LeanOCO/Chapter02/Descent.lean#L119) | Projected descent with both curvature bounds |
 | Lemma 2.7 | [`ridgeGD_contraction_rate`](../LeanOCO/Chapter02/Descent.lean#L311) | Regularized gradient descent for T ≥ 2. A [telescoping proof](../LeanOCO/Chapter02/Descent.lean#L259) covers the step in arXiv v3 |
 | Lemma 2.8 | [`ballSmooth_models`](../LeanOCO/Chapter02/Reduction.lean#L135) | Uniform ball smoothing and its first-order models |
 | Lemma 2.9 | [`smoothGD_rate`](../LeanOCO/Chapter02/Reduction.lean#L182) | Ball smoothing with the reciprocal smoothness step for T ≥ 2 |
 | Theorem 2.10 | [`weightedGD_spec`](../LeanOCO/Chapter02/Averaging.lean#L112) | Weighted average for strongly convex losses |
+| §2.4.3 | [`combinedGD_rate`](../LeanOCO/Chapter02/Combined.lean#L97) | Smoothing followed by regularization, with the chosen radius |
 | Algorithm 2 | [`gradientDescent_bound`](../LeanOCO/Chapter02/Gradient.lean#L46) | Unconstrained descent, arbitrary nonnegative schedule |
 | Algorithm 3 | [`polyak`](../LeanOCO/Chapter02/Polyak.lean#L100) | Polyak steps |
 | Algorithm 4 | [`basicGD`](../LeanOCO/Chapter02/Descent.lean#L33) | Projected gradient descent |
@@ -95,17 +96,18 @@ Version 3.0 adds Algorithm 36 and Theorem 12.2 in §12.2.1. All other changes in
 | Book item | Lean declaration | What it covers |
 | --- | --- | --- |
 | Definition 5.1 | [`bregman`](../LeanOCO/Chapter05/Bregman.lean#L22) | Bregman divergence |
-| Theorem 5.2 | [`IsRFTLRun.regret_le`](../LeanOCO/Chapter05/RFTL.lean#L171) | Regularized leader bound |
+| Theorem 5.2 | [`IsRFTLRun.regret_le`](../LeanOCO/Chapter05/RFTL.lean#L171) | Regularized leader bound and [Hessian form](../LeanOCO/Chapter05/LocalNorm.lean#L178) |
 | Lemma 5.3 | [`IsRFTLRun.regret_le_stability`](../LeanOCO/Chapter05/RFTL.lean#L76) | Stability decomposition |
 | Lemma 5.4 | [`IsRFTLRun.be_the_leader`](../LeanOCO/Chapter05/RFTL.lean#L58) | Be the leader with initialization |
 | Lemma 5.5 | [`lazyOMDRun_iff_rftlRun`](../LeanOCO/Chapter05/Equivalence.lean#L25) | Lazy mirror descent and linearized regularized leaders |
-| Theorem 5.6 | [`IsAgileOMDRun.regret_le_reverse`](../LeanOCO/Chapter05/MirrorDescent.lean#L109) | Agile mirror descent with the local norm of §5.1 |
+| Theorem 5.6 | [`IsAgileOMDRun.regret_le_reverse`](../LeanOCO/Chapter05/MirrorDescent.lean#L109) | Agile mirror descent and [Hessian form](../LeanOCO/Chapter05/LocalNorm.lean#L195) |
 | Corollary 5.7 | [`eg_regret_le_tuned`](../LeanOCO/Chapter05/Exponentiated.lean#L220) | Entropic update on a simplex |
-| Theorem 5.8 | [`Oracle.mean_regret_sharp`](../LeanOCO/Chapter05/FPLSharp.lean#L186) | Follow the perturbed leader for convex losses with a tuned step size |
+| Theorem 5.8 | [`Oracle.mean_regret_sharp`](../LeanOCO/Chapter05/FPLSharp.lean#L186) | Arbitrary positive step, with a sharper stability term. See also the [tuned bound](../LeanOCO/Chapter05/FPL.lean#L307) |
+| §5.5.1 | [`Oracle.approx_mean_regret`](../LeanOCO/Chapter05/Approx.lean#L27) | Approximate mean decisions evaluated on the observed gradient sequence |
 | Corollary 5.9 | [`Oracle.sampled_regret_sharp`](../LeanOCO/Chapter05/FPLSharp.lean#L174) | Sampled linear leader in expectation |
 | Theorem 5.10 | [`algorithm18`](../LeanOCO/Chapter05/ExpertFPL.lean#L578) | Expert advice with exponential perturbations |
 | Lemma 5.11 | [`full_trace_eq_sqrt_min`](../LeanOCO/Chapter05/FullOpt.lean#L203) | Trace and optimal metric, including the range condition |
-| Theorem 5.12 | [`IsFullRun.regret_le_tuned`](../LeanOCO/Chapter05/Full.lean#L165) | AdaGrad with the step size used in the proof. The notes cover both variants |
+| Theorem 5.12 | [`IsFullRun.regret_le_optimum`](../LeanOCO/Chapter05/Full.lean#L177) | Fixed-metric optimum, [trace form](../LeanOCO/Chapter05/Full.lean#L165) and [diagonal version](../LeanOCO/Chapter05/DiagonalOpt.lean#L298) |
 | Lemma 5.13 | [`IsFullRun.regret_le_drift`](../LeanOCO/Chapter05/Full.lean#L129) | Time-varying potential and metric drift |
 | Lemma 5.14 | [`full_solve_trace`](../LeanOCO/Chapter05/FullOpt.lean#L122) | Terminal energy, allowing singular matrices |
 | Lemma 5.15 | [`full_drift_sum`](../LeanOCO/Chapter05/FullDrift.lean#L91) | Sum of metric changes |
@@ -132,8 +134,8 @@ Version 3.0 adds Algorithm 36 and Theorem 12.2 in §12.2.1. All other changes in
 | Lemma 6.5 | [`first_order_reduction`](../LeanOCO/Chapter06/Bandit.lean#L79) | Bandit reduction using unbiased estimates |
 | Example 6.6 | [`random_sign_estimate_tendsto`](../LeanOCO/Chapter06/SphereScalar.lean#L22) | Random sign in one dimension |
 | Lemma 6.7 | [`sphere_gradient`](../LeanOCO/Chapter06/Sphere.lean#L145) | Gradient identity for continuous losses in positive finite dimension |
-| Corollary 6.8 | [`gradient`](../LeanOCO/Chapter06/Ellipsoid.lean#L41) | Corrected. Inverse transpose for general invertible maps |
-| Theorem 6.9 | [`regret_tuned`](../LeanOCO/Chapter06/FKMBound.lean#L149) | Corrected coefficient for FKM |
+| Corollary 6.8 | [`gradient_symmetric`](../LeanOCO/Chapter06/Ellipsoid.lean#L62) | Symmetric formula and [general inverse-transpose rule](../LeanOCO/Chapter06/Ellipsoid.lean#L41) |
+| Theorem 6.9 | [`regret_tuned_on`](../LeanOCO/Chapter06/Extension.lean#L66) | The losses need only be convex, bounded and Lipschitz on the feasible set |
 | Definition 6.10 | [`IsBarrier`](../LeanOCO/Chapter06/Barrier.lean#L31) | Barrier hypotheses and full rank on bounded domains |
 | Lemma 6.11 | [`gauge_bound`](../LeanOCO/Chapter06/BarrierRadial.lean#L120) | Barrier geometry and Dikin feasibility |
 | Lemma 6.12 | [`constrained_distance`](../LeanOCO/Chapter06/Barrier.lean#L201) | Local distance between constrained minimizers under a linear perturbation |
@@ -150,7 +152,8 @@ Version 3.0 adds Algorithm 36 and Theorem 12.2 in §12.2.1. All other changes in
 
 | Book item | Lean declaration | What it covers |
 | --- | --- | --- |
-| Theorem 7.1 | [`conditionalGradient_rate`](../LeanOCO/Chapter07/Offline.lean#L87) | Smooth Frank–Wolfe after at least one update |
+| Theorem 7.1 | [`conditionalGradient_rate_on`](../LeanOCO/Chapter07/Offline.lean#L69) | Frank–Wolfe under the first-order and quadratic inequalities on the feasible set |
+| §7.3.1 | [`observedGrad_sample`](../LeanOCO/Chapter07/MatrixLoss.lean#L133) | An unbiased single-entry gradient for matrix completion |
 | Lemma 7.2 | [`offline_rate`](../LeanOCO/Chapter07/OfflineRate.lean#L41) | Frank–Wolfe recurrence starting after the first update |
 | Theorem 7.3 | [`IsOCGRun.regret_le`](../LeanOCO/Chapter07/OnlineConditionalGradient.lean#L113) | Online conditional gradient with the book’s regret constant 8 |
 | Lemma 7.4 | [`IsOCGRun.tracking`](../LeanOCO/Chapter07/OnlineConditionalGradient.lean#L35) | Tracking an exact leader |
@@ -183,8 +186,8 @@ Version 3.0 adds Algorithm 36 and Theorem 12.2 in §12.2.1. All other changes in
 | Theorem 9.5 | [`measure_online_to_batch`](../LeanOCO/Chapter09/MeasureBatch.lean#L96) | Two conditional sampling gaps and convex population risk |
 | Definition 9.6 | [`Martingale`](../LeanOCO/Chapter09/Azuma.lean#L31) | Martingale via testing against the past |
 | Theorem 9.7 | [`measure_azuma`](../LeanOCO/Chapter09/MeasureAzuma.lean#L102) | General filtration with almost surely unit-bounded increments |
-| Definition 9.8 | [`Compresses`](../LeanOCO/Chapter09/Compression.lean#L25) | Finite-law variant allowing ordered tuples with repetitions |
-| Theorem 9.9 | [`measure_compression_book`](../LeanOCO/Chapter09/MeasureCompression.lean#L135) | Measurable compression from distinct i.i.d. sample positions |
+| Definition 9.8 | [`CompressesLaw`](../LeanOCO/Chapter09/Decoder.lean#L45) | Almost-sure compression at every sample size above k, with distinct positions in sample order |
+| Theorem 9.9 | [`measure_compression_book`](../LeanOCO/Chapter09/MeasureCompression.lean#L135) | Generalization for every consistent subset and the [common-decoder learner](../LeanOCO/Chapter09/Decoder.lean#L51) |
 | Algorithm 29 | [`batch`](../LeanOCO/Chapter09/Generalization.lean#L134) | Online-to-batch averaging |
 
 ## Chapter 10
@@ -195,6 +198,7 @@ Version 3.0 adds Algorithm 36 and Theorem 12.2 in §12.2.1. All other changes in
 | --- | --- | --- |
 | Theorem 10.1 | [`dynamic_tuned`](../LeanOCO/Chapter10/Dynamic.lean#L103) | Path-dependent dynamic regret |
 | Definition 10.2 | [`adaptiveRegret`](../LeanOCO/Chapter10/Mixture.lean#L67) | Worst interval regret |
+| §10.2 | [`AdaptiveLE.path_bound`](../LeanOCO/Chapter10/Path.lean#L69) | Dynamic regret in terms of block length, interval regret and comparator movement. See the [sublinear regime](../LeanOCO/Chapter10/Path.lean#L113) |
 | Theorem 10.3 | [`fixed_regret`](../LeanOCO/Chapter10/FixedShare.lean#L147) | Fixed Share on an arbitrary interval |
 | Lemma 10.4 | [`fixed_step`](../LeanOCO/Chapter10/FixedShare.lean#L101) | Exp-concave mixture and weight update |
 | Theorem 10.5 | [`flh_regret`](../LeanOCO/Chapter10/History.lean#L224) | Follow the Leading History with restarts |

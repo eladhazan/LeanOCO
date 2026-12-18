@@ -1,6 +1,6 @@
 # Regularization
 
-[Hazan, *Introduction to Online Convex Optimization*, §§5.1–5.4](https://arxiv.org/pdf/1909.05207v3#page=94) · [Lean sources](../LeanOCO/Chapter05)
+[Hazan, *Introduction to Online Convex Optimization*, §§5.1–5.4 · arXiv 1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=94) · [Lean sources](../LeanOCO/Chapter05)
 
 The notes use the book's one-based rounds. Lean starts at zero. Write $g_t$ for the subgradient used by the learner and $R_T(u)=\sum_{t=1}^T(f_t(x_t)-f_t(u))$. A regret statement against a fixed $u$ uses only the supporting inequalities at the plays and that comparator.
 
@@ -70,7 +70,7 @@ For the first row, complete the square in $d_t$. For the second, apply the one-s
 <details>
 <summary>How the two estimates in arXiv v3 differ</summary>
 
-[Printed statement on pp. 79–80](https://arxiv.org/pdf/1909.05207v3#page=101) · [Lean calculations](../LeanOCO/Chapter05/MirrorDescent.lean)
+[Printed statement on pp. 79–80 · arXiv 1909.05207v3](https://arxiv.org/pdf/1909.05207v3#page=101) · [Lean calculations](../LeanOCO/Chapter05/MirrorDescent.lean)
 
 **One round suffices to test both displays.** Take $K=[-1,1]$, $R(x)=x^2/2$, $f_1(x)=x$, $u=-1$. Algorithm 14 starts at $x_1=y_1=0$. The gradient and its dual norm are 1. For $0<\eta\le1$, $x_2=y_2=-\eta$. The regret is $f_1(0)-f_1(-1)=1$ regardless of that update.
 
