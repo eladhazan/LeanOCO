@@ -3,181 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Online Convex Optimization in Lean · Elad Hazan</title>
-  <meta name="description" content="Explore the algorithms and Lean 4 proofs across all 13 chapters of Elad Hazan’s Introduction to Online Convex Optimization.">
-  <meta name="theme-color" content="#10313e">
-  <meta property="og:title" content="Online Convex Optimization in Lean">
-  <meta property="og:description" content="Find a theorem from the book and open its formal statement in Lean 4.">
-  <meta property="og:type" content="website">
-  <link rel="stylesheet" href="site.css?v=72cad6af">
-  <link rel="stylesheet" href="adagrad.css">
-  <script defer src="catalog.js"></script>
-  <script defer src="site.js?v=ac91dbeed7"></script>
-  <script defer src="adagrad.js?v=86fe33c"></script>
+  <title>Introduction to Online Convex Optimization · LeanRegret</title>
+  <link rel="canonical" href="https://www.ehazan.com/LeanRegret/#oco">
+  <script>
+    // Preserve chapter links, old highlights and individual proof bookmarks.
+    const id = location.hash.slice(1);
+    const highlights = new Map([
+      ['conditional-gradient', 't7.3'],
+      ['adaptive', 't5.12'],
+      ['adagrad', 't5.12'],
+      ['mirror', 'a14'],
+      ['perturbed', 't5.8']
+    ]);
+    const suffix = highlights.get(id) ||
+      (/^(?:chapter-(?:[1-9]|1[0-3])|t\d+\.\d+|a\d+)$/.test(id) ? id : '');
+    const target = id === 'verify' ? 'contribute' : 'oco' + (suffix ? '-' + suffix : '');
+    location.replace('/LeanRegret/#' + target);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/LeanRegret/#oco"></noscript>
 </head>
-<body id="top">
-  <a href="#proofs" class="skip">Skip to the proof index</a>
-  <header>
-    <div class="wrap mast">
-      <a class="brand" href="#top">LeanOCO</a>
-      <nav aria-label="Main">
-        <a href="#findings">Highlights</a>
-        <a href="#proofs">Proof index</a>
-        <a href="#verify">Verify</a>
-        <a class="external repo" href="https://github.com/eladhazan/LeanOCO">GitHub</a>
-      </nav>
-    </div>
-  </header>
-  <main>
-    <section class="hero" aria-labelledby="title">
-      <div class="wrap lead">
-        <div class="copy">
-          <p class="kicker">Elad Hazan <span></span> Version 3.0</p>
-          <h1 id="title">Online Convex<br>Optimization <em>in Lean</em></h1>
-          <p class="intro">Explore the algorithms in <cite>Introduction to Online Convex Optimization</cite>. Look up a theorem, follow the mathematical argument, or go straight to the proof in Lean 4.</p>
-          <div class="actions">
-            <a class="button" href="#proofs">Explore the proofs <span aria-hidden="true">↓</span></a>
-            <a class="external" href="https://arxiv.org/pdf/1909.05207v3">Earlier PDF (Chapters 1–13)</a>
-          </div>
-        </div>
-        <div class="art">
-          <a class="jacket" href="https://mitpress.mit.edu/9780262046985/introduction-to-online-convex-optimization/" aria-label="Second edition at MIT Press">
-            <span aria-hidden="true">Introduction to<br><strong>Online Convex Optimization</strong><small>Elad Hazan</small></span>
-            <img src="https://mit-press-new-us.imgix.net/covers/9780262046985.jpg?auto=format&amp;w=298&amp;dpr=2&amp;q=80" alt="Introduction to Online Convex Optimization, second edition" width="298" height="441" referrerpolicy="no-referrer">
-          </a>
-        </div>
-      </div>
-      <div class="wrap counts" aria-label="Book index coverage">
-        <div><b>13</b> chapters</div><div><b>83</b> numbered results</div><div><b>39</b> numbered algorithms</div>
-      </div>
-    </section>
-
-    <section class="features" id="findings" aria-labelledby="highlights-heading">
-      <div class="wrap">
-        <h2 class="kicker" id="highlights-heading">Selected results</h2>
-        <nav class="options" aria-label="Selected results">
-          <a href="#conditional-gradient">Online conditional gradient</a>
-          <a href="#adaptive">AdaGrad</a>
-          <a href="#mirror">Mirror descent</a>
-          <a href="#perturbed">Follow the perturbed leader</a>
-        </nav>
-        <article id="conditional-gradient">
-          <div>
-            <p class="ref">Theorem 7.3 · Algorithm 27</p>
-            <h3>One Frank–Wolfe step</h3>
-            <p>Can we achieve sublinear regret without projections? Algorithm 27 takes one Frank–Wolfe step per round. The proof bounds the cost of tracking the exact regularized leader.</p>
-            <div class="links">
-              <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/docs/Chapter07.md#theorem-73">Derivation</a>
-              <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter07/OnlineConditionalGradient.lean#L113">Lean proof</a>
-            </div>
-          </div>
-          <div class="maths comparison">
-            <div><span>Linear oracle calls per round</span><i>1</i></div>
-            <div><span>Regret bound</span><i>R<sub>T</sub> ≤ 8 DGT<sup>3/4</sup></i></div>
-          </div>
-        </article>
-        <article id="adaptive">
-          <div>
-            <p class="ref">Theorem 5.12 · Algorithm 19</p>
-            <h3>Which step size is sharp?</h3>
-            <p>Write the learning rate as <i>η = ρD<sub>∗</sub></i>, where <i>D<sub>∗</sub></i> is the relevant diameter. For diagonal and full-matrix AdaGrad, the exact coefficient is <i>C(ρ) = ρ + 1/(2ρ)</i>.</p>
-            <p>At <i>ρ = 1</i> the coefficient is 3/2. Move the slider to see why <i>ρ = 1/√2</i> gives the minimum, √2.</p>
-            <div class="links">
-              <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/docs/AdaGrad.md">Matching bounds</a>
-              <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter05/FullSharp.lean#L80">Lean proof</a>
-            </div>
-          </div>
-          <div id="adagrad"></div>
-        </article>
-        <article id="mirror">
-          <div>
-            <p class="ref">Section 5.4.1 · Algorithms 8 and 14</p>
-            <h3>Two algorithms, the same iterates</h3>
-            <p>Choose a quadratic regularizer centered at the starting point. With the same gradients and fixed step size, agile mirror descent and projected online gradient descent agree at every round. The proof works in both directions.</p>
-            <div class="links">
-              <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/docs/Chapter05.md#quadratic-mirror-descent">Derivation</a>
-              <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter05/Euclidean.lean#L92">Lean proof</a>
-            </div>
-          </div>
-          <div class="maths comparison">
-            <div><span>Regularizer</span><i>R(x) = ½ ‖x − x<sub>1</sub>‖²</i></div>
-            <div><span>Update</span><i>x<sub>t+1</sub> = Π<sub>K</sub>(x<sub>t</sub> − ηg<sub>t</sub>)</i></div>
-          </div>
-        </article>
-        <article id="perturbed">
-          <div>
-            <p class="ref">Theorem 5.8 · Corollary 5.9</p>
-            <h3>A matching lower bound</h3>
-            <p>At every square horizon, a single sequence of slopes in {−1, 1} forces the tuned upper bound for every constant step size. Uniform noise on an interval suffices. The same example works in expectation for the sampled linear leader.</p>
-            <div class="links">
-              <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/docs/FPL.md#matching-lower-bound-at-every-square-horizon">Construction</a>
-              <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter05/FPLSharp.lean#L203">Lean proof</a>
-            </div>
-          </div>
-          <div class="maths comparison">
-            <div><span>Tuned upper bound</span><i>DG√<span class="radicand">LσT</span></i></div>
-            <div><span>Example at T = n²</span><i>R<sub>T</sub> ≥ √<span class="radicand">T</span> = n</i></div>
-          </div>
-        </article>
-        <div class="recent">
-          <h3 class="kicker">Recent proofs · Chapter 12</h3>
-          <div>
-            <a href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter12/OneCall.lean#L153">One call per round</a>
-            <p>Theorem 12.2 gives the regret bound for Algorithm 36 when the weak learner’s guarantee covers feedback chosen after seeing its prediction.</p>
-          </div>
-          <div>
-            <a href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter12/TwoExperts.lean#L124">Why feedback matters</a>
-            <p>Two experts predict −1 and +1. Under <i>x²/2</i>, sampling either costs ½. Their equal mixture costs zero.</p>
-          </div>
-          <div>
-            <a href="https://github.com/eladhazan/LeanOCO/blob/main/LeanOCO/Chapter12/Product.lean#L133">Independent copies</a>
-            <p>In Algorithm 37, each copy receives feedback determined by earlier copies. This gives Theorem 12.5 in expectation for fixed contexts and losses.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="proofs" class="wrap" aria-labelledby="proof-title">
-      <div class="sectiontitle">
-        <h2 id="proof-title">Proof index</h2>
-        <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/docs/Corrections.md">Verification notes</a>
-      </div>
-      <p>The index follows Version 3.0. Readers of the earlier <a href="https://arxiv.org/abs/1909.05207v3">arXiv v3</a> can <a href="https://github.com/eladhazan/LeanOCO/blob/main/docs/Book.md#numbering-changes">compare the numbers in Chapters 12 and 13</a>.</p>
-      <div class="search" hidden>
-        <label for="search" class="sr">Search by topic, number or Lean declaration</label>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-        <input id="search" type="search" placeholder="Search by topic, theorem number or Lean name" autocomplete="off" spellcheck="false">
-        <button type="button" hidden>Clear</button>
-      </div>
-      <div class="meta" hidden>
-        <span id="status" role="status"></span>
-        <button type="button" id="expand" aria-controls="chapters">Expand all</button>
-      </div>
-      <div id="chapters">
-        <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/docs/Book.md">Open the numbered index on GitHub</a>
-      </div>
-    </section>
-
-    <section id="verify">
-      <div class="wrap split">
-        <div>
-          <h2>Check the proofs</h2>
-          <p>Each <a href="https://github.com/eladhazan/LeanOCO/actions/workflows/lean.yml?query=branch%3Amain">build on the main branch</a> uses <a href="https://github.com/eladhazan/LeanOCO/blob/main/lean-toolchain">Lean 4.35.0</a>. The build log reports how many public theorems passed the axiom audit, including the supporting lemmas.</p>
-          <p>Install <a href="https://lean-lang.org/install/">Lean via elan</a>, Git and Bash. The script builds the project, audits the axioms of every public LeanOCO theorem and replays the modules in Lean’s kernel.</p>
-          <div class="links">
-            <a class="external" href="https://github.com/eladhazan/LeanOCO/blob/main/Audit.lean">Axiom audit</a>
-            <a class="external" href="https://github.com/eladhazan/LeanOCO/actions/workflows/lean.yml">Build history</a>
-          </div>
-        </div>
-        <pre><code>git clone https://github.com/eladhazan/LeanOCO.git
-cd LeanOCO
-bash scripts/check.sh</code></pre>
-      </div>
-    </section>
-  </main>
-  <footer class="wrap">
-    <p><a href="https://www.ehazan.com/">Elad Hazan</a> · <a href="https://mitpress.mit.edu/9780262046985/introduction-to-online-convex-optimization/">MIT Press, second edition</a></p>
-    <p>Built with Lean 4, Mathlib and <a href="https://lemmata.iol.berlin/frank-wolfe-core/">Lemmata</a>. Initial formalization and notes developed with OpenAI Codex. <a href="https://github.com/eladhazan/LeanOCO/blob/main/docs/Index.md">Proof guide and credits</a></p>
-  </footer>
+<body>
+  <p><a href="/LeanRegret/#oco">Explore the LeanRegret proofs for <em>Introduction to Online Convex Optimization</em>.</a></p>
 </body>
 </html>
