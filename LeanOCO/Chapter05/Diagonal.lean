@@ -2,6 +2,7 @@ module
 
 public import LeanOCO.Basic
 public import Mathlib.Analysis.Real.Sqrt
+public import LeanOptimization.Adaptive.AdaGrad
 
 /-!
 # Algorithm 19 and diagonal AdaGrad
@@ -50,6 +51,11 @@ structure IsDiagRun (K : Set (ι → ℝ)) (η : ℝ) (T : ℕ) (x g : ℕ → �
 
 variable {K : Set (ι → ℝ)} {η D : ℝ} {T : ℕ} {x g : ℕ → ι → ℝ} {u : ι → ℝ}
   {f : ℕ → (ι → ℝ) → ℝ}
+
+/-- The shared diagonal run accepts any minimizing projection. -/
+theorem IsDiagRun.adaptive (run : IsDiagRun K η T x g) :
+    LeanOptimization.Adaptive.IsDiagRun K η T x g :=
+  ⟨run.mem, run.project⟩
 
 omit [Fintype ι] in
 theorem diagScale_nonneg (g : ℕ → ι → ℝ) (t : ℕ) (i : ι) : 0 ≤ diagScale g t i :=
@@ -161,15 +167,9 @@ noncomputable def diagEnergy (g : ℕ → ι → ℝ) (t : ℕ) : ℝ :=
 
 theorem diagEnergy_le (g : ℕ → ι → ℝ) (t : ℕ) :
     diagEnergy g t ≤ 2 * (diagTrace g (t + 1) - diagTrace g t) := by
-  unfold diagTrace
-  rw [← sum_sub_distrib, mul_sum]
-  apply sum_le_sum
-  intro i _
-  rcases (diagScale_nonneg g (t+1) i).eq_or_lt with h | h
-  · rw [← h, div_zero]
-    linarith only [h, diagScale_le_succ g t i]
-  · apply (div_le_iff₀ h).mpr
-    linarith only [diagScale_succ_sq g t i, sq_nonneg (diagScale g (t+1) i - diagScale g t i)]
+  have h := LeanOptimization.Adaptive.diag_energy g t
+  simp only [dotProduct, LeanOptimization.Adaptive.diagDirection, ← mul_div_assoc, ← sq] at h
+  exact h
 
 theorem diagEnergy_sum_le (g : ℕ → ι → ℝ) (T : ℕ) :
     ∑ t ∈ range T, diagEnergy g t ≤ 2 * diagTrace g T := by
@@ -231,53 +231,39 @@ theorem IsDiagRun.regret_le_drift (run : IsDiagRun K η T x g) (hK : Convex ℝ 
     (hsub : ∀ t < T, f t (x t) + ∑ i, g t i * (u i - x t i) ≤ f t u) :
     ∑ t ∈ range T, (f t (x t) - f t u) ≤
       η * diagTrace g T + (∑ t ∈ range T, diagDrift g x u t) / (2 * η) := by
-  let P := fun t => diagDistSq (diagScale g t) (x t) u
-  have hstep (t : ℕ) (ht : t < T) :
-      2 * η * (f t (x t) - f t u) ≤
-        P t - P (t+1) + (η ^ 2 * diagEnergy g t + diagDrift g x u t) := by
-    refine le_trans (mul_le_mul_of_nonneg_left ?_ (by positivity)) (run.one_step hK hu ht)
-    have h := hsub t ht
-    simp only [mul_sub, sum_sub_distrib] at h ⊢
-    linarith only [h]
-  have hs := sum_le_sum (s := range T) fun t ht => hstep t (mem_range.mp ht)
-  rw [← mul_sum, sum_add_distrib, sum_range_sub' P, sum_add_distrib, ← mul_sum] at hs
-  have h0 : P 0 = 0 := by simp [P, diagDistSq]
-  have hn : 0 ≤ P T := sum_nonneg fun i _ => mul_nonneg (diagScale_nonneg _ _ _) (sq_nonneg _)
-  have he := mul_le_mul_of_nonneg_left (diagEnergy_sum_le g T) (sq_nonneg η)
-  apply le_of_mul_le_mul_left _ (show (0 : ℝ) < 2 * η by positivity)
-  rw [mul_add, mul_div_cancel₀ _ (by positivity : 2 * η ≠ 0)]
-  linarith only [hs, h0, hn, he]
+  classical
+  have h := run.adaptive.toMetricRun.regret_le_drift (fun t _ => by
+    rw [Matrix.trace_diagonal, Matrix.trace_diagonal]
+    exact LeanOptimization.Adaptive.diag_energy g t) hK hη hu (f := f) hsub
+  have symm (a : ι → ℝ) (t : ℕ) :
+      LeanOptimization.Adaptive.diagDistSq a u (x t) = diagDistSq a (x t) u := by
+    exact sum_congr rfl fun i _ => congrArg (a i * ·) (sub_sq_comm _ _)
+  simp only [Matrix.trace_diagonal, LeanOptimization.Adaptive.drift,
+    LeanOptimization.Adaptive.diagonal_energy, symm] at h
+  exact h
 
 /-- Diagonal AdaGrad with an arbitrary positive learning rate. -/
 theorem IsDiagRun.regret_le (run : IsDiagRun K η T x g) (hK : Convex ℝ K) (hη : 0 < η)
     (hd : ∀ a ∈ K, ∀ b ∈ K, ∀ i, |a i - b i| ≤ D) (hu : u ∈ K)
     (hsub : ∀ t < T, f t (x t) + ∑ i, g t i * (u i - x t i) ≤ f t u) :
     ∑ t ∈ range T, (f t (x t) - f t u) ≤
-      (η + D ^ 2 / (2 * η)) * diagTrace g T := by
-  refine (run.regret_le_drift hK hη hu hsub).trans ?_
-  rw [add_mul, div_mul_eq_mul_div]
-  exact add_le_add le_rfl (div_le_div_of_nonneg_right (run.drift_le hd hu) (by positivity))
+      (η + D ^ 2 / (2 * η)) * diagTrace g T :=
+  run.adaptive.regret_le hK hη hd hu hsub
 
 /-- The diagonal bound of Theorem 5.12 with the learning rate in its proof. -/
 theorem IsDiagRun.regret_le_tuned (run : IsDiagRun K (D / Real.sqrt 2) T x g)
     (hK : Convex ℝ K) (hD : 0 < D)
     (hd : ∀ a ∈ K, ∀ b ∈ K, ∀ i, |a i - b i| ≤ D) (hu : u ∈ K)
     (hsub : ∀ t < T, f t (x t) + ∑ i, g t i * (u i - x t i) ≤ f t u) :
-    ∑ t ∈ range T, (f t (x t) - f t u) ≤ Real.sqrt 2 * D * diagTrace g T := by
-  refine (run.regret_le hK (by positivity) hd hu hsub).trans_eq ?_
-  congr 1
-  field_simp
-  nlinarith only [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+    ∑ t ∈ range T, (f t (x t) - f t u) ≤ Real.sqrt 2 * D * diagTrace g T :=
+  run.adaptive.regret_le_tuned hK hD hd hu hsub
 
 /-- A valid coefficient at the learning rate in the statement of Theorem 5.12. -/
 theorem IsDiagRun.regret_le_diameter (run : IsDiagRun K D T x g)
     (hK : Convex ℝ K) (hD : 0 < D)
     (hd : ∀ a ∈ K, ∀ b ∈ K, ∀ i, |a i - b i| ≤ D) (hu : u ∈ K)
     (hsub : ∀ t < T, f t (x t) + ∑ i, g t i * (u i - x t i) ≤ f t u) :
-    ∑ t ∈ range T, (f t (x t) - f t u) ≤ 3 / 2 * D * diagTrace g T := by
-  refine (run.regret_le hK hD hd hu hsub).trans_eq ?_
-  congr 1
-  field_simp
-  ring
+    ∑ t ∈ range T, (f t (x t) - f t u) ≤ 3 / 2 * D * diagTrace g T :=
+  run.adaptive.regret_le_diameter hK hD hd hu hsub
 
 end LeanOCO.Chapter05

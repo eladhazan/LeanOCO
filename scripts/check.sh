@@ -5,10 +5,12 @@ cd "$(dirname "$0")/.."
 
 # Fetch the transitive Mathlib cache for the book and for the imported
 # Lemmata modules. Lake builds Lemmata itself from source.
+lake env true
 roots=()
 while IFS= read -r mod; do
   roots+=("$mod")
-done < <(awk '/^(public )?import Mathlib[.]/ {print $NF}' LeanOCO/*.lean LeanOCO/Chapter*/*.lean | sort -u)
+done < <(awk '/^(public )?import Mathlib[.]/ {print $NF}' LeanOCO/*.lean LeanOCO/Chapter*/*.lean \
+  .lake/packages/LeanOptimization/LeanOptimization/*/*.lean | sort -u)
 lake exe cache get "${roots[@]}" \
   Mathlib.Analysis.Calculus.Deriv.Comp \
   Mathlib.Analysis.Calculus.Deriv.MeanValue \

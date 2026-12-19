@@ -34,20 +34,25 @@ variable {K : Set (ι → ℝ)} {η D : ℝ} {T : ℕ} {x g v : ℕ → ι → �
 variable {S : ℕ → Matrix ι ι ℝ} {u : ι → ℝ} {f : ℕ → (ι → ℝ) → ℝ}
 
 omit [DecidableEq ι] in
+/-- Keep the chosen solve and projection even when the root is singular. -/
+theorem IsFullRun.adaptive (run : IsFullRun K η T x g S v) :
+    LeanOptimization.Adaptive.IsFullRun K η T x g S v :=
+  ⟨run.start, run.psd, run.square, run.solve, fun t ht =>
+    ⟨(run.project t ht).mem, (run.project t ht).minimizes⟩⟩
+
+omit [DecidableEq ι] in
 theorem IsFullRun.mem (run : IsFullRun K η T x g S v) : ∀ t ≤ T, x t ∈ K
   | 0, _ => run.start
   | t+1, ht => (run.project t ht).mem
 
 omit [DecidableEq ι] in
-theorem IsFullRun.initial (run : IsFullRun K η T x g S v) : S 0 = 0 := by
-  apply trace_conjTranspose_mul_self_eq_zero_iff.mp
-  rw [(run.psd 0 (Nat.zero_le T)).1.eq, run.square 0 (Nat.zero_le T)]
-  simp
+theorem IsFullRun.initial (run : IsFullRun K η T x g S v) : S 0 = 0 :=
+  run.adaptive.initial
 
 omit [DecidableEq ι] in
 theorem IsFullRun.update (run : IsFullRun K η T x g S v) (t : ℕ) (ht : t < T) :
-    S (t+1) * S (t+1) = S t * S t + vecMulVec (g t) (g t) := by
-  rw [run.square (t+1) ht, run.square t ht.le, sum_range_succ]
+    S (t+1) * S (t+1) = S t * S t + vecMulVec (g t) (g t) :=
+  run.adaptive.update t ht
 
 omit [DecidableEq ι] in
 theorem full_metric_exists (g : ℕ → ι → ℝ) (t : ℕ) :
@@ -106,10 +111,8 @@ theorem IsFullRun.energy_le (run : IsFullRun K η T x g S v) (t : ℕ) (ht : t <
   linarith only [hc, he]
 
 theorem IsFullRun.energy_sum_le (run : IsFullRun K η T x g S v) :
-    (∑ t ∈ range T, g t ⬝ᵥ v t) ≤ 2 * (S T).trace := by
-  have h := sum_le_sum (s := range T) fun t ht => run.energy_le t (mem_range.mp ht)
-  rw [← mul_sum, sum_range_sub (fun t => (S t).trace), run.initial, trace_zero, sub_zero] at h
-  exact h
+    (∑ t ∈ range T, g t ⬝ᵥ v t) ≤ 2 * (S T).trace :=
+  run.adaptive.toMetricRun.energy_sum_le run.energy_le
 
 /-- Variation of the squared distance at the current play when the
 metric is updated. -/
@@ -130,26 +133,8 @@ theorem IsFullRun.regret_le_drift (run : IsFullRun K η T x g S v)
     (hK : Convex ℝ K) (hη : 0 < η) (hu : u ∈ K)
     (hsub : ∀ t < T, f t (x t) + g t ⬝ᵥ (u - x t) ≤ f t u) :
     ∑ t ∈ range T, (f t (x t) - f t u) ≤
-      η * (S T).trace + (∑ t ∈ range T, fullDrift S x u t) / (2 * η) := by
-  let V := fun t => energy (S t) (x t - u)
-  have hstep (t : ℕ) (ht : t < T) :
-      2 * η * (f t (x t) - f t u) ≤
-        V t - V (t+1) + (η ^ 2 * (g t ⬝ᵥ v t) + fullDrift S x u t) := by
-    have hp := IsWeightedProjection.step (run.psd (t+1) ht) hK hu
-      (run.solve t ht) (run.project t ht)
-    have h := hsub t ht
-    rw [← neg_sub (x t) u, dotProduct_neg] at h
-    have hle : f t (x t) - f t u ≤ g t ⬝ᵥ (x t - u) := by linarith only [h]
-    unfold V fullDrift
-    linarith only [hp, mul_le_mul_of_nonneg_left hle (show 0 ≤ 2 * η by positivity)]
-  have hs := sum_le_sum (s := range T) fun t ht => hstep t (mem_range.mp ht)
-  rw [← mul_sum, sum_add_distrib, sum_range_sub' V, sum_add_distrib, ← mul_sum] at hs
-  have h0 : V 0 = 0 := by simp [V, run.initial, energy]
-  have ht : 0 ≤ V T := energy_nonneg (run.psd T le_rfl) _
-  have he := mul_le_mul_of_nonneg_left run.energy_sum_le (sq_nonneg η)
-  apply le_of_mul_le_mul_left _ (show (0 : ℝ) < 2 * η by positivity)
-  rw [mul_add, mul_div_cancel₀ _ (by positivity : 2 * η ≠ 0)]
-  linarith only [hs, h0, ht, he]
+      η * (S T).trace + (∑ t ∈ range T, fullDrift S x u t) / (2 * η) :=
+  run.adaptive.toMetricRun.regret_le_drift run.energy_le hK hη hu hsub
 
 /-- The full-matrix regret bound at any positive learning rate. -/
 theorem IsFullRun.regret_le (run : IsFullRun K η T x g S v) (hK : Convex ℝ K)
@@ -168,9 +153,7 @@ theorem IsFullRun.regret_le_tuned (run : IsFullRun K (D / Real.sqrt 2) T x g S v
     (hsub : ∀ t < T, f t (x t) + g t ⬝ᵥ (u - x t) ≤ f t u) :
     ∑ t ∈ range T, (f t (x t) - f t u) ≤ Real.sqrt 2 * D * (S T).trace := by
   refine (run.regret_le hK (by positivity) hd hu hsub).trans_eq ?_
-  congr 1
-  field_simp
-  nlinarith only [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+  rw [LeanOptimization.Adaptive.tuned_coefficient hD]
 
 /-- Theorem 5.12 expressed using the attainable optimum over all fixed
 positive semidefinite metrics of trace at most one. -/
@@ -190,8 +173,6 @@ theorem IsFullRun.regret_le_diameter (run : IsFullRun K D T x g S v)
     (hsub : ∀ t < T, f t (x t) + g t ⬝ᵥ (u - x t) ≤ f t u) :
     ∑ t ∈ range T, (f t (x t) - f t u) ≤ 3 / 2 * D * (S T).trace := by
   refine (run.regret_le hK hD hd hu hsub).trans_eq ?_
-  congr 1
-  field_simp
-  ring
+  rw [LeanOptimization.Adaptive.diameter_coefficient hD]
 
 end LeanOCO.Chapter05

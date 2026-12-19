@@ -1,6 +1,7 @@
 module
 
 public import LeanOCO.Chapter05.Diagonal
+public import LeanOptimization.Adaptive.Benchmark
 
 /-!
 # The optimal fixed diagonal metric for AdaGrad
@@ -45,15 +46,8 @@ theorem diagOptTrace_nonneg (a : ι → ℝ) : 0 ≤ diagOptTrace a :=
   sum_nonneg fun _ _ => Real.sqrt_nonneg _
 
 theorem diagOptWeights_feasible (a : ι → ℝ) :
-    DiagCovers a (diagOptWeights a) ∧ ∑ i, diagOptWeights a i ≤ 1 := by
-  refine ⟨⟨fun i => div_nonneg (Real.sqrt_nonneg _) (diagOptTrace_nonneg a), ?_⟩, ?_⟩
-  · intro i hi
-    have hr := Real.sqrt_pos.mpr hi
-    exact div_pos hr (lt_of_lt_of_le hr
-      (single_le_sum (f := fun j => Real.sqrt (a j)) (fun _ _ => Real.sqrt_nonneg _) (mem_univ i)))
-  · unfold diagOptWeights
-    rw [← sum_div]
-    exact div_self_le_one _
+    DiagCovers a (diagOptWeights a) ∧ ∑ i, diagOptWeights a i ≤ 1 :=
+  LeanOptimization.Adaptive.diagOptWeights_feasible a
 
 /-- Completing a square with a common scalar k gives both minimizations. -/
 theorem diagOpt_lower (ha : ∀ i, 0 ≤ a i) (hh : DiagCovers a h) (k : ℝ) :
@@ -78,14 +72,8 @@ private theorem div_sqrt_eq_sqrt {z : ℝ} (hz : 0 ≤ z) : z / Real.sqrt z = Re
   rw [div_eq_iff (Real.sqrt_pos.mpr hz).ne', ← pow_two, Real.sq_sqrt hz.le]
 
 theorem diagOptWeights_cost (ha : ∀ i, 0 ≤ a i) :
-    diagDualCost a (diagOptWeights a) = diagOptTrace a ^ 2 := by
-  calc
-    _ = ∑ i, Real.sqrt (a i) * diagOptTrace a := by
-      apply sum_congr rfl
-      intro i _
-      unfold diagOptWeights
-      rw [div_div_eq_mul_div, mul_div_right_comm, div_sqrt_eq_sqrt (ha i)]
-    _ = _ := by rw [← sum_mul, pow_two]; rfl
+    diagDualCost a (diagOptWeights a) = diagOptTrace a ^ 2 :=
+  LeanOptimization.Adaptive.diagOptWeights_cost ha
 
 /-- Proposition 5.16, trace-constrained diagonal problem. -/
 theorem diagOptWeights_min (ha : ∀ i, 0 ≤ a i) :
@@ -133,8 +121,9 @@ noncomputable def diagFixedMinimum (g : ℕ → ι → ℝ) (T : ℕ) : ℝ :=
 variable (g : ℕ → ι → ℝ) (T : ℕ)
 
 omit [Fintype ι] in
-theorem diagCumulative_nonneg (i : ι) : 0 ≤ diagCumulative g T i :=
-  sum_nonneg fun _ _ => sq_nonneg _
+theorem diagCumulative_nonneg (i : ι) : 0 ≤ diagCumulative g T i := by
+  rw [diagCumulative]
+  exact sum_nonneg fun _ _ => sq_nonneg _
 
 omit [Fintype ι] in
 /-- The diagonal range condition can be checked on individual gradients. -/
@@ -210,9 +199,8 @@ theorem diagCovers_iff_bounded (hn : ∀ i, 0 ≤ h i) :
     linarith only [hbad]
 
 theorem diagFixedCost_eq (h : ι → ℝ) :
-    diagFixedCost g T h = diagDualCost (diagCumulative g T) h := by
-  simp only [diagFixedCost, diagDualCost, diagCumulative, sum_div]
-  rw [sum_comm]
+    diagFixedCost g T h = diagDualCost (diagCumulative g T) h :=
+  LeanOptimization.Adaptive.diagFixedCost_eq g T h
 
 /-- Line 5 of Algorithm 19 and Lemma 5.14 for the diagonal update. -/
 theorem diagScale_optimal :
@@ -225,16 +213,8 @@ theorem diagScale_optimal :
 
 /-- Lemma 5.11, with attainment at the normalized diagonal square root. -/
 theorem diagFixedCost_least :
-    IsLeast (diagFixedCost g T '' diagComparators g T) (diagTrace g T ^ 2) := by
-  have ha := diagCumulative_nonneg g T
-  refine ⟨⟨diagOptWeights (diagCumulative g T), diagOptWeights_feasible _, ?_⟩, ?_⟩
-  · rw [diagFixedCost_eq, diagOptWeights_cost ha]
-    rfl
-  · rintro _ ⟨h, hh, rfl⟩
-    rw [diagFixedCost_eq]
-    change diagOptTrace (diagCumulative g T) ^ 2 ≤ _
-    rw [← diagOptWeights_cost ha]
-    exact diagOptWeights_min ha hh
+    IsLeast (diagFixedCost g T '' diagComparators g T) (diagTrace g T ^ 2) :=
+  LeanOptimization.Adaptive.diagFixedCost_least g T
 
 /-- Corollary 5.17, including the case of zero total energy. -/
 theorem sqrt_diagFixedMinimum :

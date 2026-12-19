@@ -3,6 +3,7 @@ module
 public import LeanOCO.Basic
 public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Algebra.Order.Star.Real
+public import LeanOptimization.Adaptive.Benchmark
 
 /-!
 # AdaGrad's optimal fixed full metric
@@ -194,10 +195,9 @@ def fullDualCosts (g : ℕ → ι → ℝ) (T : ℕ) : Set ℝ :=
 is attained even if S has a null space. -/
 theorem full_cost_minimum (hs : S.PosSemidef)
     (hsq : S * S = ∑ t ∈ range T, vecMulVec (g t) (g t)) :
-    IsLeast (fullDualCosts g T) (S.trace ^ 2) := by
-  refine ⟨⟨(S.trace)⁻¹ • S, full_opt_attained hs hsq⟩, ?_⟩
-  rintro _ ⟨_, hh, htr, _, hv, rfl⟩
-  exact full_opt_trace hs hsq hh hv htr
+    IsLeast (fullDualCosts g T) (S.trace ^ 2) :=
+  ⟨⟨(S.trace)⁻¹ • S, full_opt_attained hs hsq⟩,
+    (LeanOptimization.Adaptive.full_cost_minimum hs hsq).2⟩
 
 /-- The square-root formulation of Lemma 5.11. -/
 theorem full_trace_eq_sqrt_min (hs : S.PosSemidef)

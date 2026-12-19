@@ -1,7 +1,7 @@
 module
 
 public import LeanOCO.Chapter03.OGD
-public import Mathlib.Analysis.Convex.Jensen
+public import LeanOptimization.FirstOrder.Averaging
 
 /-!
 # Weighted averaging for strongly convex losses
@@ -33,14 +33,9 @@ noncomputable def weightedAverage (T : ℕ) (x : ℕ → E) : E :=
   ∑ t ∈ range T, averagingWeight T t • x t
 
 theorem averagingWeight_sum (hT : 0 < T) : ∑ t ∈ range T, averagingWeight T t = 1 := by
-  have hsum (n : ℕ) : ∑ t ∈ range n, 2 * ((t : ℝ) + 1) = (n : ℝ) * (n + 1) := by
-    induction n with
-    | zero => simp
-    | succ n ih =>
-      rw [sum_range_succ, ih, Nat.cast_succ]
-      ring
   unfold averagingWeight
-  rw [← sum_div, hsum, div_self (by positivity)]
+  rw [← sum_div, ← mul_sum, LeanOptimization.linearWeightSum]
+  field_simp
 
 theorem weightedAverage_mem (hK : Convex ℝ K) (hT : 0 < T) (hx : ∀ t < T, x t ∈ K) :
     weightedAverage T x ∈ K :=
@@ -54,29 +49,29 @@ theorem weighted_descent_sum (run : IsOGDRun K T (averagingRate α) x g)
     (hsub : ∀ t < T, f (x t) + inner ℝ (g t) (u - x t) + α / 2 * ‖u - x t‖ ^ 2 ≤ f u) :
     (∑ t ∈ range T, ((t : ℝ) + 1) * (f (x t) - f u)) +
       α / 4 * T * (T + 1) * ‖x T - u‖ ^ 2 ≤ T * (G ^ 2 / α) := by
-  let p := fun t : ℕ => α / 4 * t * (t + 1) * ‖x t - u‖ ^ 2
-  have hstep (t : ℕ) (ht : t < T) :
-      ((t : ℝ) + 1) * (f (x t) - f u) ≤ p t - p (t + 1) + G ^ 2 / α := by
-    have hη : 0 < averagingRate α t := by unfold averagingRate; positivity
-    have hw : averagingRate α t * (α * ((t : ℝ) + 2) / 2) = 1 := by
-      unfold averagingRate
-      field_simp
-    have hi := run.two_inner_le hK hu ht (hg t ht) hη hw
-    have hs := hsub t ht
-    rw [norm_sub_rev, ← neg_sub (x t) u, inner_neg_right] at hs
-    have hw' : 0 ≤ (t : ℝ) + 1 := by positivity
-    have hcost : ((t : ℝ) + 1) * (averagingRate α t * G ^ 2) ≤ 2 * (G ^ 2 / α) := by
-      unfold averagingRate
-      field_simp
-      linarith only [sq_nonneg G]
-    simp only [p, Nat.cast_succ]
-    linarith only [hcost, mul_le_mul_of_nonneg_left hi hw', mul_le_mul_of_nonneg_left hs hw']
-  have ht := sum_le_sum (s := range T) (fun t ht => hstep t (mem_range.mp ht))
-  rw [sum_add_distrib, sum_range_sub', sum_const, card_range, nsmul_eq_mul] at ht
-  have h0 : p 0 = 0 := by simp [p]
-  rw [h0] at ht
-  change _ + p T ≤ _
-  linarith only [ht]
+  let p (t : ℕ) := α / 4 * t * (t + 1)
+  refine (run.projected.weighted (p := p) (μ := fun _ => α) hK hu
+    (fun _ _ => by positivity) (fun _ _ => by unfold p; positivity) ?_
+    (fun t ht => LeanOptimization.gap_of_support (hsub t ht))).trans ?_
+  · intro t _
+    simp only [averagingRate, p, Nat.cast_succ, add_assoc, one_add_one_eq_two]
+    field_simp
+    norm_num
+  · have hp0 : p 0 = 0 := by simp [p]
+    rw [hp0, zero_mul, zero_add]
+    calc
+      _ ≤ ∑ _t ∈ range T, G ^ 2 / α := by
+        refine sum_le_sum fun t ht => ?_
+        have he : p (t + 1) - p t - ((t : ℝ) + 1) * α / 2 = 0 := by
+          simp only [p, Nat.cast_succ]
+          ring
+        rw [he, zero_mul, zero_add]
+        unfold averagingRate
+        field_simp
+        have hg2 := pow_le_pow_left₀ (norm_nonneg _) (hg t (mem_range.mp ht)) 2
+        linarith only [sq_nonneg G, mul_le_mul_of_nonneg_left hg2
+          (show 0 ≤ (t : ℝ) + 1 by positivity)]
+      _ = _ := by rw [sum_const, card_range, nsmul_eq_mul]
 
 /-- Theorem 2.10, specialized to any feasible comparator. No smoothness
 or diameter bound is required. -/
@@ -85,22 +80,15 @@ theorem weighted_descent_bound (run : IsOGDRun K T (averagingRate α) x g)
     (hu : u ∈ K)
     (hsub : ∀ t < T, f (x t) + inner ℝ (g t) (u - x t) + α / 2 * ‖u - x t‖ ^ 2 ≤ f u) :
     f (weightedAverage T x) - f u ≤ 2 * G ^ 2 / (α * (T + 1)) := by
-  have hj := hf.map_sum_le (p := x) (w := averagingWeight T)
-    (fun _ _ => by unfold averagingWeight; positivity) (averagingWeight_sum hT)
-    (fun t ht => run.mem t (mem_range.mp ht).le)
-  simp only [smul_eq_mul] at hj
-  have hs := weighted_descent_sum run hf.1 hα hg hu hsub
-  have hs' := (le_add_of_nonneg_right (by positivity)).trans hs
+  have heq : LeanOptimization.linearAverage T x = weightedAverage T x :=
+    LeanOptimization.linearAverage_eq_sum T x
+  rw [← heq]
+  apply run.projected.linearAverage_bound hf hα hT hu
+    (fun t ht => LeanOptimization.gap_of_support (hsub t ht))
   calc
-    _ ≤ ∑ t ∈ range T, averagingWeight T t * (f (x t) - f u) := by
-      simp only [mul_sub, sum_sub_distrib, ← sum_mul, averagingWeight_sum hT, one_mul]
-      exact sub_le_sub hj le_rfl
-    _ = (2 * ∑ t ∈ range T, ((t : ℝ) + 1) * (f (x t) - f u)) / ((T : ℝ) * (T + 1)) := by
-      rw [mul_sum, sum_div]
-      exact sum_congr rfl fun _ _ => by unfold averagingWeight; ring
-    _ ≤ (2 * (T * (G ^ 2 / α))) / ((T : ℝ) * (T + 1)) :=
-      div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hs' (by norm_num)) (by positivity)
-    _ = _ := by field_simp
+    _ ≤ ∑ _t ∈ range T, G ^ 2 := sum_le_sum fun t ht =>
+      pow_le_pow_left₀ (norm_nonneg _) (hg t (mem_range.mp ht)) 2
+    _ = _ := by rw [sum_const, card_range, nsmul_eq_mul]
 
 /-- Algorithm 4 followed by the weighted output in Theorem 2.10. -/
 noncomputable def weightedGD [CompleteSpace E] {x₀ : E} (h₀ : x₀ ∈ K) (hcl : IsClosed K)

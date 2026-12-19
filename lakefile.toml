@@ -18,3 +18,8 @@ name = "lemmata"
 git = "https://github.com/ZIB-IOL/lemmata.git"
 rev = "f6a79862b77d3a62cd086e99bfae23c05e3fbed8"
 subDir = "lean"
+
+[[require]]
+name = "LeanOptimization"
+git = "https://github.com/eladhazan/LeanOptimization.git"
+rev = "00a0c420af4e06fca9ccf431fc93301a204ef459"

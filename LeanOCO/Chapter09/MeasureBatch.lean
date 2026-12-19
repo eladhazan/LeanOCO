@@ -1,5 +1,6 @@
 module
 
+public import LeanOptimization.Reductions.Bounded
 public import LeanOCO.Chapter09.MeasureAzuma
 public import LeanOCO.Chapter03.SGD
 
@@ -68,27 +69,25 @@ theorem SamplingGap.partialSums (h : SamplingGap μ F g) :
     rw [eq]
     exact h.centered n
 
-/-- Apply the two one-sided bounds at the same threshold. -/
+omit [IsProbabilityMeasure μ] in
+private theorem SamplingGap.noise (h : SamplingGap μ F g) :
+    LeanOptimization.OnlineToBatch.BoundedNoise μ F T g :=
+  ⟨fun t _ => h.observed t, fun t _ => h.integrable t,
+    fun t _ => h.centered t, fun t _ => h.bounded t⟩
+
+/-- The shared weighted inequality for the difference of two possibly
+dependent gaps gives the book's bound for unit weights. -/
 theorem two_gap_tail {d : ℕ → Ω → ℝ} (h : SamplingGap μ F g) (hd : SamplingGap μ F d)
     (hT : 0 < T) {a : ℝ} (ha : 0 ≤ a) :
     μ.real {ω | T * a < (∑ i ∈ range T, g i ω) - ∑ i ∈ range T, d i ω} ≤
       2 * exp (-(T * a^2 / 8)) := by
-  have hc : 0 ≤ T * a / 2 := by positivity
-  have hu := martingale_upper h.partialSums (fun t _ => by
-    simpa only [sum_range_succ, add_sub_cancel_left] using h.bounded t) hT hc
-  have hl := martingale_upper hd.partialSums.neg (fun t _ => by
-    filter_upwards [hd.bounded t] with ω hw
-    change |-(∑ i ∈ range (t + 1), d i ω) - -(∑ i ∈ range t, d i ω)| ≤ 1
-    rw [neg_sub_neg, abs_sub_comm, sum_range_succ, add_sub_cancel_left]
-    exact hw) hT hc
-  have he : (T * a / 2)^2 / (2 * T) = T * a^2 / 8 := by field_simp; ring
-  rw [two_mul, ← he]
-  refine le_trans (measureReal_mono ?_) ((measureReal_union_le _ _).trans (add_le_add hu hl))
-  intro ω hω
-  simp only [Set.mem_ofPred, Set.mem_union, Pi.neg_apply, range_zero, sum_empty,
-    sub_zero, neg_zero] at hω ⊢
-  by_contra! hcon
-  linarith
+  have hb := (h.noise (T := T)).two_gap_tail (hd.noise) (fun _ => 1)
+    (mul_nonneg (Nat.cast_nonneg T) ha)
+  simp only [one_mul, one_pow, sum_sub_distrib, sum_const, card_range,
+    nsmul_eq_mul, mul_one] at hb
+  refine hb.trans ?_
+  rw [show -((T : ℝ)*a)^2 / (8*T) = -(T*a^2/8) by field_simp]
+  linarith only [exp_pos (-(T*a^2/8))]
 
 /-- Theorem 9.5 for general sample spaces. The losses along the run and
 at the comparator have the respective population risks as conditional
@@ -103,20 +102,22 @@ theorem measure_online_to_batch {E : Type*} [NormedAddCommGroup E] [InnerProduct
     μ.real {ω | L u + R/T + √(8 * log (2/δ) / T) <
       L (Chapter03.sgdAverage T (x ω))} ≤ δ := by
   have hpos : (0 : ℝ) < T := by exact_mod_cast hT
+  have hw : 0 < ∑ _t ∈ range T, (1 : ℝ) := by simpa using hT
   have hl := log_nonneg (show 1 ≤ 2/δ from (le_div_iff₀ hd).2 (by linarith))
-  refine le_trans (measureReal_mono ?_) ((two_gap_tail hx hu hT
-    (sqrt_nonneg (8 * log (2/δ) / T))).trans_eq ?_)
-  · intro ω hω
-    have hj := Chapter03.jensen_gap hc hT (hm ω) u
-    have hh := mul_lt_mul_of_pos_left (show L u + R/T + √(8 * log (2/δ) / T) <
-      L (Chapter03.sgdAverage T (x ω)) from hω) hpos
-    rw [mul_add, mul_add, mul_div_cancel₀ _ hpos.ne'] at hh
-    have he := hr ω
-    simp only [Set.mem_ofPred, sum_sub_distrib] at hj he ⊢
-    linarith only [hh, hj, he]
-  · rw [sq_sqrt (by positivity), mul_div_cancel₀ _ hpos.ne',
-      mul_div_cancel_left₀ _ (by norm_num : (8 : ℝ) ≠ 0), exp_neg,
-      exp_log (by positivity), inv_div, mul_div_cancel₀ _ (by norm_num : (2 : ℝ) ≠ 0)]
+  have h := LeanOptimization.OnlineToBatch.bounded_confidence (u := u) (B := fun _ => R) (obs := obs)
+    (P := μ) (x := x) hc (fun _ _ => zero_le_one) hw (Filter.Eventually.of_forall hm)
+    hx.noise hu.noise (Filter.Eventually.of_forall fun ω => by simpa using hr ω) hd hd'
+  simp only [centerMass, one_pow, sum_const, card_range, nsmul_eq_mul, mul_one, one_smul] at h
+  have hb : √(8 * T * log (1/δ)) / T ≤ √(8 * log (2/δ) / T) := by
+    rw [div_le_iff₀ hpos, Real.sqrt_le_iff, mul_pow, sq_sqrt (by positivity)]
+    have hl' := log_le_log (show 0 < 1/δ by positivity)
+      (div_le_div_of_nonneg_right (by norm_num : (1 : ℝ) ≤ 2) hd.le)
+    refine ⟨by positivity, ?_⟩
+    field_simp
+    exact hl'
+  refine le_trans (measureReal_mono ?_) h
+  intro ω hω
+  exact lt_of_le_of_lt (add_le_add le_rfl hb) hω
 
 /-- The accuracy form of Theorem 9.5. Both the regret and the sampling
 term are at most half the allowed error. -/

@@ -1,7 +1,7 @@
 module
 
 public import LeanOCO.Chapter03.OGD
-public import Mathlib.Analysis.Convex.Jensen
+public import LeanOptimization.FirstOrder.Uniform
 
 /-!
 # Stochastic gradient descent on a finite sample space
@@ -32,15 +32,9 @@ noncomputable def sgd (proj : E → E) (x₀ : E) (η : ℕ → ℝ)
     (oracle : ℕ → E → E) (T : ℕ) : E :=
   sgdAverage T (ogd proj x₀ η oracle)
 
-private theorem uniform_sum (hT : 0 < T) :
-    (∑ _t ∈ range T, (T : ℝ)⁻¹) = 1 := by
-  rw [sum_const, card_range, nsmul_eq_mul, mul_inv_cancel₀ (by positivity)]
-
 theorem sgdAverage_mem {x : ℕ → E} (hK : Convex ℝ K)
     (hT : 0 < T) (hx : ∀ t < T, x t ∈ K) : sgdAverage T x ∈ K := by
-  rw [sgdAverage, smul_sum]
-  exact hK.sum_mem (fun _ _ => by positivity) (uniform_sum hT)
-    (fun t ht => hx t (mem_range.mp ht))
+  exact LeanOptimization.uniformAverage_mem hK hT hx
 
 /-- The output of Algorithm 9 is feasible for every realized oracle. -/
 theorem sgd_mem {proj : E → E} (hp : ∀ y, LeanOCO.Chapter02.IsProjection K y (proj y))
@@ -51,13 +45,7 @@ theorem sgd_mem {proj : E → E} (hp : ∀ y, LeanOCO.Chapter02.IsProjection K y
 theorem jensen_gap {x : ℕ → E} (hf : ConvexOn ℝ K f)
     (hT : 0 < T) (hx : ∀ t < T, x t ∈ K) (z : E) :
     T * (f (sgdAverage T x) - f z) ≤ ∑ t ∈ range T, (f (x t) - f z) := by
-  have hj := hf.map_sum_le (p := x) (w := fun _ : ℕ => (T : ℝ)⁻¹)
-    (fun _ _ => by positivity) (uniform_sum hT) (fun t ht => hx t (mem_range.mp ht))
-  simp only [← smul_sum, smul_eq_mul, ← mul_sum] at hj
-  rw [sgdAverage, mul_sub, sum_sub_distrib, sum_const, card_range, nsmul_eq_mul]
-  have hh := mul_le_mul_of_nonneg_left hj (show 0 ≤ (T : ℝ) by positivity)
-  rw [← mul_assoc, mul_inv_cancel₀ (by positivity), one_mul] at hh
-  exact sub_le_sub hh le_rfl
+  exact LeanOptimization.uniformAverage_gap hf hT hx z
 
 /-- Pathwise OGD for linearized losses, retaining every squared oracle norm. -/
 theorem IsOGDRun.linear_second_moment {x g : ℕ → E}
@@ -65,53 +53,20 @@ theorem IsOGDRun.linear_second_moment {x g : ℕ → E}
     (hD : 0 < D) (hG : 0 < G) (hd : ∀ a ∈ K, ∀ b ∈ K, ‖a - b‖ ≤ D) (hu : u ∈ K) :
     2 * (∑ t ∈ range T, inner ℝ (g t) (x t - u)) ≤
       D * G * Real.sqrt T + ∑ t ∈ range T, ogdRate D G t * ‖g t‖ ^ 2 := by
-  let p := fun t : ℕ => D * G * Real.sqrt t - G * Real.sqrt t / D * ‖x t - u‖ ^ 2
-  have hstep : ∀ t < T, 2 * inner ℝ (g t) (x t - u) ≤
-      p (t + 1) - p t + ogdRate D G t * ‖g t‖ ^ 2 := by
-    intro t ht
-    let a := Real.sqrt (t : ℝ)
-    let b := Real.sqrt ((t : ℝ) + 1)
-    have hb : 0 < b := by unfold b; positivity
-    have hab : a ≤ b := Real.sqrt_le_sqrt (le_add_of_nonneg_right zero_le_one)
-    have hη : 0 < ogdRate D G t := by unfold ogdRate; positivity
-    have hw : ogdRate D G t * (G * b / D) = 1 := by
-      change D / (G * b) * (G * b / D) = 1
-      field_simp
-    have hin := run.two_inner_le hK hu ht (le_refl ‖g t‖) hη hw
-    have hdiff : (G * b / D - G * a / D) * ‖x t - u‖ ^ 2 ≤ D * G * (b - a) := by
-      have hw' : G * a / D ≤ G * b / D := by gcongr
-      have hx := hd (x t) (run.mem t ht.le) u hu
-      calc
-        _ ≤ (G * b / D - G * a / D) * D ^ 2 :=
-          mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hx 2) (sub_nonneg.mpr hw')
-        _ = D * G * (b - a) := by field_simp
-    simp only [p, Nat.cast_succ]
-    unfold a b at hin hdiff
-    linarith only [hin, hdiff]
-  have hp0 : p 0 = 0 := by simp [p]
-  have hp : p T ≤ D * G * Real.sqrt T := sub_le_self _ (by positivity)
-  rw [mul_sum]
-  refine (sum_le_sum (s := range T) (fun t ht => hstep t (mem_range.mp ht))).trans ?_
-  rw [sum_add_distrib, sum_range_sub p, hp0, sub_zero]
-  exact add_le_add hp le_rfl
+  have h := run.projected.convex_observed hK hD hG hu
+    (fun t ht => hd _ (run.mem t ht.le) u hu)
+  simp only [div_mul_eq_mul_div, ← sum_div] at h
+  unfold ogdRate
+  unfold LeanOptimization.convexRate at h
+  linarith only [h]
 
 theorem sum_steps_le (hD : 0 < D) (hG : 0 < G) (T : ℕ) :
     (∑ t ∈ range T, ogdRate D G t * G ^ 2) ≤ 2 * D * G * Real.sqrt T := by
-  induction T with
-  | zero => simp
-  | succ t ih =>
-    rw [sum_range_succ, Nat.cast_succ]
-    have h : 0 ≤ (t : ℝ) := by positivity
-    have h' : 0 ≤ (t : ℝ) + 1 := by positivity
-    have hs : 1 / Real.sqrt ((t : ℝ) + 1) ≤
-        2 * (Real.sqrt ((t : ℝ) + 1) - Real.sqrt t) := by
-      apply (div_le_iff₀ (show 0 < Real.sqrt ((t : ℝ) + 1) by positivity)).2
-      linarith only [Real.sq_sqrt h, Real.sq_sqrt h',
-        sq_nonneg (Real.sqrt ((t : ℝ) + 1) - Real.sqrt t)]
-    have he : ogdRate D G t * G ^ 2 = D * G * (1 / Real.sqrt ((t : ℝ) + 1)) := by
-      unfold ogdRate
-      field_simp
-    linarith only [he, ih, mul_le_mul_of_nonneg_left hs (mul_pos hD hG).le]
+  have h := LeanOptimization.convex_budget hD hG T
+  simp only [div_mul_eq_mul_div, ← sum_div] at h
+  unfold ogdRate
+  unfold LeanOptimization.convexRate at h
+  linarith only [h]
 
 variable {Ω : Type*} [Fintype Ω] {p : Ω → ℝ} {x g : Ω → ℕ → E}
 

@@ -20,18 +20,22 @@ open Finset
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {K : Set E} {R : E → ℝ} {dR : E → E} {g x y : ℕ → E} {η : ℝ} {T : ℕ}
 
+private theorem lazy_iff :
+    IsLazyOMDRun K R dR g x y η T ↔ LeanOptimization.LazyRun K R dR g x y η T :=
+  ⟨fun r => ⟨r.positive, r.initial, r.step, r.mem, r.project⟩,
+   fun r => ⟨r.positive, r.initial, r.step, r.mem, r.project⟩⟩
+
+private theorem leader_iff :
+    IsRFTLRun K R g x η T ↔ LeanOptimization.LeaderRun K R g x η T :=
+  ⟨IsRFTLRun.leader, fun r => ⟨r.positive, r.mem, r.optimal⟩⟩
+
 /-- Lemma 5.5 for complete runs of Algorithms 13 and 14. This version only
 requires the dual updates to be attainable along the sequence at hand. -/
 theorem lazyOMDRun_iff_rftlRun (h0 : dR (y 0) = 0)
     (hstep : ∀ s < T, dR (y (s + 1)) = dR (y s) - η • g s) :
     IsLazyOMDRun K R dR g x y η T ↔ IsRFTLRun K R g x η T := by
-  constructor
-  · intro run
-    refine ⟨run.positive, run.mem, fun t ht => ?_⟩
-    exact (lazyOMD_iff_rftl (K := K) (R := R) h0 hstep ht (x t)).mp (run.project t ht)
-  · intro run
-    refine ⟨run.positive, h0, hstep, run.mem, fun t ht => ?_⟩
-    exact (lazyOMD_iff_rftl (K := K) (R := R) h0 hstep ht (x t)).mpr (run.optimal t ht)
+  rw [lazy_iff, leader_iff]
+  exact LeanOptimization.lazy_iff_leader h0 hstep
 
 theorem IsLazyOMDRun.toRFTL (run : IsLazyOMDRun K R dR g x y η T) :
     IsRFTLRun K R g x η T :=
@@ -41,18 +45,8 @@ theorem IsLazyOMDRun.toRFTL (run : IsLazyOMDRun K R dR g x y η T) :
 points. Only existence of preimages is needed, even for the initialization. -/
 theorem exists_lazyOMDRun_iff_rftlRun (hsurj : Function.Surjective dR) :
     (∃ y, IsLazyOMDRun K R dR g x y η T) ↔ IsRFTLRun K R g x η T := by
-  constructor
-  · rintro ⟨y, run⟩
-    exact run.toRFTL
-  · intro run
-    have hex : ∀ t : ℕ, ∃ z, dR z = -(η • ∑ s ∈ range t, g s) := fun _ => hsurj _
-    obtain ⟨y, hy⟩ := Classical.axiomOfChoice hex
-    have h0 : dR (y 0) = 0 := by simp [hy]
-    have hstep : ∀ s < T, dR (y (s + 1)) = dR (y s) - η • g s := by
-      intro s _
-      rw [hy, hy, sum_range_succ, smul_add]
-      abel
-    exact ⟨y, (lazyOMDRun_iff_rftlRun h0 hstep).mpr run⟩
+  simp only [lazy_iff, leader_iff]
+  exact LeanOptimization.exists_lazy_iff_leader fun _ _ => hsurj _
 
 variable {f : ℕ → E → ℝ} {u : E} {p q : ℕ → E → ℝ}
 

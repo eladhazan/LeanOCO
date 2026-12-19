@@ -1,6 +1,7 @@
 module
 
 public import LeanOCO.Basic
+public import LeanOptimization.Regularization.Leader
 
 /-!
 # Bregman projections and lazy mirror descent
@@ -27,9 +28,8 @@ noncomputable def bregman (R : E → ℝ) (dR : E → E) (x y : E) : ℝ :=
   simp [bregman]
 
 theorem bregman_nonneg {R : E → ℝ} {dR : E → E} {x y : E}
-    (hs : R y + inner ℝ (dR y) (x - y) ≤ R x) : 0 ≤ bregman R dR x y := by
-  unfold bregman
-  linarith only [hs]
+    (hs : R y + inner ℝ (dR y) (x - y) ≤ R x) : 0 ≤ bregman R dR x y :=
+  LeanOptimization.divergence_nonneg hs
 
 /-- The three-point identity in the proof of Theorem 5.6. -/
 theorem bregman_three_point (R : E → ℝ) (dR : E → E) (x y z : E) :
@@ -45,10 +45,8 @@ theorem bregman_add_swap (R : E → ℝ) (dR : E → E) (x y : E) :
 /-- Generalized Pythagorean inequality when `y` is the projection of `z`. -/
 theorem bregman_pythagorean {R : E → ℝ} {dR : E → E} {x y z : E}
     (h : 0 ≤ inner ℝ (dR y - dR z) (x - y)) :
-    bregman R dR x y + bregman R dR y z ≤ bregman R dR x z := by
-  have he := bregman_three_point R dR x y z
-  rw [inner_sub_left] at he h
-  linarith only [he, h]
+    bregman R dR x y + bregman R dR y z ≤ bregman R dR x z :=
+  LeanOptimization.projection_pythagorean (R := R) h
 
 /-- A Bregman minimizer satisfies the first-order condition. Along the segment
 from the minimizer to a feasible point, use a support at the moving point
@@ -58,32 +56,8 @@ theorem bregman_stationary {K : Set E} {R : E → ℝ} {dR : E → E} {x y z : E
     (hcont : ContinuousWithinAt dR K x)
     (hsupport : ∀ w ∈ K, R w + inner ℝ (dR w) (x - w) ≤ R x)
     (hmin : ∀ w ∈ K, bregman R dR x y ≤ bregman R dR w y) :
-    0 ≤ inner ℝ (dR x - dR y) (z - x) := by
-  let p : ℝ → E := fun t => x + t • (z - x)
-  have hc : Continuous p := continuous_const.add (continuous_id.smul continuous_const)
-  have hp : ∀ᶠ t in 𝓝[>] (0 : ℝ), p t ∈ K := by
-    filter_upwards [Ioo_mem_nhdsGT (zero_lt_one : (0 : ℝ) < 1)] with t ht
-    rw [show p t = (1 - t) • x + t • z by
-      unfold p
-      rw [sub_smul, one_smul, smul_sub]
-      abel]
-    exact hK hx hz (sub_nonneg.mpr ht.2.le) ht.1.le (by ring)
-  have hlim : Tendsto p (𝓝[>] (0 : ℝ)) (𝓝[K] x) := by
-    refine tendsto_nhdsWithin_iff.mpr ⟨?_, hp⟩
-    have he : p 0 = x := by simp [p]
-    exact he ▸ (hc.tendsto 0).mono_left nhdsWithin_le_nhds
-  have hi : Tendsto (fun t => inner ℝ (dR (p t) - dR y) (z - x))
-      (𝓝[>] (0 : ℝ)) (𝓝 (inner ℝ (dR x - dR y) (z - x))) :=
-    ((hcont.tendsto.comp hlim).sub tendsto_const_nhds).inner tendsto_const_nhds
-  apply ge_of_tendsto hi
-  filter_upwards [self_mem_nhdsWithin, hp] with t ht htK
-  have hs := hsupport (p t) htK
-  have hm := hmin (p t) htK
-  have hdir : 0 ≤ inner ℝ (dR (p t) - dR y) (p t - x) := by
-    simp only [bregman, inner_sub_left, inner_sub_right] at hs hm ⊢
-    linarith only [hs, hm]
-  rw [show p t - x = t • (z - x) by unfold p; abel, real_inner_smul_right] at hdir
-  exact nonneg_of_mul_nonneg_right hdir ht
+    0 ≤ inner ℝ (dR x - dR y) (z - x) :=
+  LeanOptimization.stationary_of_support (R := R) (b := y) hK hx hcont hsupport hmin hz
 
 /-- Generalized Pythagorean inequality directly from the projection property.
 The point being projected may be outside the feasible set. -/
@@ -99,10 +73,8 @@ theorem bregman_projection_le {K : Set E} {R : E → ℝ} {dR : E → E} {x y z 
 independently of the chosen center. -/
 theorem bregman_quadratic_center (c x y : E) :
     bregman (fun w : E => ‖w - c‖ ^ 2 / 2) (fun w => w - c) x y =
-      ‖x - y‖ ^ 2 / 2 := by
-  dsimp only [bregman]
-  rw [show x - c = (y - c) + (x - y) by abel, norm_add_sq_real]
-  ring
+      ‖x - y‖ ^ 2 / 2 :=
+  LeanOptimization.divergence_sq c x y
 
 theorem bregman_quadratic (x y : E) :
     bregman (fun w : E => ‖w‖ ^ 2 / 2) id x y = ‖x - y‖ ^ 2 / 2 := by
@@ -130,14 +102,8 @@ variable {K : Set E} {R : E → ℝ} {dR : E → E} {g y : ℕ → E} {η : ℝ}
 /-- Unroll the lazy update in dual coordinates. -/
 theorem lazyOMD_dual (h0 : dR (y 0) = 0)
     (hstep : ∀ s < T, dR (y (s + 1)) = dR (y s) - η • g s) :
-    ∀ t ≤ T, dR (y t) = -(η • ∑ s ∈ range t, g s) := by
-  intro t
-  induction t with
-  | zero => intro _; simp [h0]
-  | succ t ih =>
-    intro ht
-    rw [hstep t ht, ih (Nat.le_of_succ_le ht), sum_range_succ, smul_add]
-    abel
+    ∀ t ≤ T, dR (y t) = -(η • ∑ s ∈ range t, g s) :=
+  LeanOptimization.lazy_dual h0 hstep
 
 /-- Lemma 5.5. The two objectives differ by a constant independent of the
 candidate, so the sets of minimizers agree even before choosing ties. -/
@@ -146,15 +112,8 @@ theorem lazyOMD_iff_rftl (h0 : dR (y 0) = 0)
     {t : ℕ} (ht : t ≤ T) (x : E) :
     (∀ u ∈ K, bregman R dR x (y t) ≤ bregman R dR u (y t)) ↔
       (∀ u ∈ K, R x + η * ∑ s ∈ range t, inner ℝ (g s) x ≤
-        R u + η * ∑ s ∈ range t, inner ℝ (g s) u) := by
-  have he (z : E) : bregman R dR z (y t) =
-      R z + η * ∑ s ∈ range t, inner ℝ (g s) z -
-        (R (y t) + η * ∑ s ∈ range t, inner ℝ (g s) (y t)) := by
-    unfold bregman
-    rw [lazyOMD_dual h0 hstep t ht, inner_sub_right, inner_neg_left, inner_neg_left,
-        real_inner_smul_left, real_inner_smul_left, sum_inner, sum_inner]
-    ring
-  simp only [he, sub_le_sub_iff_right]
+        R u + η * ∑ s ∈ range t, inner ℝ (g s) u) :=
+  LeanOptimization.lazy_min_iff (R := R) (K := K) h0 hstep ht x
 
 /-- §5.4.1. Lazy OMD with a quadratic regularizer projects the center minus
 the sum of all previous scaled gradients. -/

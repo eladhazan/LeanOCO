@@ -15,7 +15,7 @@ LeanOCO connects Elad Hazan’s *Introduction to Online Convex Optimization* to 
 | Book | Finding | Details |
 | --- | --- | --- |
 | [Theorem 7.3](LeanOCO/Chapter07/OnlineConditionalGradient.lean#L113) | **Online conditional gradient.** The tracking lemma controls the cost of approximating the regularized leader. | [Derivation](docs/Chapter07.md#theorem-73) |
-| [Theorem 5.12](LeanOCO/Chapter05/Full.lean#L165) | **AdaGrad.** For both variants, the best fixed normalized learning rate is $1/\sqrt{2}$. | [Matching bounds](docs/AdaGrad.md) |
+| [Theorem 5.12](LeanOCO/Chapter05/Full.lean#L150) | **AdaGrad.** For both variants, the best fixed normalized learning rate is $1/\sqrt{2}$. | [Matching bounds](docs/AdaGrad.md) |
 | [Theorem 5.8](LeanOCO/Chapter05/FPLSharp.lean#L186) | **Follow the perturbed leader.** The tuned bound $DG\sqrt{L\sigma T}$ is tight at every square horizon. | [Lower bound](docs/FPL.md#matching-lower-bound-at-every-square-horizon) |
 | [§5.4.1](LeanOCO/Chapter05/Euclidean.lean#L92) | **Mirror descent.** With a quadratic regularizer centered at the initial play and a fixed step, the agile update recovers projected online gradient descent. | [Equivalence](docs/Chapter05.md#quadratic-mirror-descent) |
 
@@ -25,12 +25,14 @@ The index follows the revised manuscript. See [numbering changes](docs/Book.md#n
 
 ## Check the proofs
 
-[![Lean proof checks](https://github.com/eladhazan/LeanOCO/actions/workflows/lean.yml/badge.svg)](https://github.com/eladhazan/LeanOCO/actions/workflows/lean.yml)
+This pilot uses [LeanOptimization](https://github.com/eladhazan/LeanOptimization) for projected descent, mirror descent, regularized leaders, AdaGrad and online-to-batch conversion. The Lake manifest pins the shared proofs. The book index links to the corresponding declarations on this branch.
+
+[![Lean proof checks](https://github.com/eladhazan/LeanOCO/actions/workflows/lean.yml/badge.svg?branch=leanoptimization-pilot)](https://github.com/eladhazan/LeanOCO/actions/workflows/lean.yml)
 
 Install [Lean via elan](https://lean-lang.org/install/), Git and Bash, then run
 
 ```sh
-git clone https://github.com/eladhazan/LeanOCO.git
+git clone --branch leanoptimization-pilot https://github.com/eladhazan/LeanOCO.git
 cd LeanOCO
 bash scripts/check.sh
 ```

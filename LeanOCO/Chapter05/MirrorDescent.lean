@@ -1,6 +1,7 @@
 module
 
 public import LeanOCO.Chapter05.Bregman
+public import LeanOptimization.Regularization.Mirror
 
 /-!
 # Agile online mirror descent
@@ -32,6 +33,13 @@ structure IsAgileOMDRun (K : Set E) (R : E → ℝ) (dR : E → E) (η : ℝ) (T
 variable {K : Set E} {R : E → ℝ} {dR : E → E} {η : ℝ} {T : ℕ}
     {x y g : ℕ → E} {u : E} {f : ℕ → E → ℝ}
 
+/-- Use relative supports to eliminate the auxiliary points from the run. -/
+theorem IsAgileOMDRun.mirror (run : IsAgileOMDRun K R dR η T x y g)
+    (hK : Convex ℝ K) (hcont : ContinuousOn dR K)
+    (hs : ∀ a ∈ K, ∀ b ∈ K, R a + inner ℝ (dR a) (b - a) ≤ R b) :
+    LeanOptimization.MirrorRun K dR η T x g :=
+  LeanOptimization.MirrorRun.of_support (R := R) run.mem run.start run.step run.proj hK hcont hs
+
 /-- The variational inequality for the next projection. -/
 theorem IsAgileOMDRun.one_step (run : IsAgileOMDRun K R dR η T x y g)
     (hK : Convex ℝ K) (hcont : ContinuousOn dR K)
@@ -39,15 +47,8 @@ theorem IsAgileOMDRun.one_step (run : IsAgileOMDRun K R dR η T x y g)
     {t : ℕ} (ht : t < T) (hu : u ∈ K) :
     η * inner ℝ (g t) (x (t + 1) - u) ≤
       bregman R dR u (x t) - bregman R dR u (x (t + 1)) -
-        bregman R dR (x (t + 1)) (x t) := by
-  have hx := run.mem (t + 1) ht
-  have hp := bregman_stationary hK hx hu (hcont _ hx)
-    (fun w hw => hs w hw _ hx) (run.proj (t + 1) ht)
-  rw [run.step t ht, inner_sub_left, inner_sub_left, real_inner_smul_left] at hp
-  have h3 := bregman_three_point R dR u (x (t + 1)) (x t)
-  rw [inner_sub_left] at h3
-  rw [← neg_sub u (x (t + 1)), inner_neg_right]
-  linarith only [hp, h3]
+        bregman R dR (x (t + 1)) (x t) :=
+  LeanOptimization.mirror_step R ((run.mirror hK hcont hs).step t ht u hu)
 
 /-- Sum the one-step inequalities while retaining the actual cost of movement. -/
 theorem IsAgileOMDRun.regret_le_movement (run : IsAgileOMDRun K R dR η T x y g)
@@ -57,30 +58,9 @@ theorem IsAgileOMDRun.regret_le_movement (run : IsAgileOMDRun K R dR η T x y g)
     {cost : ℕ → ℝ} (hc : ∀ t < T, η * inner ℝ (g t) (x t - x (t + 1)) -
       bregman R dR (x (t + 1)) (x t) ≤ cost t) :
     η * ∑ t ∈ range T, (f t (x t) - f t u) ≤
-      R u - R (x 0) + ∑ t ∈ range T, cost t := by
-  let B := fun i => bregman R dR u (x i)
-  have hfirst : B 0 ≤ R u - R (x 0) := by
-    have hx := run.mem 0 (Nat.zero_le T)
-    have hp := bregman_stationary hK hx hu (hcont _ hx)
-      (fun w hw => hs w hw _ hx) (run.proj 0 (Nat.zero_le T))
-    rw [run.start, sub_zero] at hp
-    exact sub_le_self _ hp
-  have hlast : 0 ≤ B T := bregman_nonneg (hs _ (run.mem T le_rfl) _ hu)
-  rw [mul_sum]
-  calc
-    _ ≤ ∑ t ∈ range T, (B t - B (t+1) + cost t) := by
-      apply sum_le_sum
-      intro t ht
-      have h := mem_range.mp ht
-      have h₁ := run.one_step hK hcont hs h hu
-      have h₂ := hc t h
-      have h₃ := mul_le_mul_of_nonneg_left (hsub t h) hη.le
-      rw [inner_sub_right] at h₁ h₂ h₃
-      unfold B
-      linarith only [h₁, h₂, h₃]
-    _ ≤ _ := by
-      rw [sum_add_distrib, sum_range_sub' B]
-      exact add_le_add ((sub_le_self _ hlast).trans hfirst) le_rfl
+      R u - R (x 0) + ∑ t ∈ range T, cost t :=
+  (run.mirror hK hcont hs).movement hη hu
+    (LeanOptimization.divergence_nonneg (hs _ (run.mem T le_rfl) _ hu)) hsub hc
 
 /-- Corrected Theorem 5.6 with local measurements for the forward divergence.
 Here d t measures the step and G t bounds the dual norm of the gradient.
@@ -93,16 +73,9 @@ theorem IsAgileOMDRun.regret_le (run : IsAgileOMDRun K R dR η T x y g)
     (hpair : ∀ t < T, inner ℝ (g t) (x t - x (t+1)) ≤ G t * d t)
     (hcurv : ∀ t < T, d t ^ 2 / 2 ≤ bregman R dR (x (t+1)) (x t)) :
     ∑ t ∈ range T, (f t (x t) - f t u) ≤
-      (R u - R (x 0)) / η + η / 2 * ∑ t ∈ range T, G t ^ 2 := by
-  have h := run.regret_le_movement hη hK hcont hs hu hsub
-    (cost := fun t => η ^ 2 / 2 * G t ^ 2) (by
-      intro t ht
-      linarith only [hcurv t ht, mul_le_mul_of_nonneg_left (hpair t ht) hη.le,
-        sq_nonneg (η * G t - d t)])
-  rw [← mul_sum] at h
-  apply le_of_mul_le_mul_left _ hη
-  rw [mul_add, mul_div_cancel₀ _ hη.ne']
-  linarith only [h]
+      (R u - R (x 0)) / η + η / 2 * ∑ t ∈ range T, G t ^ 2 :=
+  (run.mirror hK hcont hs).regret_forward hη hu
+    (LeanOptimization.divergence_nonneg (hs _ (run.mem T le_rfl) _ hu)) hsub hpair hcurv
 
 /-- With the reversed local geometry used in §5.1, the movement is controlled
 by the variational inequality with the previous play as comparator. -/
@@ -114,21 +87,10 @@ theorem IsAgileOMDRun.regret_le_reverse (run : IsAgileOMDRun K R dR η T x y g)
     (hpair : ∀ t < T, inner ℝ (g t) (x t - x (t+1)) ≤ G t * d t)
     (hcurv : ∀ t < T, d t ^ 2 / 2 ≤ bregman R dR (x t) (x (t+1))) :
     ∑ t ∈ range T, (f t (x t) - f t u) ≤
-      (R u - R (x 0)) / η + 2 * η * ∑ t ∈ range T, G t ^ 2 := by
-  have h := run.regret_le_movement hη hK hcont hs hu hsub
-    (cost := fun t => 2 * η ^ 2 * G t ^ 2) (by
-      intro t ht
-      have hprev := run.mem t ht.le
-      have hp := run.one_step hK hcont hs ht hprev
-      rw [← neg_sub (x t) (x (t+1)), inner_neg_right] at hp
-      rw [bregman_self] at hp
-      have hpos := bregman_nonneg (hs _ hprev _ (run.mem (t+1) ht))
-      linarith only [hp, hpos, hcurv t ht, mul_le_mul_of_nonneg_left (hpair t ht) hη.le,
-        sq_nonneg (2 * η * G t - d t)])
-  rw [← mul_sum] at h
-  apply le_of_mul_le_mul_left _ hη
-  rw [mul_add, mul_div_cancel₀ _ hη.ne']
-  linarith only [h]
+      (R u - R (x 0)) / η + 2 * η * ∑ t ∈ range T, G t ^ 2 :=
+  (run.mirror hK hcont hs).regret_reverse hη hu
+    (LeanOptimization.divergence_nonneg (hs _ (run.mem T le_rfl) _ hu)) hsub hpair hcurv
+    fun t ht => LeanOptimization.divergence_nonneg (hs _ (run.mem t ht.le) _ (run.mem (t+1) ht))
 
 variable {D G : ℝ}
 
@@ -144,15 +106,9 @@ theorem IsAgileOMDRun.regret_le_tuned
     {d : ℕ → ℝ} (hpair : ∀ t < T, inner ℝ (g t) (x t - x (t+1)) ≤ G * d t)
     (hcurv : ∀ t < T, d t ^ 2 / 2 ≤ bregman R dR (x (t+1)) (x t)) :
     ∑ t ∈ range T, (f t (x t) - f t u) ≤ D * G * Real.sqrt (2 * T) := by
-  have hroot : 0 < Real.sqrt (2 * (T : ℝ)) := by positivity
-  have hη : 0 < 2 * D / (G * Real.sqrt (2 * T)) := by positivity
-  refine (run.regret_le hη hK hcont hs hu hsub (G := fun _ => G) hpair hcurv).trans ?_
-  refine (add_le_add (div_le_div_of_nonneg_right
-    (hd u hu _ (run.mem 0 (Nat.zero_le T))) hη.le) le_rfl).trans ?_
-  rw [sum_const, card_range, nsmul_eq_mul]
-  apply le_of_eq
-  field_simp
-  nlinarith only [Real.sq_sqrt (show 0 ≤ 2 * (T : ℝ) by positivity)]
+  refine (run.regret_le (by positivity) hK hcont hs hu hsub
+    (G := fun _ => G) hpair hcurv).trans ?_
+  exact LeanOptimization.forward_tuning hD hG hT (hd _ hu _ (run.mem 0 (Nat.zero_le _))) (by simp)
 
 /-- Tuning with the local divergence in §5.1. -/
 theorem IsAgileOMDRun.regret_le_reverse_tuned
@@ -165,15 +121,9 @@ theorem IsAgileOMDRun.regret_le_reverse_tuned
     {d : ℕ → ℝ} (hpair : ∀ t < T, inner ℝ (g t) (x t - x (t+1)) ≤ G * d t)
     (hcurv : ∀ t < T, d t ^ 2 / 2 ≤ bregman R dR (x t) (x (t+1))) :
     ∑ t ∈ range T, (f t (x t) - f t u) ≤ 2 * D * G * Real.sqrt (2 * T) := by
-  have hroot : 0 < Real.sqrt (2 * (T : ℝ)) := by positivity
-  have hη : 0 < D / (G * Real.sqrt (2 * T)) := by positivity
-  refine (run.regret_le_reverse hη hK hcont hs hu hsub (G := fun _ => G) hpair hcurv).trans ?_
-  refine (add_le_add (div_le_div_of_nonneg_right
-    (hd u hu _ (run.mem 0 (Nat.zero_le T))) hη.le) le_rfl).trans ?_
-  rw [sum_const, card_range, nsmul_eq_mul]
-  apply le_of_eq
-  field_simp
-  nlinarith only [Real.sq_sqrt (show 0 ≤ 2 * (T : ℝ) by positivity)]
+  refine (run.regret_le_reverse (by positivity) hK hcont hs hu hsub
+    (G := fun _ => G) hpair hcurv).trans ?_
+  exact LeanOptimization.regularized_tuning hD hG hT (hd _ hu _ (run.mem 0 (Nat.zero_le _))) (by simp)
 
 /-- With the quadratic regularizer the pairing and curvature hypotheses
 follow from Cauchy–Schwarz and the exact quadratic divergence formula. -/

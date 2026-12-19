@@ -44,7 +44,7 @@ Center $R(x)=\lVert x-c\rVert^2/2$ at the initial feasible point $c$. With the s
 
 ## Theorem 5.6 and its constants
 
-Using the local norm of §5.1, the [fixed-step inequality](../LeanOCO/Chapter05/MirrorDescent.lean#L109) gives a [simple guarantee](../LeanOCO/Chapter05/SimpleRates.lean) for both mirror descent and exponentiated gradient. If $R(u)-R(x_1)\le D_R^2$, the dual norms are at most $G_R$ and $D_R,G_R,T>0$, take $\eta=D_R/(2G_R\sqrt T)$. Then
+Using the local norm of §5.1, the [fixed-step inequality](../LeanOCO/Chapter05/MirrorDescent.lean#L82) gives a [simple guarantee](../LeanOCO/Chapter05/SimpleRates.lean) for both mirror descent and exponentiated gradient. If $R(u)-R(x_1)\le D_R^2$, the dual norms are at most $G_R$ and $D_R,G_R,T>0$, take $\eta=D_R/(2G_R\sqrt T)$. Then
 
 $$
 R_T(u)\le D_R^2/\eta+2\eta TG_R^2\le 4D_RG_R\sqrt T.

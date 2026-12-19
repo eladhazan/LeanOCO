@@ -1,6 +1,7 @@
 module
 
 public import LeanOCO.Basic
+public import LeanOptimization.Regularization.Leader
 
 /-!
 # Regularized follow the leader
@@ -32,62 +33,36 @@ structure IsRFTLRun (K : Set E) (R : E → ℝ) (g x : ℕ → E) (η : ℝ) (T 
 variable {K : Set E} {R : E → ℝ} {g x : ℕ → E} {η : ℝ} {T : ℕ} {u : E}
 variable {f : ℕ → E → ℝ} {D G : ℝ}
 
+/-- The shared leader objective records exactly the book's prefix minimizations. -/
+theorem IsRFTLRun.leader (run : IsRFTLRun K R g x η T) :
+    LeanOptimization.LeaderRun K R g x η T :=
+  ⟨run.positive, run.mem, run.optimal⟩
+
 theorem rftlObjective_succ (R : E → ℝ) (g : ℕ → E) (η : ℝ) (t : ℕ) (z : E) :
-    rftlObjective R g η (t + 1) z = rftlObjective R g η t z + η * inner ℝ (g t) z := by
-  unfold rftlObjective
-  rw [sum_range_succ, mul_add, add_assoc]
+    rftlObjective R g η (t + 1) z = rftlObjective R g η t z + η * inner ℝ (g t) z :=
+  LeanOptimization.leaderObjective_succ R g η t z
 
 /-- The minimizations in Algorithm 13 are attained on nonempty compact
 domains. For a fixed gradient sequence, each objective only uses its past. -/
 theorem exists_rftlRun (hc : IsCompact K) (hne : K.Nonempty)
     (hR : ContinuousOn R K) (hη : 0 < η) (g : ℕ → E) (T : ℕ) :
     ∃ x, IsRFTLRun K R g x η T := by
-  have hex : ∀ t : ℕ, ∃ y ∈ K, ∀ z ∈ K,
-      rftlObjective R g η t y ≤ rftlObjective R g η t z := by
-    intro t
-    have hcont : ContinuousOn (rftlObjective R g η t) K := by
-      unfold rftlObjective
-      exact hR.add (continuous_const.mul
-        (continuous_finsetSum _ fun _ _ => continuous_const.inner continuous_id)).continuousOn
-    obtain ⟨y, hy, hm⟩ := hc.exists_isMinOn hne hcont
-    exact ⟨y, hy, fun z hz => hm hz⟩
-  obtain ⟨x, hx⟩ := Classical.axiomOfChoice hex
-  exact ⟨x, hη, fun t _ => (hx t).1, fun t _ => (hx t).2⟩
+  obtain ⟨x, r⟩ := LeanOptimization.exists_leader hc hne hR hη g T
+  exact ⟨x, r.positive, r.mem, r.optimal⟩
 
 /-- Lemma 5.4, multiplied by the positive learning rate. -/
 theorem IsRFTLRun.be_the_leader (run : IsRFTLRun K R g x η T) (hu : u ∈ K) :
     R (x 0) + η * ∑ t ∈ range T, inner ℝ (g t) (x (t + 1)) ≤
-      R u + η * ∑ t ∈ range T, inner ℝ (g t) u := by
-  suffices ∀ n ≤ T, ∀ z ∈ K, R (x 0) + η * ∑ t ∈ range n, inner ℝ (g t) (x (t + 1)) ≤
-      rftlObjective R g η n z from this T le_rfl u hu
-  intro n
-  induction n with
-  | zero =>
-    intro hn z hz
-    simpa [rftlObjective] using run.optimal 0 hn z hz
-  | succ n ih =>
-    intro hn z hz
-    refine le_trans ?_ (run.optimal (n + 1) hn z hz)
-    rw [sum_range_succ, mul_add, ← add_assoc, rftlObjective_succ]
-    exact add_le_add (ih (Nat.le_of_succ_le hn) _ (run.mem (n + 1) hn)) le_rfl
+      R u + η * ∑ t ∈ range T, inner ℝ (g t) u :=
+  run.leader.be_the_leader hu
 
 /-- Lemma 5.3 with the comparator-specific regularization term retained.
 The supporting inequality is used only at the actual plays. -/
 theorem IsRFTLRun.regret_le_stability (run : IsRFTLRun K R g x η T) (hu : u ∈ K)
     (hsub : ∀ t < T, f t (x t) + inner ℝ (g t) (u - x t) ≤ f t u) :
     ∑ t ∈ range T, (f t (x t) - f t u) ≤
-      (∑ t ∈ range T, inner ℝ (g t) (x t - x (t + 1))) + (R u - R (x 0)) / η := by
-  have hlin : ∑ t ∈ range T, (f t (x t) - f t u) ≤
-      ∑ t ∈ range T, inner ℝ (g t) (x t - u) := by
-    apply sum_le_sum
-    intro t ht
-    have hs := hsub t (mem_range.mp ht)
-    rw [inner_sub_right] at hs ⊢
-    linarith only [hs]
-  refine hlin.trans ?_
-  rw [← sub_le_iff_le_add', le_div_iff₀ run.positive]
-  simp only [inner_sub_right, sum_sub_distrib]
-  linarith only [run.be_the_leader hu]
+      (∑ t ∈ range T, inner ℝ (g t) (x t - x (t + 1))) + (R u - R (x 0)) / η :=
+  run.leader.stability hu hsub
 
 /-- Lemma 5.3 in its stated form, with `D` bounding the regularizer diameter. -/
 theorem IsRFTLRun.regret_le_diameter (run : IsRFTLRun K R g x η T) (hu : u ∈ K)
@@ -112,70 +87,32 @@ structure LocalGeometry (R : E → ℝ) (x : ℕ → E) (p q : ℕ → E → ℝ
 
 variable {p q : ℕ → E → ℝ}
 
-/-- The linear part of the objective has an exact directional expansion. -/
-private theorem objective_chord (R : E → ℝ) (g : ℕ → E) (η : ℝ) (n : ℕ) (y z : E)
-    (a : ℝ) :
-    rftlObjective R g η n (y + a • (z - y)) - rftlObjective R g η n y =
-      R (y + a • (z - y)) - R y +
-      a * (rftlObjective R g η n z - rftlObjective R g η n y - (R z - R y)) := by
-  simp only [rftlObjective, inner_add_right, real_inner_smul_right, inner_sub_right,
-    sum_add_distrib, ← mul_sum, sum_sub_distrib]
-  ring
-
 /-- At the next minimizer, the derivative towards the current play is
 nonnegative by feasible one-sided variation. This proves the lower bound
 on the objective gap used in equation (5.2). -/
 theorem IsRFTLRun.growth (run : IsRFTLRun K R g x η T) (hK : Convex ℝ K)
     (geom : LocalGeometry R x p q T) {t : ℕ} (ht : t < T) :
     p t (x t - x (t + 1)) ^ 2 / 2 ≤
-      rftlObjective R g η (t + 1) (x t) - rftlObjective R g η (t + 1) (x (t + 1)) := by
-  let y := x (t + 1)
-  let z := x t
-  let F := rftlObjective R g η (t + 1)
-  have hlim := geom.directional t ht
-  have hn : R z - R y - (F z - F y) ≤ R z - R y - p t (z - y) ^ 2 / 2 := by
-    apply ge_of_tendsto hlim
-    filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds (gt_mem_nhds zero_lt_one)]
-      with a (ha : 0 < a) (ha' : a < 1)
-    have hmem : y + a • (z - y) ∈ K := by
-      rw [show y + a • (z - y) = (1 - a) • y + a • z by
-        rw [sub_smul, one_smul, smul_sub]
-        abel]
-      exact hK (run.mem (t+1) ht) (run.mem t ht.le) (sub_nonneg.mpr ha'.le) ha.le (by ring)
-    have hopt : 0 ≤ F (y + a • (z - y)) - F y :=
-      sub_nonneg.mpr (run.optimal (t+1) ht _ hmem)
-    unfold F at hopt
-    rw [objective_chord] at hopt
-    apply (le_div_iff₀ ha).2
-    change (R z - R y - (F z - F y)) * a ≤ R (y + a • (z - y)) - R y
-    unfold F
-    linarith only [hopt]
-  exact (sub_le_sub_iff_left _).mp hn
+      rftlObjective R g η (t + 1) (x t) - rftlObjective R g η (t + 1) (x (t + 1)) :=
+  LeanOptimization.leader_growth (g := g) (η := η) (n := t+1) hK
+    (run.mem _ ht) (run.mem _ ht.le) (run.optimal _ ht) (geom.directional t ht)
 
 /-- Stability is a consequence of two consecutive minimizations, the
 directional identity for the regularizer and the generalized Cauchy bound. -/
 theorem IsRFTLRun.stability_le (run : IsRFTLRun K R g x η T) (hK : Convex ℝ K)
     (geom : LocalGeometry R x p q T) {t : ℕ} (ht : t < T) :
-    inner ℝ (g t) (x t - x (t+1)) ≤ 2 * η * q t (g t) ^ 2 := by
-  have hg := run.growth hK geom ht
-  rw [rftlObjective_succ, rftlObjective_succ] at hg
-  have hprev := run.optimal t ht.le _ (run.mem (t+1) ht)
-  have hpair := geom.pairing t ht (g t) (x t - x (t+1))
-  have hη := run.positive
-  apply le_of_mul_le_mul_left _ hη
-  rw [inner_sub_right] at hpair ⊢
-  linarith only [hg, hprev, mul_le_mul_of_nonneg_left hpair hη.le,
-    sq_nonneg (p t (x t - x (t+1)) - 2 * η * q t (g t))]
+    inner ℝ (g t) (x t - x (t+1)) ≤ 2 * η * q t (g t) ^ 2 :=
+  run.leader.stability_bound ht (geom.pairing t ht _ _) (run.growth hK geom ht)
 
 /-- Theorem 5.2. The local norms can vary from one segment to another. -/
 theorem IsRFTLRun.regret_le (run : IsRFTLRun K R g x η T) (hK : Convex ℝ K)
     (geom : LocalGeometry R x p q T) (hu : u ∈ K)
     (hsub : ∀ t < T, f t (x t) + inner ℝ (g t) (u - x t) ≤ f t u) :
     ∑ t ∈ range T, (f t (x t) - f t u) ≤
-      2 * η * (∑ t ∈ range T, q t (g t) ^ 2) + (R u - R (x 0)) / η := by
-  refine (run.regret_le_stability hu hsub).trans (add_le_add ?_ le_rfl)
-  rw [mul_sum]
-  exact sum_le_sum fun _ ht => run.stability_le hK geom (mem_range.mp ht)
+      2 * η * (∑ t ∈ range T, q t (g t) ^ 2) + (R u - R (x 0)) / η :=
+  run.leader.regret hu hsub (d := fun t => p t (x t - x (t+1)))
+    (G := fun t => q t (g t)) (fun t ht => geom.pairing t ht _ _)
+    (fun _ ht => run.growth hK geom ht)
 
 /-- The tuned learning rate in Theorem 5.2. -/
 noncomputable def rftlRate (D G : ℝ) (T : ℕ) : ℝ :=
@@ -190,24 +127,16 @@ theorem IsRFTLRun.regret_le_tuned (run : IsRFTLRun K R g x (rftlRate D G T) T)
     (hd : ∀ a ∈ K, ∀ b ∈ K, R a - R b ≤ D ^ 2)
     (hg : ∀ t < T, 0 ≤ q t (g t) ∧ q t (g t) ≤ G) :
     ∑ t ∈ range T, (f t (x t) - f t u) ≤ 2 * D * G * Real.sqrt (2 * T) := by
-  have hs : ∑ t ∈ range T, q t (g t) ^ 2 ≤ T * G ^ 2 := by
-    calc
-      _ ≤ ∑ _t ∈ range T, G ^ 2 := by
-        apply sum_le_sum
-        intro t ht
-        obtain ⟨hl, hu'⟩ := hg t (mem_range.mp ht)
-        exact pow_le_pow_left₀ hl hu' 2
-      _ = _ := by rw [sum_const, card_range, nsmul_eq_mul]
-  have hr := hd u hu _ (run.mem 0 (Nat.zero_le T))
   refine (run.regret_le hK geom hu hsub).trans ?_
-  refine (add_le_add (mul_le_mul_of_nonneg_left hs
-    (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) run.positive.le))
-    (div_le_div_of_nonneg_right hr run.positive.le)).trans ?_
-  apply le_of_eq
-  unfold rftlRate
-  have hroot : 0 < Real.sqrt (2 * (T : ℝ)) := by positivity
-  field_simp
-  nlinarith only [Real.sq_sqrt (show 0 ≤ 2 * (T : ℝ) by positivity)]
+  rw [add_comm]
+  apply LeanOptimization.regularized_tuning hD hG hT (hd _ hu _ (run.mem 0 (Nat.zero_le T)))
+  calc
+    _ ≤ ∑ _t ∈ range T, G ^ 2 := by
+      apply sum_le_sum
+      intro t ht
+      obtain ⟨hl, hh⟩ := hg t (mem_range.mp ht)
+      exact pow_le_pow_left₀ hl hh 2
+    _ = _ := by simp
 
 /-- Concrete instance of the abstract local geometry. For the half squared
 Euclidean distance the primal and dual local norms are both the usual norm. -/
