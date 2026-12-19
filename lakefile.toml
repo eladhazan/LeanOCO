@@ -22,4 +22,4 @@ subDir = "lean"
 [[require]]
 name = "LeanOptimization"
 git = "https://github.com/eladhazan/LeanOptimization.git"
-rev = "00a0c420af4e06fca9ccf431fc93301a204ef459"
+rev = "dbf283b0422975945f40652cb4cf6588193acbf7"

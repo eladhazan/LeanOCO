@@ -1,5 +1,6 @@
 module
 
+public import LeanOptimization.FrankWolfe.Schedule
 public import LeanOCO.Basic
 
 /-!
@@ -41,24 +42,10 @@ theorem fwWeight_of_pos {t : ℕ} (ht : 0 < t) :
 theorem offline_rate {h : ℕ → ℝ} {c : ℝ} {T : ℕ} (hc : 0 ≤ c)
     (hrec : ∀ t < T, h (t + 1) ≤ (1 - fwWeight t) * h t + c * fwWeight t ^ 2)
     (hT : 0 < T) : h T ≤ 4 * c / ((T : ℝ) + 1) := by
-  induction T with
-  | zero => exact (Nat.lt_irrefl 0 hT).elim
-  | succ t ih =>
-    rw [Nat.cast_succ]
-    have hlast := hrec t (Nat.lt_succ_self t)
-    rcases Nat.eq_zero_or_pos t with rfl | ht
-    · rw [fwWeight_zero] at hlast
-      norm_num at hlast ⊢
-      linarith
-    · have hprev := ih (fun j hj => hrec j (Nat.lt_succ_of_lt hj)) ht
-      calc
-        h (t + 1) ≤ (1 - fwWeight t) * h t + c * fwWeight t ^ 2 := hlast
-        _ ≤ (1 - fwWeight t) * (4 * c / ((t : ℝ) + 1)) + c * fwWeight t ^ 2 :=
-          add_le_add (mul_le_mul_of_nonneg_left hprev (sub_nonneg.mpr (fwWeight_le_one t))) le_rfl
-        _ ≤ 4 * c / ((t : ℝ) + 1 + 1) := by
-          rw [fwWeight_of_pos ht]
-          field_simp
-          linarith only [hc]
+  have hr := LeanOptimization.FrankWolfe.clipped_rate (H := 1) le_rfl hc
+    (h := h) (T := T) (by
+      simpa only [LeanOptimization.FrankWolfe.weight, mul_one, fwWeight] using hrec) hT
+  simpa only [mul_one] using hr
 
 /-- With `c = 1`, a nonnegative sequence can satisfy every recurrence and
 still start above `4c`. The bound in Lemma 7.2 begins with the second iterate. -/

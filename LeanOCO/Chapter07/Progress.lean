@@ -1,5 +1,6 @@
 module
 
+public import LeanOptimization.FrankWolfe.ConditionalGradient
 public import LeanOCO.Basic
 
 /-!
@@ -83,16 +84,12 @@ theorem quadratic_progress {c b x y v x' : E} {σ D : ℝ}
     (horacle : inner ℝ (quadGrad c b x) v ≤ inner ℝ (quadGrad c b x) y) :
     quadratic c b x' - quadratic c b y ≤
       (1 - σ) * (quadratic c b x - quadratic c b y) + D ^ 2 * σ ^ 2 := by
-  have hdir : inner ℝ (quadGrad c b x) (v - x) ≤ quadratic c b y - quadratic c b x := by
-    have hexp := quadratic_at c b x y
-    rw [inner_sub_right] at hexp ⊢
-    linarith only [hexp, horacle, sq_nonneg ‖y - x‖]
-  have hdiam : ‖v - x‖ ^ 2 ≤ D ^ 2 := by
-    rw [pow_two, pow_two]
-    exact mul_self_le_mul_self (norm_nonneg _) hD
-  rw [hx, quadratic_add, real_inner_smul_right, norm_smul, Real.norm_eq_abs, abs_of_nonneg hσ]
-  linarith only [mul_le_mul_of_nonneg_left hdir hσ,
-    mul_le_mul_of_nonneg_left hdiam (sq_nonneg σ)]
+  rw [hx]
+  have h := LeanOptimization.FrankWolfe.descent_exact (f := quadratic c b)
+    (β := 2) hσ (by norm_num) hD
+    (by rw [quadratic_at c b x y]; exact le_add_of_nonneg_right (sq_nonneg _))
+    (by rw [quadratic_at c b x (x + σ • (v - x))]; norm_num) horacle
+  simpa only [show (2 : ℝ) / 2 = 1 by norm_num, one_mul] using h
 
 /-- The current gradient enters the objective for the next round. -/
 theorem quadratic_update (c b g z : E) (η : ℝ) :

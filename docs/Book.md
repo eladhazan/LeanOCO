@@ -78,15 +78,15 @@ Version 3.0 adds Algorithm 36 and Theorem 12.2 in §12.2.1. All other changes in
 
 | Book item | Lean declaration | What it covers |
 | --- | --- | --- |
-| Definition 4.1 | [`ExpConcaveOn`](../LeanOCO/Chapter04/ExpConcave.lean#L58) | Exponential concavity |
-| Lemma 4.2 | [`expConcave_iff_hessian`](../LeanOCO/Chapter04/ExpConcave.lean#L225) | Directional Hessian characterization |
-| Lemma 4.3 | [`expConcave_lower_of_subgradient`](../LeanOCO/Chapter04/ExpConcave.lean#L167) | Quadratic lower bound for a chosen subgradient, including at the boundary |
+| Definition 4.1 | [`ExpConcaveOn`](../LeanOCO/Chapter04/ExpConcave.lean#L34) | Exponential concavity |
+| Lemma 4.2 | [`expConcave_iff_hessian`](../LeanOCO/Chapter04/ExpConcave.lean#L120) | Directional Hessian characterization |
+| Lemma 4.3 | [`expConcave_lower_of_subgradient`](../LeanOCO/Chapter04/ExpConcave.lean#L63) | Quadratic lower bound for a chosen subgradient, including at the boundary |
 | Theorem 4.4 | [`ewoo_regret_best`](../LeanOCO/Chapter04/EWOO.lean#L130) | Exponentially weighted online optimization on a convex body of positive volume for T > 1 |
-| Theorem 4.5 | [`IsONSRun.regret_le_best_of_subgradient`](../LeanOCO/Chapter04/NewtonBound.lean#L139) | Online Newton step with bounded subgradients for T ≥ 4 |
-| Lemma 4.6 | [`IsONSRun.regret_le_leverage_of_subgradient`](../LeanOCO/Chapter04/NewtonBound.lean#L89) | Online Newton step via leverage scores for every horizon |
-| Lemma 4.7 | [`trace_sub_le_logdet`](../LeanOCO/Chapter04/LogDet.lean#L50) | Matrix log-determinant inequality |
+| Theorem 4.5 | [`IsONSRun.regret_le_best_of_subgradient`](../LeanOCO/Chapter04/NewtonBound.lean#L90) | Online Newton step with bounded subgradients for T ≥ 4 |
+| Lemma 4.6 | [`IsONSRun.regret_le_leverage_of_subgradient`](../LeanOCO/Chapter04/NewtonBound.lean#L67) | Online Newton step via leverage scores for every horizon |
+| Lemma 4.7 | [`trace_sub_le_logdet`](../LeanOCO/Chapter04/LogDet.lean#L38) | Matrix log-determinant inequality |
 | Algorithm 11 | [`ewoo`](../LeanOCO/Chapter04/EWOO.lean#L80) | Exponentially weighted online optimization |
-| Algorithm 12 | [`ons`](../LeanOCO/Chapter04/Newton.lean#L26) | Online Newton step |
+| Algorithm 12 | [`ons`](../LeanOCO/Chapter04/Newton.lean#L27) | Online Newton step |
 
 ## Chapter 5
 
@@ -150,11 +150,11 @@ Version 3.0 adds Algorithm 36 and Theorem 12.2 in §12.2.1. All other changes in
 
 | Book item | Lean declaration | What it covers |
 | --- | --- | --- |
-| Theorem 7.1 | [`conditionalGradient_rate`](../LeanOCO/Chapter07/Offline.lean#L87) | Smooth Frank–Wolfe after at least one update |
-| Lemma 7.2 | [`offline_rate`](../LeanOCO/Chapter07/OfflineRate.lean#L41) | Frank–Wolfe recurrence starting after the first update |
+| Theorem 7.1 | [`conditionalGradient_rate`](../LeanOCO/Chapter07/Offline.lean#L76) | Smooth Frank–Wolfe after at least one update |
+| Lemma 7.2 | [`offline_rate`](../LeanOCO/Chapter07/OfflineRate.lean#L42) | Frank–Wolfe recurrence starting after the first update |
 | Theorem 7.3 | [`IsOCGRun.regret_le`](../LeanOCO/Chapter07/OnlineConditionalGradient.lean#L113) | Online conditional gradient with the book’s regret constant 8 |
 | Lemma 7.4 | [`IsOCGRun.tracking`](../LeanOCO/Chapter07/OnlineConditionalGradient.lean#L35) | Tracking an exact leader |
-| Algorithm 25 | [`conditionalGradient`](../LeanOCO/Chapter07/Offline.lean#L27) | Frank–Wolfe based on Lemmata |
+| Algorithm 25 | [`conditionalGradient`](../LeanOCO/Chapter07/Offline.lean#L28) | Frank–Wolfe based on Lemmata |
 | Algorithm 26 | [`matrixCompletion_psd_rate`](../LeanOCO/Chapter07/MatrixRate.lean#L43) | Matrix completion with symmetric gradients and a fixed trace |
 | Algorithm 27 | [`ocg_isRun`](../LeanOCO/Chapter07/Oracle.lean#L80) | Online conditional gradient |
 

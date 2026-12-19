@@ -1,5 +1,6 @@
 module
 
+public import LeanOptimization.FrankWolfe.ConditionalGradient
 public import LeanOCO.Chapter07.OfflineRate
 public import Lemmata.FrankWolfe.HilbertDefs
 public import Lemmata.FrankWolfe.Proof.Calculus
@@ -29,12 +30,8 @@ noncomputable def conditionalGradient (oracle : E → E) (f : E → ℝ) (x₀ :
 
 theorem fwStep_mem (hK : Convex ℝ K) (ho : IsLinearMinimizationOracle K oracle)
     (hx : x ∈ K) {σ : ℝ} (hσ : σ ∈ Set.Icc (0 : ℝ) 1) :
-    fwStep oracle f x σ ∈ K := by
-  unfold fwStep
-  rw [show x + σ • (oracle (∇ f x) - x) = (1 - σ) • x + σ • oracle (∇ f x) by
-    rw [sub_smul, one_smul, smul_sub]
-    abel]
-  exact hK hx (ho _).1 (sub_nonneg.mpr hσ.2) hσ.1 (by ring)
+    fwStep oracle f x σ ∈ K :=
+  LeanOptimization.FrankWolfe.step_mem hK hx (ho (∇ f x)).1 hσ
 
 theorem conditionalGradient_mem (hK : Convex ℝ K) (ho : IsLinearMinimizationOracle K oracle)
     (hx : x₀ ∈ K) (t : ℕ) : conditionalGradient oracle f x₀ t ∈ K := by
@@ -52,18 +49,10 @@ theorem fw_descent (hK : Convex ℝ K) (ho : IsLinearMinimizationOracle K oracle
     (hs : ∀ a ∈ K, ∀ b ∈ K,
       f b ≤ f a + inner ℝ (∇ f a) (b - a) + β / 2 * ‖b - a‖ ^ 2)
     (hx : x ∈ K) (hu : u ∈ K) {σ : ℝ} (hσ : σ ∈ Set.Icc (0 : ℝ) 1) :
-    f (fwStep oracle f x σ) - f u ≤ (1 - σ) * (f x - f u) + β / 2 * D ^ 2 * σ ^ 2 := by
-  have hm := ho (∇ f x)
-  have hdir : inner ℝ (∇ f x) (oracle (∇ f x) - x) ≤ f u - f x := by
-    have h := hl x hx u hu
-    rw [inner_sub_right] at h ⊢
-    linarith only [h, hm.2 u hu]
-  have hdiam := pow_le_pow_left₀ (norm_nonneg _) (hd _ hm.1 _ hx) 2
-  have h := hs x hx _ (fwStep_mem (f := f) hK ho hx hσ)
-  unfold fwStep at h ⊢
-  rw [add_sub_cancel_left, real_inner_smul_right, norm_smul, Real.norm_of_nonneg hσ.1] at h
-  linarith only [h, mul_le_mul_of_nonneg_left hdir hσ.1,
-    mul_le_mul_of_nonneg_left hdiam (show 0 ≤ β / 2 * σ ^ 2 by positivity)]
+    f (fwStep oracle f x σ) - f u ≤ (1 - σ) * (f x - f u) + β / 2 * D ^ 2 * σ ^ 2 :=
+  LeanOptimization.FrankWolfe.descent_exact hσ.1 hβ
+    (hd _ (ho (∇ f x)).1 _ hx) (hl x hx u hu)
+    (hs x hx _ (fwStep_mem (f := f) hK ho hx hσ)) ((ho (∇ f x)).2 u hu)
 
 /-- Theorem 7.1 with the two model inequalities restricted to K. -/
 theorem conditionalGradient_rate_on (hK : Convex ℝ K)
@@ -74,13 +63,13 @@ theorem conditionalGradient_rate_on (hK : Convex ℝ K)
       f b ≤ f a + inner ℝ (∇ f a) (b - a) + β / 2 * ‖b - a‖ ^ 2)
     (hx : x₀ ∈ K) (hu : u ∈ K) {T : ℕ} (hT : 0 < T) :
     f (conditionalGradient oracle f x₀ T) - f u ≤ 2 * β * D ^ 2 / ((T : ℝ) + 1) := by
-  have h := offline_rate (h := fun t => f (conditionalGradient oracle f x₀ t) - f u)
-    (c := β / 2 * D ^ 2) (by positivity) (T := T) (by
+  have h := LeanOptimization.FrankWolfe.rate_on (grad := ∇ f) (H := 1)
+    (x := conditionalGradient oracle f x₀) (oracle := oracle)
+    hK ho hd hβ hl hs hx hu le_rfl hT (by
       intro t _
-      simp only [conditionalGradient, fwIterates]
-      exact fw_descent hK ho hd hβ hl hs (conditionalGradient_mem hK ho hx t) hu
-        ⟨(fwWeight_pos t).le, fwWeight_le_one t⟩) hT
-  exact h.trans_eq (by ring)
+      rw [conditionalGradient, fwIterates, LeanOptimization.FrankWolfe.weight, mul_one]
+      rfl)
+  simpa only [mul_one] using h
 
 /-- A calculus version using the convexity and smoothness lemmas of
 Sebastian Pokutta's *Frank–Wolfe: the core*. -/

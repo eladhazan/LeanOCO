@@ -25,7 +25,7 @@ The index follows the revised manuscript. See [numbering changes](docs/Book.md#n
 
 ## Check the proofs
 
-This pilot uses [LeanOptimization](https://github.com/eladhazan/LeanOptimization) for projected descent, mirror descent, regularized leaders, AdaGrad and online-to-batch conversion. The Lake manifest pins the shared proofs. The book index links to the corresponding declarations on this branch.
+This pilot uses [LeanOptimization](https://github.com/eladhazan/LeanOptimization) for projected descent, online Newton, mirror descent, regularized leaders, AdaGrad, Frank–Wolfe and online-to-batch conversion. The Lake manifest pins the shared proofs. The book index links to the corresponding declarations on this branch.
 
 [![Lean proof checks](https://github.com/eladhazan/LeanOCO/actions/workflows/lean.yml/badge.svg?branch=leanoptimization-pilot)](https://github.com/eladhazan/LeanOCO/actions/workflows/lean.yml)
 

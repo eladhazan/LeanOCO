@@ -1,5 +1,6 @@
 module
 
+public import LeanOptimization.SecondOrder.OnlineRun
 public import LeanOCO.Chapter04.WeightedProjection
 public import LeanOCO.Chapter04.Determinant
 public import LeanOCO.Chapter04.ExpConcave
@@ -42,6 +43,11 @@ structure IsONSRun (K : Set (ι → ℝ)) (γ ε : ℝ) (T : ℕ)
   project : ∀ t < T, IsWeightedProjection K (A (t+1))
     (x t - γ⁻¹ • ((A (t+1))⁻¹ *ᵥ g t)) (x (t+1))
 
+/-- Algorithm 12 supplies the shared trajectory without choosing a new projection. -/
+theorem IsONSRun.onlineNewton (run : IsONSRun K γ ε T x g A) :
+    LeanOptimization.OnlineNewton.IsONSRun K γ ε T x g A :=
+  ⟨run.start, run.initial, run.update, fun t ht => (run.project t ht).adaptive⟩
+
 theorem ons_isRun {proj : Matrix ι ι ℝ → (ι → ℝ) → (ι → ℝ)}
     (hp : ∀ H y, IsWeightedProjection K H y (proj H y))
     (grad : ℕ → (ι → ℝ) → (ι → ℝ)) {x₀ : ι → ℝ} (hx : x₀ ∈ K)
@@ -72,25 +78,13 @@ theorem IsONSRun.mem (run : IsONSRun K γ ε T x g A) : ∀ t ≤ T, x t ∈ K
 
 omit [DecidableEq ι] in
 theorem energy_update (M : Matrix ι ι ℝ) (v w : ι → ℝ) :
-    energy (M + vecMulVec v v) w = energy M w + (v ⬝ᵥ w)^2 := by
-  have he : vecMulVec v v *ᵥ w = (v ⬝ᵥ w) • v := by
-    ext i
-    rw [vecMulVec_mulVec]
-    change v i * (v ⬝ᵥ w) = (v ⬝ᵥ w) * v i
-    exact mul_comm _ _
-  rw [energy, add_mulVec, he, dotProduct_add, dotProduct_smul, smul_eq_mul,
-    dotProduct_comm w v, sq, energy]
+    energy (M + vecMulVec v v) w = energy M w + (v ⬝ᵥ w)^2 :=
+  LeanOptimization.OnlineNewton.energy_update M v w
 
 omit [DecidableEq ι] in
 theorem dot_bound {v w : ι → ℝ} (hG : 0 < G) (hD : 0 < D)
-    (hv : v ⬝ᵥ v ≤ G^2) (hw : w ⬝ᵥ w ≤ D^2) : |v ⬝ᵥ w| ≤ G * D := by
-  have h : (v ⬝ᵥ w)^2 ≤ (v ⬝ᵥ v) * (w ⬝ᵥ w) := by
-    simpa only [dotProduct, sq] using sum_mul_sq_le_sq_mul_sq univ v w
-  have hn : 0 ≤ w ⬝ᵥ w := by
-    unfold dotProduct
-    exact sum_nonneg fun _ _ => mul_self_nonneg _
-  rw [← sq_le_sq₀ (abs_nonneg _) (mul_pos hG hD).le, sq_abs, mul_pow]
-  exact h.trans (mul_le_mul hv hw hn (sq_nonneg _))
+    (hv : v ⬝ᵥ v ≤ G^2) (hw : w ⬝ᵥ w ≤ D^2) : |v ⬝ᵥ w| ≤ G * D :=
+  LeanOptimization.OnlineNewton.dot_bound hG hD hv hw
 
 /-- The rank-one term cancels the curvature in Lemma 4.3. -/
 theorem IsONSRun.one_step (run : IsONSRun K γ ε T x g A)
@@ -99,15 +93,8 @@ theorem IsONSRun.one_step (run : IsONSRun K γ ε T x g A)
     (hl : f t (x t) - f t u ≤ g t ⬝ᵥ (x t - u) - γ / 2 * (g t ⬝ᵥ (x t - u))^2) :
     2 * γ * (f t (x t) - f t u) ≤
       γ^2 * energy (A t) (x t - u) - γ^2 * energy (A (t+1)) (x (t+1) - u) +
-        g t ⬝ᵥ ((A (t+1))⁻¹ *ᵥ g t) := by
-  have hm := ons_posDef hε run.initial run.update (t+1) ht
-  have hi : A (t+1) *ᵥ ((A (t+1))⁻¹ *ᵥ g t) = g t := by
-    rw [mulVec_mulVec, mul_nonsing_inv _ (isUnit_iff_isUnit_det _ |>.mp hm.isUnit), one_mulVec]
-  have he := (run.project t ht).step hm.posSemidef hK hu hi
-  rw [show energy (A (t+1)) (x t - u) = energy (A t) (x t - u) +
-    (g t ⬝ᵥ (x t - u))^2 by rw [run.update t ht, energy_update]] at he
-  field_simp at he
-  linarith only [he, mul_le_mul_of_nonneg_left hl hγ.le]
+        g t ⬝ᵥ ((A (t+1))⁻¹ *ᵥ g t) :=
+  run.onlineNewton.one_step hK hγ hε hu ht hl
 
 /-- A parameter-free form of Lemma 4.6 before specializing ε and γ. -/
 theorem IsONSRun.regret_le_potential (run : IsONSRun K γ ε T x g A)
@@ -115,12 +102,7 @@ theorem IsONSRun.regret_le_potential (run : IsONSRun K γ ε T x g A)
     (hl : ∀ t < T, f t (x t) - f t u ≤ g t ⬝ᵥ (x t - u) - γ / 2 * (g t ⬝ᵥ (x t - u))^2) :
     2 * γ * (∑ t ∈ range T, (f t (x t) - f t u)) ≤
       γ^2 * ε * ((x 0 - u) ⬝ᵥ (x 0 - u)) +
-        ∑ t ∈ range T, g t ⬝ᵥ ((A (t+1))⁻¹ *ᵥ g t) := by
-  have h := sum_le_sum (s := range T) fun t ht =>
-    run.one_step hK hγ hε hu (mem_range.mp ht) (hl t (mem_range.mp ht))
-  rw [← mul_sum, sum_add_distrib, sum_range_sub' (fun t => γ^2 * energy (A t) (x t - u)),
-    run.initial, energy, smul_mulVec, one_mulVec, dotProduct_smul, smul_eq_mul, ← mul_assoc] at h
-  have hn := energy_nonneg (ons_posDef hε run.initial run.update T le_rfl).posSemidef (x T - u)
-  exact h.trans (add_le_add (sub_le_self _ (mul_nonneg (sq_nonneg γ) hn)) le_rfl)
+        ∑ t ∈ range T, g t ⬝ᵥ ((A (t+1))⁻¹ *ᵥ g t) :=
+  run.onlineNewton.regret_le_potential hK hγ hε hu hl
 
 end LeanOCO.Chapter04
